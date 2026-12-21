@@ -290,9 +290,12 @@ begin
   TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
   ThemeChanged(nil);
   // the body keeps the height of its design as its least height; VCL keeps it at 96 DPI, FormResize scales it to
-  // the DPI of the monitor the window is on
-  {$IFDEF VCL}
+  // the DPI of the monitor the window is on (Delphi 10.4 and later)
+  {$IFDEF VCL}{$IF CompilerVersion >= 34}
   FBodyHeight := Round(Body.Height / ScaleFactor);
+  {$ELSE}
+  FBodyHeight := Round(Body.Height);
+  {$IFEND}
   {$ELSE}
   FBodyHeight := Round(Body.Height);
   {$ENDIF}
@@ -391,9 +394,9 @@ var
   least: Integer;
 begin
   least := FBodyHeight;
-  {$IFDEF VCL}
+  {$IFDEF VCL}{$IF CompilerVersion >= 34}
   least := ScaleValue(least);
-  {$ENDIF}
+  {$IFEND}{$ENDIF}
   Body.Height := Max(least, Round(BodyScroll.Height));
 end;
 
