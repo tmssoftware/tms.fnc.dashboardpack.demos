@@ -1,0 +1,1084 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Dashboard Pack - Operations Dashboard'
+  ClientHeight = 860
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Size.Width = 1280.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleLabel: TLabel
+      Align = Left
+      Margins.Left = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 160.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      AutoSize = True
+      TextSettings.Font.Size = 16.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Operations '#183' Plant 4'
+      WordWrap = False
+    end
+    object UpdatedLabel: TLabel
+      Align = Left
+      Margins.Left = 16.000000000000000000
+      Position.X = 200.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      AutoSize = True
+      TextSettings.Font.Size = 12.000000000000000000
+      StyledSettings = [Family]
+      Text = 'Updated 14:02 '#183' live'
+      WordWrap = False
+    end
+    object EditButton: TButton
+      Align = Right
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 1136.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Edit layout'
+      OnClick = EditButtonClick
+    end
+    object DarkButton: TRectangle
+      Align = Right
+      Margins.Top = 12.000000000000000000
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 1060.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 60.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      OnClick = ThemeButtonClick
+      object DarkText: TLabel
+        Align = Client
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.HorzAlign = Center
+        StyledSettings = [Family]
+        Text = 'Dark'
+        WordWrap = False
+      end
+    end
+    object LightButton: TRectangle
+      Align = Right
+      Margins.Top = 12.000000000000000000
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 1000.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 60.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      OnClick = ThemeButtonClick
+      object LightText: TLabel
+        Align = Client
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.HorzAlign = Center
+        StyledSettings = [Family]
+        Text = 'Light'
+        WordWrap = False
+      end
+    end
+  end
+  object HeaderLine: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+  end
+  object HintBar: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 40.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    Visible = False
+    object HintTitle: TLabel
+      Align = Left
+      Margins.Left = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 110.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      AutoSize = True
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Editing the layout'
+      WordWrap = False
+    end
+    object HintText: TLabel
+      Align = Left
+      Margins.Left = 12.000000000000000000
+      Position.X = 146.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 460.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      AutoSize = True
+      TextSettings.Font.Size = 12.000000000000000000
+      StyledSettings = [Family]
+      Text = 'Drag a tile to move it, drag its corner to resize, or hide it with its close button.'
+      WordWrap = False
+    end
+    object ResetButton: TButton
+      Align = Right
+      Margins.Left = 8.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Margins.Bottom = 4.000000000000000000
+      Position.X = 1136.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Reset layout'
+      OnClick = ResetButtonClick
+    end
+    object AddWidgetButton: TButton
+      Align = Right
+      Margins.Left = 8.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Bottom = 4.000000000000000000
+      Position.X = 1008.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Add widget'#8230
+      OnClick = AddWidgetButtonClick
+    end
+  end
+  object BoardScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 97.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 763.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object Board: TTMSFNCDashboardBoard
+      Align = Top
+      Size.Width = 1280.000000000000000000
+      Size.Height = 1376.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = RevenueCard
+        end
+        item
+          Control = OrdersCard
+          Column = 3
+        end
+        item
+          Control = ChurnCard
+          Column = 6
+        end
+        item
+          Control = UptimeCard
+          Column = 9
+        end
+        item
+          Control = LineSpeedGauge
+          Row = 2
+          RowSpan = 3
+          Title = 'Line speed'
+        end
+        item
+          Control = PressLoadBar
+          Column = 3
+          Row = 2
+          RowSpan = 3
+          Title = 'Press load'
+        end
+        item
+          Control = RevenueBullet
+          Column = 6
+          Row = 2
+          RowSpan = 3
+          Title = 'Revenue vs target'
+        end
+        item
+          Control = OvenGauge
+          Column = 9
+          Row = 2
+          RowSpan = 3
+          Title = 'Oven temperature'
+        end
+        item
+          Control = UptimeStrip
+          Row = 5
+          ColSpan = 6
+          Title = 'API uptime'
+        end
+        item
+          Control = OrdersTrend
+          Column = 6
+          Row = 5
+          Title = 'Orders today'
+        end
+        item
+          Control = ServicesLight
+          Column = 9
+          Row = 5
+          Title = 'Services'
+        end
+        item
+          Control = ShiftProgress
+          Row = 7
+          RowSpan = 3
+          Title = 'Shift'
+        end
+        item
+          Control = LinesProgress
+          Column = 3
+          Row = 7
+          RowSpan = 3
+          Title = 'Line load'
+        end
+        item
+          Control = OutputDistribution
+          Column = 6
+          Row = 7
+          RowSpan = 3
+          Title = 'Output by line'
+        end
+        item
+          Control = CoolantSetPoint
+          Column = 9
+          Row = 7
+          RowSpan = 3
+          Title = 'Coolant'
+        end
+        item
+          Control = EnergySparkline
+          Row = 10
+          Title = 'Energy use'
+        end
+        item
+          Control = VibrationScope
+          Column = 3
+          Row = 10
+          Title = 'Vibration by line'
+        end
+        item
+          Control = DemandArrow
+          Column = 6
+          Row = 10
+          Title = 'Demand trend'
+        end
+        item
+          Control = UnitsLCD
+          Column = 9
+          Row = 10
+          Title = 'Units this shift'
+        end
+        item
+          Control = MessagesMatrix
+          Row = 12
+          ColSpan = 6
+          Title = 'Plant messages'
+        end
+        item
+          Control = ErpMarquee
+          Column = 6
+          Row = 12
+          Title = 'ERP sync'
+        end
+        item
+          Control = FeedMarquee
+          Column = 9
+          Row = 12
+          Title = 'Sensor feed'
+        end>
+      OnLayoutChanged = BoardLayoutChanged
+      object RevenueCard: TTMSFNCWidgetKPICard
+        Position.X = 24.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Title = 'Revenue'
+        Formatting.Decimals = 1
+        Formatting.Abbreviate = True
+        Formatting.Prefix = #8364
+        HistoryMaxCount = 24
+        ValueAnimation.Active = True
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 40000.000000000000000000
+            Kind = wbkBad
+          end
+          item
+            StartValue = 40000.000000000000000000
+            EndValue = 45000.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 45000.000000000000000000
+            EndValue = 100000.000000000000000000
+            Kind = wbkGood
+          end>
+      end
+      object OrdersCard: TTMSFNCWidgetKPICard
+        Position.X = 336.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Title = 'Orders'
+        Formatting.Decimals = 0
+        DeltaKind = kdkAbsolute
+        HistoryMaxCount = 24
+        ValueAnimation.Active = True
+      end
+      object ChurnCard: TTMSFNCWidgetKPICard
+        Position.X = 648.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Title = 'Churn'
+        Formatting.Decimals = 1
+        Formatting.Suffix = '%'
+        DeltaKind = kdkAbsolute
+        HigherIsBetter = False
+        HistoryMaxCount = 24
+        ValueAnimation.Active = True
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 2.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 2.000000000000000000
+            EndValue = 3.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 3.000000000000000000
+            EndValue = 100.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object UptimeCard: TTMSFNCWidgetKPICard
+        Position.X = 960.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Title = 'Uptime'
+        Formatting.Decimals = 2
+        Formatting.Suffix = '%'
+        DeltaKind = kdkAbsolute
+        HistoryMaxCount = 24
+        ValueAnimation.Active = True
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 99.000000000000000000
+            Kind = wbkBad
+          end
+          item
+            StartValue = 99.000000000000000000
+            EndValue = 99.500000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 99.500000000000000000
+            EndValue = 100.000000000000000000
+            Kind = wbkGood
+          end>
+      end
+      object LineSpeedGauge: TTMSFNCWidgetGauge
+        Position.X = 24.000000000000000000
+        Position.Y = 216.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 272.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        MaximumValue = 160.000000000000000000
+        DivisionCount = 8
+        SubDivisionCount = 4
+        DialText = 'm/min'
+        ValueFormat = '000'
+        GaugeValuesFormat = '0'
+        Digit.Visible = True
+        Animation = True
+        Border.Kind = gskNone
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 40.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 40.000000000000000000
+            EndValue = 130.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 130.000000000000000000
+            EndValue = 160.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object PressLoadBar: TTMSFNCWidgetLEDBar
+        Position.X = 336.000000000000000000
+        Position.Y = 216.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 272.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Spacing = 3
+        ValueAnimation.Active = True
+        Leds = <
+          item
+            OffColor = claDarkgray
+          end
+          item
+            OffColor = claDarkgray
+          end
+          item
+            OffColor = claDarkgray
+          end
+          item
+            OffColor = claDarkgray
+          end
+          item
+            OffColor = claDarkgray
+          end
+          item
+            OffColor = claDarkgray
+          end
+          item
+            OffColor = claDarkgray
+          end
+          item
+            OffColor = claDarkgray
+          end
+          item
+            OffColor = claDarkgray
+          end
+          item
+            OffColor = claDarkgray
+          end>
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 6.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 6.000000000000000000
+            EndValue = 8.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 8.000000000000000000
+            EndValue = 10.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object RevenueBullet: TTMSFNCWidgetBulletGraph
+        Position.X = 648.000000000000000000
+        Position.Y = 216.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 272.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 6
+        Maximum = 70000.000000000000000000
+        Target = 55000.000000000000000000
+        Title = 'Revenue'
+        Subtitle = 'target 55K'
+        Formatting.Decimals = 1
+        Formatting.Abbreviate = True
+        Formatting.Prefix = #8364
+        ValueAnimation.Active = True
+        Border.Kind = gskNone
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 40000.000000000000000000
+            Kind = wbkBad
+          end
+          item
+            StartValue = 40000.000000000000000000
+            EndValue = 50000.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 50000.000000000000000000
+            EndValue = 70000.000000000000000000
+            Kind = wbkGood
+          end>
+      end
+      object OvenGauge: TTMSFNCWidgetLinearGauge
+        Position.X = 960.000000000000000000
+        Position.Y = 216.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 272.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 7
+        Kind = lgkThermometer
+        Orientation = wsoVertical
+        Minimum = 150.000000000000000000
+        Maximum = 250.000000000000000000
+        Formatting.Decimals = 0
+        Formatting.Suffix = ' '#176'C'
+        ValueAnimation.Active = True
+        Border.Kind = gskNone
+        Bands.Items = <
+          item
+            StartValue = 150.000000000000000000
+            EndValue = 190.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 190.000000000000000000
+            EndValue = 230.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 230.000000000000000000
+            EndValue = 250.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object UptimeStrip: TTMSFNCWidgetStatusStrip
+        Position.X = 24.000000000000000000
+        Position.Y = 504.000000000000000000
+        Size.Width = 608.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 8
+        Caption = 'Last 24 readings'
+        SummaryFormat = '%.2f %% now'
+        MaxCount = 24
+        Stroke.Kind = gskNone
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 99.000000000000000000
+            Kind = wbkBad
+          end
+          item
+            StartValue = 99.000000000000000000
+            EndValue = 99.500000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 99.500000000000000000
+            EndValue = 100.000000000000000000
+            Kind = wbkGood
+          end>
+      end
+      object OrdersTrend: TTMSFNCWidgetTrendIndicator
+        Position.X = 648.000000000000000000
+        Position.Y = 504.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 9
+        ValueFormat = '%.0n'
+        GraphType = gtBar
+        BarGap = 2
+        DescriptionText = 'Orders per reading'
+        ValueAnimation.Active = True
+        Border.Kind = gskNone
+      end
+      object ServicesLight: TTMSFNCWidgetStatusLight
+        Position.X = 960.000000000000000000
+        Position.Y = 504.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 10
+        Kind = wslTrafficLight
+        Orientation = wsoHorizontal
+        Text = 'Service load'
+        Stroke.Kind = gskNone
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 60.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 60.000000000000000000
+            EndValue = 85.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 85.000000000000000000
+            EndValue = 100.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object ShiftProgress: TTMSFNCWidgetProgress
+        Position.X = 24.000000000000000000
+        Position.Y = 696.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 272.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 11
+        CircleOptions.Thickness = 18
+        CircleOptions.UnfinishedThickness = 18
+        ValueIndicator.Kind = piNone
+        Tickmarks.Count = 0
+        ValueFormat = '%.0f%%'
+        CaptionOptions.Text = 'Shift done'
+        ValueAnimation.Active = True
+        Border.Kind = gskNone
+      end
+      object LinesProgress: TTMSFNCWidgetMultiProgress
+        Position.X = 336.000000000000000000
+        Position.Y = 696.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 272.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 12
+        Legend.Position = lpOnCircle
+        CircleOptions.Thickness = 12
+        Border.Kind = gskNone
+        CircleItems = <>
+      end
+      object OutputDistribution: TTMSFNCWidgetDistributionIndicator
+        Position.X = 648.000000000000000000
+        Position.Y = 696.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 272.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 13
+        DistributionType = dtDonut
+        ValueType = vtPercentage
+        Legend.Visible = True
+        Legend.Position = lpRight
+        Border.Kind = gskNone
+        Values = <>
+      end
+      object CoolantSetPoint: TTMSFNCWidgetSetPoint
+        Position.X = 960.000000000000000000
+        Position.Y = 696.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 272.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 14
+        ValueOptions.Min = 10.000000000000000000
+        ValueOptions.Max = 30.000000000000000000
+        ValueOptions.Step = 0.500000000000000000
+        ValueOptions.Format = '%.1f '#176'C'
+        SetPoint = 21.000000000000000000
+        CaptionOptions.Text = 'Supply temperature'
+        Border.Kind = gskNone
+      end
+      object EnergySparkline: TTMSFNCWidgetSparkline
+        Position.X = 24.000000000000000000
+        Position.Y = 984.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 15
+        Appearance.Kind = spkArea
+        Appearance.ShowLast = True
+        Appearance.ShowMinimum = True
+        Appearance.ShowMaximum = True
+        MaxCount = 24
+        Border.Kind = gskNone
+        Values = <>
+      end
+      object VibrationScope: TTMSFNCWidgetLEDScope
+        Position.X = 336.000000000000000000
+        Position.Y = 984.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 16
+        Count = 10
+        Channels = <>
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 6.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 6.000000000000000000
+            EndValue = 8.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 8.000000000000000000
+            EndValue = 10.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object DemandArrow: TTMSFNCWidgetArrow
+        Position.X = 648.000000000000000000
+        Position.Y = 984.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 17
+        CaptionOptions.Text = 'Demand'
+        ValueAnimation.Active = True
+        Border.Kind = gskNone
+      end
+      object UnitsLCD: TTMSFNCWidgetLCDLabel
+        Position.X = 960.000000000000000000
+        Position.Y = 984.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 18
+        Caption.ValueType = vtNormal
+        Caption.Format = '000000'
+      end
+      object MessagesMatrix: TTMSFNCWidgetMatrixLabel
+        Position.X = 24.000000000000000000
+        Position.Y = 1176.000000000000000000
+        Size.Width = 608.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 19
+        Text = 'ALL LINES RUNNING'
+        Leds = 24
+        Appearance.LedStyle = mls9x13
+        Scroll.Enabled = True
+        Scroll.Direction = msdRightToLeft
+        Scroll.Interval = 150
+      end
+      object ErpMarquee: TTMSFNCWidgetMarqueeProgress
+        Position.X = 648.000000000000000000
+        Position.Y = 1176.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 20
+        MarqueeAnimation.Active = True
+        MarqueeAnimation.Step = 2
+        CircleOptions.Thickness = 12
+        CaptionOptions.Position = cpBottom
+        CaptionOptions.Text = 'Syncing orders'
+        Border.Kind = gskNone
+      end
+      object FeedMarquee: TTMSFNCWidgetMarqueeContinuousProgress
+        Position.X = 960.000000000000000000
+        Position.Y = 1176.000000000000000000
+        Size.Width = 296.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 21
+        MarqueeAnimation.Active = True
+        MarqueeAnimation.SectionCount = 24
+        MarqueeAnimation.SectionGapAngle = 3
+        CircleOptions.Thickness = 12
+        CenterText = 'live'
+        CaptionOptions.Position = cpNone
+        Border.Kind = gskNone
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    Left = 1080
+    Top = 700
+  end
+  object ReadingsSource: TDataSource
+    Left = 1144
+    Top = 700
+  end
+  object LinesSource: TDataSource
+    Left = 1208
+    Top = 700
+  end
+  object LiveTimer: TTimer
+    Interval = 2000
+    OnTimer = LiveTimerTimer
+    Left = 1080
+    Top = 760
+  end
+  object HiddenTilesMenu: TPopupMenu
+    Left = 1144
+    Top = 760
+  end
+  object Binder: TTMSFNCDataBinder
+    Position.X = 1208.000000000000000000
+    Position.Y = 760.000000000000000000
+    Size.Width = 26.000000000000000000
+    Size.Height = 26.000000000000000000
+    Size.PlatformDefault = False
+    DataSource = ReadingsSource
+    Items = <
+      item
+        BindComponent = RevenueCard
+        PropertyName = 'Value'
+        DataSource = ReadingsSource
+        FieldName = 'Revenue'
+        ReadOnly = True
+      end
+      item
+        BindComponent = OrdersCard
+        PropertyName = 'Value'
+        DataSource = ReadingsSource
+        FieldName = 'Orders'
+        ReadOnly = True
+      end
+      item
+        BindComponent = ChurnCard
+        PropertyName = 'Value'
+        DataSource = ReadingsSource
+        FieldName = 'Churn'
+        ReadOnly = True
+      end
+      item
+        BindComponent = UptimeCard
+        PropertyName = 'Value'
+        DataSource = ReadingsSource
+        FieldName = 'Uptime'
+        ReadOnly = True
+      end
+      item
+        BindComponent = LineSpeedGauge
+        PropertyName = 'Value'
+        DataSource = ReadingsSource
+        FieldName = 'LineSpeed'
+        ReadOnly = True
+      end
+      item
+        BindComponent = PressLoadBar
+        PropertyName = 'Value'
+        DataSource = ReadingsSource
+        FieldName = 'PressLevel'
+        ReadOnly = True
+      end
+      item
+        BindComponent = RevenueBullet
+        PropertyName = 'Value'
+        DataSource = ReadingsSource
+        FieldName = 'Revenue'
+        ReadOnly = True
+      end
+      item
+        BindComponent = OvenGauge
+        PropertyName = 'Value'
+        DataSource = ReadingsSource
+        FieldName = 'OvenTemp'
+        ReadOnly = True
+      end
+      item
+        BindComponent = UptimeStrip
+        PropertyName = 'Summary'
+        DataSource = ReadingsSource
+        FieldName = 'Uptime'
+        ReadOnly = True
+      end
+      item
+        BindComponent = OrdersTrend
+        PropertyName = 'Value'
+        DataSource = ReadingsSource
+        FieldName = 'Orders'
+        ReadOnly = True
+      end
+      item
+        BindComponent = ServicesLight
+        PropertyName = 'Value'
+        DataSource = ReadingsSource
+        FieldName = 'ServiceLoad'
+        ReadOnly = True
+      end
+      item
+        BindComponent = ShiftProgress
+        PropertyName = 'Value'
+        DataSource = ReadingsSource
+        FieldName = 'ShiftDone'
+        ReadOnly = True
+      end
+      item
+        BindComponent = CoolantSetPoint
+        PropertyName = 'Value'
+        DataSource = ReadingsSource
+        FieldName = 'Coolant'
+        ReadOnly = True
+      end
+      item
+        BindComponent = DemandArrow
+        PropertyName = 'Value'
+        DataSource = ReadingsSource
+        FieldName = 'Demand'
+        ReadOnly = True
+      end
+      item
+        BindComponent = UnitsLCD
+        PropertyName = 'Caption.Value'
+        DataSource = ReadingsSource
+        FieldName = 'Units'
+        ReadOnly = True
+      end
+      item
+        BindComponent = MessagesMatrix
+        PropertyName = 'Text'
+        DataSource = ReadingsSource
+        FieldName = 'Message'
+        ReadOnly = True
+      end
+      item
+        BindComponent = UptimeStrip
+        PropertyName = 'Items'
+        SubPropertyNames = <
+          item
+            Value = 'Value'
+          end
+          item
+            Value = 'Text'
+          end>
+        SubFieldNames = <
+          item
+            Value = 'Uptime'
+          end
+          item
+            Value = 'Time'
+          end>
+        DataSource = ReadingsSource
+        BindType = dbbtList
+        ReadOnly = True
+      end
+      item
+        BindComponent = OrdersTrend
+        PropertyName = 'Values'
+        SubPropertyNames = <
+          item
+            Value = 'Value'
+          end>
+        SubFieldNames = <
+          item
+            Value = 'Orders'
+          end>
+        DataSource = ReadingsSource
+        BindType = dbbtList
+        ReadOnly = True
+      end
+      item
+        BindComponent = EnergySparkline
+        PropertyName = 'Values'
+        SubPropertyNames = <
+          item
+            Value = 'Value'
+          end>
+        SubFieldNames = <
+          item
+            Value = 'Energy'
+          end>
+        DataSource = ReadingsSource
+        BindType = dbbtList
+        ReadOnly = True
+      end
+      item
+        BindComponent = LinesProgress
+        PropertyName = 'CircleItems'
+        SubPropertyNames = <
+          item
+            Value = 'Value'
+          end
+          item
+            Value = 'Caption'
+          end>
+        SubFieldNames = <
+          item
+            Value = 'Load'
+          end
+          item
+            Value = 'Name'
+          end>
+        DataSource = LinesSource
+        BindType = dbbtList
+        ReadOnly = True
+      end
+      item
+        BindComponent = OutputDistribution
+        PropertyName = 'Values'
+        SubPropertyNames = <
+          item
+            Value = 'Value'
+          end
+          item
+            Value = 'Text'
+          end>
+        SubFieldNames = <
+          item
+            Value = 'Output'
+          end
+          item
+            Value = 'Name'
+          end>
+        DataSource = LinesSource
+        BindType = dbbtList
+        ReadOnly = True
+      end
+      item
+        BindComponent = VibrationScope
+        PropertyName = 'Channels'
+        SubPropertyNames = <
+          item
+            Value = 'Value'
+          end>
+        SubFieldNames = <
+          item
+            Value = 'Vibration'
+          end>
+        DataSource = LinesSource
+        BindType = dbbtList
+        ReadOnly = True
+      end>
+    Active = True
+  end
+end

@@ -1,0 +1,1008 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Dashboard Pack - Progress'
+  ClientHeight = 698
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleLabel: TLabel
+      Align = Left
+      Margins.Left = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 110.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      AutoSize = True
+      TextSettings.Font.Size = 16.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Release 2.4.1'
+      WordWrap = False
+    end
+    object StartedLabel: TLabel
+      Align = Left
+      Margins.Left = 16.000000000000000000
+      Position.X = 150.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 280.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      AutoSize = True
+      TextSettings.Font.Size = 12.000000000000000000
+      StyledSettings = [Family]
+      Text = 'Pipeline started 10:12 by the nightly schedule'
+      WordWrap = False
+    end
+    object RunButton: TButton
+      Align = Right
+      Margins.Left = 8.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 1156.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Run again'
+      OnClick = RunButtonClick
+    end
+    object PauseButton: TButton
+      Align = Right
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 1058.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Pause'
+      OnClick = PauseButtonClick
+    end
+    object DarkButton: TRectangle
+      Align = Right
+      Margins.Top = 12.000000000000000000
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 982.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 60.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      OnClick = ThemeButtonClick
+      object DarkText: TLabel
+        Align = Client
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.HorzAlign = Center
+        StyledSettings = [Family]
+        Text = 'Dark'
+        WordWrap = False
+      end
+    end
+    object LightButton: TRectangle
+      Align = Right
+      Margins.Top = 12.000000000000000000
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 922.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 60.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      OnClick = ThemeButtonClick
+      object LightText: TLabel
+        Align = Client
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.HorzAlign = Center
+        StyledSettings = [Family]
+        Text = 'Light'
+        WordWrap = False
+      end
+    end
+  end
+  object HeaderLine: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+  end
+  object StepBar: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 64.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object Step1Badge: TRectangle
+      Position.X = 24.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 12.000000000000000000
+      YRadius = 12.000000000000000000
+      object Step1Mark: TLabel
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        TextSettings.HorzAlign = Center
+        Text = '1'
+        WordWrap = False
+      end
+    end
+    object Step1Name: TLabel
+      Position.X = 56.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 84.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      TextSettings.Font.Size = 13.000000000000000000
+      StyledSettings = [Family]
+      Text = 'Checkout'
+      WordWrap = False
+    end
+    object Step1Line: TRectangle
+      Position.X = 148.000000000000000000
+      Position.Y = 31.000000000000000000
+      Size.Width = 108.000000000000000000
+      Size.Height = 2.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+    end
+    object Step2Badge: TRectangle
+      Position.X = 272.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 12.000000000000000000
+      YRadius = 12.000000000000000000
+      object Step2Mark: TLabel
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        TextSettings.HorzAlign = Center
+        Text = '2'
+        WordWrap = False
+      end
+    end
+    object Step2Name: TLabel
+      Position.X = 304.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 84.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      TextSettings.Font.Size = 13.000000000000000000
+      StyledSettings = [Family]
+      Text = 'Build'
+      WordWrap = False
+    end
+    object Step2Line: TRectangle
+      Position.X = 396.000000000000000000
+      Position.Y = 31.000000000000000000
+      Size.Width = 108.000000000000000000
+      Size.Height = 2.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+    end
+    object Step3Badge: TRectangle
+      Position.X = 520.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 12.000000000000000000
+      YRadius = 12.000000000000000000
+      object Step3Mark: TLabel
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        TextSettings.HorzAlign = Center
+        Text = '3'
+        WordWrap = False
+      end
+    end
+    object Step3Name: TLabel
+      Position.X = 552.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 84.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      TextSettings.Font.Size = 13.000000000000000000
+      StyledSettings = [Family]
+      Text = 'Tests'
+      WordWrap = False
+    end
+    object Step3Line: TRectangle
+      Position.X = 644.000000000000000000
+      Position.Y = 31.000000000000000000
+      Size.Width = 108.000000000000000000
+      Size.Height = 2.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+    end
+    object Step4Badge: TRectangle
+      Position.X = 768.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 12.000000000000000000
+      YRadius = 12.000000000000000000
+      object Step4Mark: TLabel
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        TextSettings.HorzAlign = Center
+        Text = '4'
+        WordWrap = False
+      end
+    end
+    object Step4Name: TLabel
+      Position.X = 800.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 84.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      TextSettings.Font.Size = 13.000000000000000000
+      StyledSettings = [Family]
+      Text = 'Package'
+      WordWrap = False
+    end
+    object Step4Line: TRectangle
+      Position.X = 892.000000000000000000
+      Position.Y = 31.000000000000000000
+      Size.Width = 108.000000000000000000
+      Size.Height = 2.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+    end
+    object Step5Badge: TRectangle
+      Position.X = 1016.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 24.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 12.000000000000000000
+      YRadius = 12.000000000000000000
+      object Step5Mark: TLabel
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        TextSettings.HorzAlign = Center
+        Text = '5'
+        WordWrap = False
+      end
+    end
+    object Step5Name: TLabel
+      Position.X = 1048.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 84.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      TextSettings.Font.Size = 13.000000000000000000
+      StyledSettings = [Family]
+      Text = 'Deploy'
+      WordWrap = False
+    end
+  end
+  object StepBarLine: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 121.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+  end
+  object BoardScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 122.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 576.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object Board: TTMSFNCDashboardBoard
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1280.000000000000000000
+      Size.Height = 576.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = OverallPanel
+          ColSpan = 2
+          Title = 'Overall'
+        end
+        item
+          Control = StagesPanel
+          Row = 2
+          ColSpan = 2
+          Title = 'Stages'
+        end
+        item
+          Control = UploadProgress
+          Column = 2
+          ColSpan = 1
+          Title = 'Upload artifacts'
+        end
+        item
+          Control = DeployProgress
+          Column = 3
+          ColSpan = 1
+          Title = 'Deploy window'
+        end
+        item
+          Control = AgentMarquee
+          Column = 2
+          Row = 2
+          ColSpan = 1
+          Title = 'Waiting for a test agent'
+        end
+        item
+          Control = IndexMarquee
+          Column = 3
+          Row = 2
+          ColSpan = 1
+          Title = 'Indexing symbols'
+        end>
+      Columns = 4
+      RowHeight = 120
+      OnAfterDrawTile = BoardAfterDrawTile
+      object OverallPanel: TLayout
+        Position.X = 36.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 584.000000000000000000
+        Size.Height = 196.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        object StagesProgress: TTMSFNCWidgetMultiProgress
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 196.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Legend.Position = lpOnCircle
+          CircleOptions.Thickness = 10
+          CircleOptions.Gap = 4
+          CircleItems = <
+            item
+              Caption = 'Checkout'
+            end
+            item
+              Caption = 'Build'
+            end
+            item
+              Caption = 'Tests'
+            end
+            item
+              Caption = 'Package'
+            end
+            item
+              Caption = 'Deploy'
+            end>
+        end
+        object OverallValueLabel: TLabel
+          Position.X = 264.000000000000000000
+          Position.Y = 48.000000000000000000
+          Size.Width = 280.000000000000000000
+          Size.Height = 44.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          TextSettings.Font.Size = 28.000000000000000000
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+          StyledSettings = [Family]
+          Text = '0 %'
+          WordWrap = False
+        end
+        object OverallNoteLabel: TLabel
+          Position.X = 264.000000000000000000
+          Position.Y = 96.000000000000000000
+          Size.Width = 280.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          TextSettings.Font.Size = 12.000000000000000000
+          StyledSettings = [Family]
+          Text = 'Multi progress: one ring per stage'
+          WordWrap = False
+        end
+      end
+      object StagesPanel: TLayout
+        Position.X = 36.000000000000000000
+        Position.Y = 344.000000000000000000
+        Size.Width = 584.000000000000000000
+        Size.Height = 196.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        object Stage1Row: TRectangle
+          Align = Top
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 584.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object Stage1Rule: TRectangle
+            Align = Bottom
+            Position.X = 0.000000000000000000
+            Position.Y = 39.000000000000000000
+            Size.Width = 584.000000000000000000
+            Size.Height = 1.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+          end
+          object Stage1Dot: TRectangle
+            Align = Left
+            Margins.Top = 16.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 8.000000000000000000
+            Size.Height = 7.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            XRadius = 4.000000000000000000
+            YRadius = 4.000000000000000000
+          end
+          object Stage1Name: TLabel
+            Align = Left
+            Margins.Left = 12.000000000000000000
+            Position.X = 20.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 120.000000000000000000
+            Size.Height = 39.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TextSettings.Font.Size = 13.000000000000000000
+            StyledSettings = [Family]
+            Text = 'Checkout'
+            WordWrap = False
+          end
+          object Stage1State: TLabel
+            Align = Right
+            Margins.Left = 12.000000000000000000
+            Position.X = 484.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 100.000000000000000000
+            Size.Height = 39.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TextSettings.Font.Size = 13.000000000000000000
+            StyledSettings = [Family]
+            TextSettings.HorzAlign = Trailing
+            Text = 'Waiting'
+            WordWrap = False
+          end
+          object Stage1Track: TRectangle
+            Align = Client
+            Margins.Left = 12.000000000000000000
+            Margins.Top = 17.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 152.000000000000000000
+            Position.Y = 17.000000000000000000
+            Size.Width = 320.000000000000000000
+            Size.Height = 6.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            XRadius = 3.000000000000000000
+            YRadius = 3.000000000000000000
+            object Stage1Fill: TRectangle
+              Align = Left
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 0.000000000000000000
+              Size.Height = 6.000000000000000000
+              Size.PlatformDefault = False
+              Stroke.Kind = None
+              XRadius = 3.000000000000000000
+              YRadius = 3.000000000000000000
+            end
+          end
+        end
+        object Stage2Row: TRectangle
+          Align = Top
+          Position.X = 0.000000000000000000
+          Position.Y = 40.000000000000000000
+          Size.Width = 584.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object Stage2Rule: TRectangle
+            Align = Bottom
+            Position.X = 0.000000000000000000
+            Position.Y = 39.000000000000000000
+            Size.Width = 584.000000000000000000
+            Size.Height = 1.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+          end
+          object Stage2Dot: TRectangle
+            Align = Left
+            Margins.Top = 16.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 8.000000000000000000
+            Size.Height = 7.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            XRadius = 4.000000000000000000
+            YRadius = 4.000000000000000000
+          end
+          object Stage2Name: TLabel
+            Align = Left
+            Margins.Left = 12.000000000000000000
+            Position.X = 20.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 120.000000000000000000
+            Size.Height = 39.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TextSettings.Font.Size = 13.000000000000000000
+            StyledSettings = [Family]
+            Text = 'Build'
+            WordWrap = False
+          end
+          object Stage2State: TLabel
+            Align = Right
+            Margins.Left = 12.000000000000000000
+            Position.X = 484.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 100.000000000000000000
+            Size.Height = 39.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TextSettings.Font.Size = 13.000000000000000000
+            StyledSettings = [Family]
+            TextSettings.HorzAlign = Trailing
+            Text = 'Waiting'
+            WordWrap = False
+          end
+          object Stage2Track: TRectangle
+            Align = Client
+            Margins.Left = 12.000000000000000000
+            Margins.Top = 17.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 152.000000000000000000
+            Position.Y = 17.000000000000000000
+            Size.Width = 320.000000000000000000
+            Size.Height = 6.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            XRadius = 3.000000000000000000
+            YRadius = 3.000000000000000000
+            object Stage2Fill: TRectangle
+              Align = Left
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 0.000000000000000000
+              Size.Height = 6.000000000000000000
+              Size.PlatformDefault = False
+              Stroke.Kind = None
+              XRadius = 3.000000000000000000
+              YRadius = 3.000000000000000000
+            end
+          end
+        end
+        object Stage3Row: TRectangle
+          Align = Top
+          Position.X = 0.000000000000000000
+          Position.Y = 80.000000000000000000
+          Size.Width = 584.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object Stage3Rule: TRectangle
+            Align = Bottom
+            Position.X = 0.000000000000000000
+            Position.Y = 39.000000000000000000
+            Size.Width = 584.000000000000000000
+            Size.Height = 1.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+          end
+          object Stage3Dot: TRectangle
+            Align = Left
+            Margins.Top = 16.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 8.000000000000000000
+            Size.Height = 7.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            XRadius = 4.000000000000000000
+            YRadius = 4.000000000000000000
+          end
+          object Stage3Name: TLabel
+            Align = Left
+            Margins.Left = 12.000000000000000000
+            Position.X = 20.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 120.000000000000000000
+            Size.Height = 39.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TextSettings.Font.Size = 13.000000000000000000
+            StyledSettings = [Family]
+            Text = 'Tests'
+            WordWrap = False
+          end
+          object Stage3State: TLabel
+            Align = Right
+            Margins.Left = 12.000000000000000000
+            Position.X = 484.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 100.000000000000000000
+            Size.Height = 39.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TextSettings.Font.Size = 13.000000000000000000
+            StyledSettings = [Family]
+            TextSettings.HorzAlign = Trailing
+            Text = 'Waiting'
+            WordWrap = False
+          end
+          object Stage3Track: TRectangle
+            Align = Client
+            Margins.Left = 12.000000000000000000
+            Margins.Top = 17.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 152.000000000000000000
+            Position.Y = 17.000000000000000000
+            Size.Width = 320.000000000000000000
+            Size.Height = 6.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            XRadius = 3.000000000000000000
+            YRadius = 3.000000000000000000
+            object Stage3Fill: TRectangle
+              Align = Left
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 0.000000000000000000
+              Size.Height = 6.000000000000000000
+              Size.PlatformDefault = False
+              Stroke.Kind = None
+              XRadius = 3.000000000000000000
+              YRadius = 3.000000000000000000
+            end
+          end
+        end
+        object Stage4Row: TRectangle
+          Align = Top
+          Position.X = 0.000000000000000000
+          Position.Y = 120.000000000000000000
+          Size.Width = 584.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object Stage4Rule: TRectangle
+            Align = Bottom
+            Position.X = 0.000000000000000000
+            Position.Y = 39.000000000000000000
+            Size.Width = 584.000000000000000000
+            Size.Height = 1.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+          end
+          object Stage4Dot: TRectangle
+            Align = Left
+            Margins.Top = 16.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 8.000000000000000000
+            Size.Height = 7.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            XRadius = 4.000000000000000000
+            YRadius = 4.000000000000000000
+          end
+          object Stage4Name: TLabel
+            Align = Left
+            Margins.Left = 12.000000000000000000
+            Position.X = 20.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 120.000000000000000000
+            Size.Height = 39.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TextSettings.Font.Size = 13.000000000000000000
+            StyledSettings = [Family]
+            Text = 'Package'
+            WordWrap = False
+          end
+          object Stage4State: TLabel
+            Align = Right
+            Margins.Left = 12.000000000000000000
+            Position.X = 484.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 100.000000000000000000
+            Size.Height = 39.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TextSettings.Font.Size = 13.000000000000000000
+            StyledSettings = [Family]
+            TextSettings.HorzAlign = Trailing
+            Text = 'Waiting'
+            WordWrap = False
+          end
+          object Stage4Track: TRectangle
+            Align = Client
+            Margins.Left = 12.000000000000000000
+            Margins.Top = 17.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 152.000000000000000000
+            Position.Y = 17.000000000000000000
+            Size.Width = 320.000000000000000000
+            Size.Height = 6.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            XRadius = 3.000000000000000000
+            YRadius = 3.000000000000000000
+            object Stage4Fill: TRectangle
+              Align = Left
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 0.000000000000000000
+              Size.Height = 6.000000000000000000
+              Size.PlatformDefault = False
+              Stroke.Kind = None
+              XRadius = 3.000000000000000000
+              YRadius = 3.000000000000000000
+            end
+          end
+        end
+        object Stage5Row: TRectangle
+          Align = Top
+          Position.X = 0.000000000000000000
+          Position.Y = 160.000000000000000000
+          Size.Width = 584.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object Stage5Dot: TRectangle
+            Align = Left
+            Margins.Top = 16.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 16.000000000000000000
+            Size.Width = 8.000000000000000000
+            Size.Height = 7.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            XRadius = 4.000000000000000000
+            YRadius = 4.000000000000000000
+          end
+          object Stage5Name: TLabel
+            Align = Left
+            Margins.Left = 12.000000000000000000
+            Position.X = 20.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 120.000000000000000000
+            Size.Height = 39.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TextSettings.Font.Size = 13.000000000000000000
+            StyledSettings = [Family]
+            Text = 'Deploy'
+            WordWrap = False
+          end
+          object Stage5State: TLabel
+            Align = Right
+            Margins.Left = 12.000000000000000000
+            Position.X = 484.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 100.000000000000000000
+            Size.Height = 39.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TextSettings.Font.Size = 13.000000000000000000
+            StyledSettings = [Family]
+            TextSettings.HorzAlign = Trailing
+            Text = 'Waiting'
+            WordWrap = False
+          end
+          object Stage5Track: TRectangle
+            Align = Client
+            Margins.Left = 12.000000000000000000
+            Margins.Top = 17.000000000000000000
+            Margins.Bottom = 16.000000000000000000
+            Position.X = 152.000000000000000000
+            Position.Y = 17.000000000000000000
+            Size.Width = 320.000000000000000000
+            Size.Height = 6.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            XRadius = 3.000000000000000000
+            YRadius = 3.000000000000000000
+            object Stage5Fill: TRectangle
+              Align = Left
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 0.000000000000000000
+              Size.Height = 6.000000000000000000
+              Size.PlatformDefault = False
+              Stroke.Kind = None
+              XRadius = 3.000000000000000000
+              YRadius = 3.000000000000000000
+            end
+          end
+        end
+      end
+      object UploadProgress: TTMSFNCWidgetProgress
+        Position.X = 660.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 196.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Hint = 'Progress'
+        CircleOptions.Thickness = 14
+        CircleOptions.UnfinishedThickness = 14
+        ValueIndicator.Kind = piNone
+        Tickmarks.Count = 0
+        ValueFormat = '%.0f%%'
+        CaptionOptions.Text = '0.00 of 1.4 GB'
+        ValueAnimation.Active = True
+      end
+      object DeployProgress: TTMSFNCWidgetProgress
+        Position.X = 972.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 196.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Hint = 'Progress, time left'
+        CircleOptions.Thickness = 10
+        CircleOptions.UnfinishedThickness = 10
+        ValueIndicator.Kind = piNone
+        Tickmarks.Count = 12
+        ValueFormat = '%.0f%%'
+        CaptionOptions.Text = '45 min left'
+        ValueAnimation.Active = True
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 70.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 70.000000000000000000
+            EndValue = 90.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 90.000000000000000000
+            EndValue = 100.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object AgentMarquee: TTMSFNCWidgetMarqueeProgress
+        Position.X = 660.000000000000000000
+        Position.Y = 344.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 196.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Hint = 'Marquee progress'
+        MarqueeAnimation.Active = True
+        MarqueeAnimation.Step = 4
+        CircleOptions.Thickness = 12
+        CaptionOptions.Position = cpBottom
+        CaptionOptions.Text = '6 jobs queued'
+        ValueFormat = ''
+      end
+      object IndexMarquee: TTMSFNCWidgetMarqueeContinuousProgress
+        Position.X = 972.000000000000000000
+        Position.Y = 344.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 196.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Hint = 'Continuous marquee'
+        MarqueeAnimation.Active = True
+        MarqueeAnimation.SectionCount = 24
+        MarqueeAnimation.SectionGapAngle = 3
+        CircleOptions.Thickness = 14
+        CenterText = '0.0k'
+        CaptionOptions.Position = cpNone
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    Left = 1180
+    Top = 620
+  end
+  object PipelineTimer: TTimer
+    Interval = 500
+    OnTimer = PipelineTimerTimer
+    Left = 1220
+    Top = 620
+  end
+end

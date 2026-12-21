@@ -1,0 +1,738 @@
+﻿unit UDemo;
+
+{ TMS FNC Dashboard Pack - Gauges and Scales
+
+  An engine test bench: the gauges, set points, linear gauges and bullet graphs of the pack show a simulated run.
+  The page is designed in UDemo.fmx (FMX) and UDemo.dfm (VCL, WEB):
+  * a TTMSFNCDashboardBoard lays the nine instruments out as tiles; the header of a tile names its widget (the
+    Hint of the widget);
+  * every instrument has its good / warning / bad Bands and its Formatting (decimals and unit), set in the Object
+    Inspector; the gauges, linear gauges and bullet graphs animate a new value, a set point shows it at once (it
+    has no value animation);
+  * the TTMSFNCThemeManager themes the FNC controls in Fluent Light or Fluent Dark; the header and the test
+    program are the framework's own controls, colored from the theme whenever it changes.
+
+  This unit runs the simulation: at every tick of the timer the readings move toward what the throttle, the brake
+  load and the coolant set point ask for. The display options switch the bands, the value animation and the
+  units: the instruments keep their metric design, imperial units convert it. }
+
+interface
+
+uses
+  {$IFDEF VCL}
+  System.SysUtils, System.Types, System.Classes, System.Math, Vcl.Controls, Vcl.Forms, Vcl.Graphics,
+  Winapi.UxTheme, Vcl.StdCtrls, Vcl.ExtCtrls, Vcl.ComCtrls,
+  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
+  VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCDashboardBoard, VCL.TMSFNCWidgetGraphicsTypes,
+  VCL.TMSFNCWidgetGauge, VCL.TMSFNCWidgetProgress, VCL.TMSFNCWidgetSetPoint, VCL.TMSFNCWidgetBulletGraph,
+  VCL.TMSFNCWidgetLinearGauge;
+  {$ENDIF}
+
+  {$IFDEF FMX}
+  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Math, FMX.Types, FMX.Controls,
+  FMX.Forms, FMX.Graphics, FMX.Objects, FMX.Layouts, FMX.StdCtrls, FMX.Controls.Presentation,
+  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
+  FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCDashboardBoard, FMX.TMSFNCWidgetGraphicsTypes,
+  FMX.TMSFNCWidgetGauge, FMX.TMSFNCWidgetProgress, FMX.TMSFNCWidgetSetPoint, FMX.TMSFNCWidgetBulletGraph,
+  FMX.TMSFNCWidgetLinearGauge;
+  {$ENDIF}
+
+  {$IFDEF WEBLIB}
+  SysUtils, Types, Classes, Math, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls,
+  WEBLib.ExtCtrls,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
+  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCTheme, WEBLib.TMSFNCDashboardBoard,
+  WEBLib.TMSFNCWidgetGraphicsTypes, WEBLib.TMSFNCWidgetGauge, WEBLib.TMSFNCWidgetProgress,
+  WEBLib.TMSFNCWidgetSetPoint, WEBLib.TMSFNCWidgetBulletGraph, WEBLib.TMSFNCWidgetLinearGauge;
+  {$ENDIF}
+
+type
+  { the bars of the page: a rectangle on FMX, a panel on VCL and WEB }
+  {$IFDEF FMX}
+  TDemoBar = TRectangle;
+  TDemoText = TPresentedTextControl;
+  {$ELSE}
+  TDemoBar = TPanel;
+  TDemoText = TLabel;
+  {$ENDIF}
+
+  { what the bench measures; each reading has an instrument on the board }
+  TReading = (rdRoadSpeed, rdEngineSpeed, rdCoolant, rdCruise, rdTyre, rdIntake, rdPower, rdTorque, rdBrake);
+
+  { the scale of an instrument in one unit system; Target is the set point or the target of the bullet graph }
+  TScale = record
+    UnitText: string;
+    Low: Double;
+    High: Double;
+    Target: Double;
+  end;
+
+  { an instrument in imperial units: a metric value times Factor plus Offset, on its own scale }
+  TImperialScale = record
+    UnitText: string;
+    Factor: Double;
+    Offset: Double;
+    Low: Double;
+    High: Double;
+  end;
+
+  TForm1 = class(TForm)
+    ThemeManager: TTMSFNCThemeManager;
+    BenchTimer: TTimer;
+    Header: TDemoBar;
+    HeaderLine: TDemoBar;
+    TitleLabel: TLabel;
+    RunLabel: TLabel;
+    LightButton: TDemoBar;
+    DarkButton: TDemoBar;
+    StopButton: TButton;
+    SidePanel: TDemoBar;
+    SideLine: TDemoBar;
+    ProgramLabel: TLabel;
+    ThrottleLabel: TLabel;
+    ThrottleBar: TTrackBar;
+    BrakeLabel: TLabel;
+    BrakeBar: TTrackBar;
+    CoolantLabel: TLabel;
+    CoolantBar: TTrackBar;
+    ProgramLine: TDemoBar;
+    DisplayLabel: TLabel;
+    BandsCheck: TCheckBox;
+    AnimateCheck: TCheckBox;
+    MetricRadio: TRadioButton;
+    ImperialRadio: TRadioButton;
+    {$IFNDEF FMX}
+    BandsRow: TPanel;
+    BandsLabel: TLabel;
+    AnimateRow: TPanel;
+    AnimateLabel: TLabel;
+    UnitsPanel: TPanel;
+    MetricLabel: TLabel;
+    ImperialLabel: TLabel;
+    {$ENDIF}
+    DisplayLine: TDemoBar;
+    InfoLabel: TLabel;
+    NewRunButton: TButton;
+    {$IFDEF FMX}
+    LightText: TLabel;
+    DarkText: TLabel;
+    BoardScroll: TVertScrollBox;
+    {$ELSE}
+    BoardScroll: TScrollBox;
+    {$ENDIF}
+    Board: TTMSFNCDashboardBoard;
+    RoadSpeedGauge: TTMSFNCWidgetGauge;
+    EngineSpeedGauge: TTMSFNCWidgetGauge;
+    CoolantGauge: TTMSFNCWidgetGauge;
+    CruiseSetPoint: TTMSFNCWidgetSetPoint;
+    TyreSetPoint: TTMSFNCWidgetSetPoint;
+    IntakeGauge: TTMSFNCWidgetLinearGauge;
+    PowerBullet: TTMSFNCWidgetBulletGraph;
+    TorqueBullet: TTMSFNCWidgetBulletGraph;
+    BrakeGauge: TTMSFNCWidgetLinearGauge;
+    procedure FormCreate(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
+    procedure BenchTimerTimer(Sender: TObject);
+    procedure ThemeButtonClick(Sender: TObject);
+    procedure StopButtonClick(Sender: TObject);
+    procedure NewRunButtonClick(Sender: TObject);
+    procedure ProgramChanged(Sender: TObject);
+    procedure DisplayChanged(Sender: TObject);
+    procedure BoardAfterDrawTile(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF;
+      AItem: TTMSFNCDashboardBoardTile);
+    {$IFNDEF FMX}
+    procedure OptionLabelClick(Sender: TObject);
+    {$ENDIF}
+  private
+    FInstruments: array[TReading] of TControl;
+    FMetric: array[TReading] of TScale;
+    FMetricBands: array[TReading] of TTMSFNCWidgetBands;
+    FValues: array[TReading] of Double;
+    FRun: Integer;
+    FSeconds: Double;
+    FRunning: Boolean;
+    FImperial: Boolean;
+    FNoteColor: TTMSFNCGraphicsColor;
+    procedure KeepMetricDesign;
+    procedure StartRun;
+    procedure Simulate;
+    procedure ShowReadings;
+    procedure ShowScales;
+    procedure ShowProgram;
+    procedure ShowRun;
+    function Shown(AReading: TReading; AValue: Double): Double;
+    procedure ThemeChanged(Sender: TObject);
+    {$IFNDEF WEBLIB}
+    procedure FitToScreen;
+    {$ENDIF}
+    {$IFDEF VCL}
+    procedure FormMouseWheel(Sender: TObject; Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint;
+      var Handled: Boolean);
+    {$ENDIF}
+  end;
+
+var
+  Form1: TForm1;
+
+implementation
+
+{$IFDEF FMX}
+{$R *.fmx}
+{$ELSE}
+{$R *.dfm}
+{$ENDIF}
+
+const
+  CLightTheme = 'Fluent Light';
+  CDarkTheme = 'Fluent Dark';
+  CRunText = 'Run %d '#183' %s elapsed';
+  CStoppedText = 'Run %d '#183' stopped at %s';
+  CThrottleText = 'Throttle '#183' %.0f %%';
+  CBrakeText = 'Brake load '#183' %.0f %%';
+  CCoolantText = 'Coolant set point '#183' %.0f %s';
+  CTargetText = 'target %s';
+
+  { the bench model: engine speed (x1000 rpm) and torque (Nm) follow the throttle, the brake load slows the engine
+    down and asks more torque; the rest follows from them }
+  CIdleSpeed = 0.9;
+  CSpeedRange = 5.6;
+  CBrakeSlowDown = 0.35;
+  CIdleTorque = 80;
+  CTorqueRange = 320;
+  CKmhPer1000Rpm = 32;
+  CNmRpmPerKW = 9.549;
+  CCoolantRise = 8;
+  CAmbient = 18;
+  CIntakeRise = 22;
+  CBrakeBar = 110;
+  CTyreCold = 2.3;
+  CTyreRisePerKmh = 0.001;
+  { how far a reading moves toward its target in one tick, and its jitter as a part of the scale }
+  CResponse = 0.35;
+  CJitter = 0.004;
+
+  CImperial: array[TReading] of TImperialScale = (
+    (UnitText: 'mph'; Factor: 0.621371; Offset: 0; Low: 0; High: 160),
+    (UnitText: 'x1000 rpm'; Factor: 1; Offset: 0; Low: 0; High: 8),
+    (UnitText: #176'F'; Factor: 1.8; Offset: 32; Low: 30; High: 130),
+    (UnitText: ' mph'; Factor: 0.621371; Offset: 0; Low: 0; High: 125),
+    (UnitText: ' psi'; Factor: 14.5038; Offset: 0; Low: 20; High: 50),
+    (UnitText: ' '#176'F'; Factor: 1.8; Offset: 32; Low: 30; High: 140),
+    (UnitText: ' hp'; Factor: 1.34102; Offset: 0; Low: 0; High: 280),
+    (UnitText: ' lb'#183'ft'; Factor: 0.737562; Offset: 0; Low: 0; High: 300),
+    (UnitText: ' psi'; Factor: 14.5038; Offset: 0; Low: 0; High: 2400));
+
+procedure PaintBars(const ABars: array of TDemoBar; AColor: TTMSFNCGraphicsColor);
+var
+  I: Integer;
+begin
+  for I := 0 to High(ABars) do
+  begin
+    {$IFDEF FMX}
+    ABars[I].Fill.Color := AColor;
+    {$ELSE}
+    {$IFDEF VCL}
+    // a VCL panel shows its color without the bevel and the parent background (the WEB form file has neither)
+    ABars[I].BevelOuter := bvNone;
+    ABars[I].ParentBackground := False;
+    {$ENDIF}
+    ABars[I].Color := AColor;
+    {$ENDIF}
+  end;
+end;
+
+procedure PaintTexts(const ATexts: array of TDemoText; AColor: TTMSFNCGraphicsColor);
+var
+  I: Integer;
+begin
+  for I := 0 to High(ATexts) do
+    {$IFDEF FMX}
+    ATexts[I].TextSettings.FontColor := AColor;
+    {$ELSE}
+    ATexts[I].Font.Color := AColor;
+    {$ENDIF}
+end;
+
+{ a button of the Light / Dark switch: the accent color when its theme is in effect }
+procedure PaintSwitch(AButton: TDemoBar; ASelected: Boolean; ATheme: TTMSFNCResolvedTheme);
+var
+  text: TTMSFNCGraphicsColor;
+begin
+  if ASelected then
+  begin
+    PaintBars([AButton], ATheme[ttAccent]);
+    text := ATheme[ttTextOnAccent];
+  end
+  else
+  begin
+    PaintBars([AButton], ATheme[ttHover]);
+    text := ATheme[ttText];
+  end;
+  {$IFDEF FMX}
+  PaintTexts([AButton.Controls[0] as TLabel], text);
+  {$ELSE}
+  AButton.Font.Color := text;
+  {$ENDIF}
+end;
+
+{$IFDEF VCL}
+{ Windows draws a push button in dark colors with the dark Explorer theme }
+procedure PaintButtons(const AButtons: array of TButton; ADark: Boolean);
+var
+  I: Integer;
+begin
+  for I := 0 to High(AButtons) do
+    if ADark then
+      SetWindowTheme(AButtons[I].Handle, 'DarkMode_Explorer', nil)
+    else
+      SetWindowTheme(AButtons[I].Handle, nil, nil);
+end;
+{$ENDIF}
+
+procedure SetText(AText: TDemoText; const AValue: string);
+begin
+  {$IFDEF FMX}
+  AText.Text := AValue;
+  {$ELSE}
+  AText.Caption := AValue;
+  {$ENDIF}
+end;
+
+function TrackValue(ATrack: TTrackBar): Double;
+begin
+  {$IFDEF FMX}
+  Result := ATrack.Value;
+  {$ELSE}
+  Result := ATrack.Position;
+  {$ENDIF}
+end;
+
+function IsChecked(ACheck: TCheckBox): Boolean; overload;
+begin
+  {$IFDEF FMX}
+  Result := ACheck.IsChecked;
+  {$ELSE}
+  Result := ACheck.Checked;
+  {$ENDIF}
+end;
+
+function IsChecked(ARadio: TRadioButton): Boolean; overload;
+begin
+  {$IFDEF FMX}
+  Result := ARadio.IsChecked;
+  {$ELSE}
+  Result := ARadio.Checked;
+  {$ENDIF}
+end;
+
+function TimeText(ASeconds: Double): string;
+begin
+  Result := Format('%.2d:%.2d', [Trunc(ASeconds) div 60, Trunc(ASeconds) mod 60]);
+end;
+
+{ the instruments are of four kinds: these routines read and set the scale, the bands and the value of each }
+
+function InstrumentScale(AControl: TControl; out ABands: TTMSFNCWidgetBands): TScale;
+begin
+  Result.Target := 0;
+  if AControl is TTMSFNCWidgetGauge then
+  begin
+    Result.UnitText := TTMSFNCWidgetGauge(AControl).DialText;
+    Result.Low := TTMSFNCWidgetGauge(AControl).MinimumValue;
+    Result.High := TTMSFNCWidgetGauge(AControl).MaximumValue;
+    ABands := TTMSFNCWidgetGauge(AControl).Bands;
+  end
+  else if AControl is TTMSFNCWidgetSetPoint then
+  begin
+    Result.UnitText := TTMSFNCWidgetSetPoint(AControl).Formatting.Suffix;
+    Result.Low := TTMSFNCWidgetSetPoint(AControl).ValueOptions.Min;
+    Result.High := TTMSFNCWidgetSetPoint(AControl).ValueOptions.Max;
+    Result.Target := TTMSFNCWidgetSetPoint(AControl).SetPoint;
+    ABands := TTMSFNCWidgetSetPoint(AControl).Bands;
+  end
+  else if AControl is TTMSFNCWidgetLinearGauge then
+  begin
+    Result.UnitText := TTMSFNCWidgetLinearGauge(AControl).Formatting.Suffix;
+    Result.Low := TTMSFNCWidgetLinearGauge(AControl).Minimum;
+    Result.High := TTMSFNCWidgetLinearGauge(AControl).Maximum;
+    ABands := TTMSFNCWidgetLinearGauge(AControl).Bands;
+  end
+  else
+  begin
+    Result.UnitText := (AControl as TTMSFNCWidgetBulletGraph).Formatting.Suffix;
+    Result.Low := TTMSFNCWidgetBulletGraph(AControl).Minimum;
+    Result.High := TTMSFNCWidgetBulletGraph(AControl).Maximum;
+    Result.Target := TTMSFNCWidgetBulletGraph(AControl).Target;
+    ABands := TTMSFNCWidgetBulletGraph(AControl).Bands;
+  end;
+end;
+
+procedure SetInstrumentScale(AControl: TControl; const AScale: TScale; AAnimate: Boolean);
+var
+  g: TTMSFNCWidgetGauge;
+  b: TTMSFNCWidgetBulletGraph;
+begin
+  if AControl is TTMSFNCWidgetGauge then
+  begin
+    g := TTMSFNCWidgetGauge(AControl);
+    // the gauge keeps its minimum below its maximum: move the bound first that makes room for the other
+    if AScale.Low < g.MaximumValue then
+    begin
+      g.MinimumValue := AScale.Low;
+      g.MaximumValue := AScale.High;
+    end
+    else
+    begin
+      g.MaximumValue := AScale.High;
+      g.MinimumValue := AScale.Low;
+    end;
+    g.DialText := AScale.UnitText;
+    g.Animation := AAnimate;
+  end
+  else if AControl is TTMSFNCWidgetSetPoint then
+  begin
+    // a set point has no value animation: it shows a new value at once
+    TTMSFNCWidgetSetPoint(AControl).ValueOptions.Min := AScale.Low;
+    TTMSFNCWidgetSetPoint(AControl).ValueOptions.Max := AScale.High;
+    TTMSFNCWidgetSetPoint(AControl).SetPoint := AScale.Target;
+    TTMSFNCWidgetSetPoint(AControl).Formatting.Suffix := AScale.UnitText;
+  end
+  else if AControl is TTMSFNCWidgetLinearGauge then
+  begin
+    TTMSFNCWidgetLinearGauge(AControl).Minimum := AScale.Low;
+    TTMSFNCWidgetLinearGauge(AControl).Maximum := AScale.High;
+    TTMSFNCWidgetLinearGauge(AControl).Formatting.Suffix := AScale.UnitText;
+    TTMSFNCWidgetLinearGauge(AControl).ValueAnimation.Active := AAnimate;
+  end
+  else
+  begin
+    b := AControl as TTMSFNCWidgetBulletGraph;
+    b.Minimum := AScale.Low;
+    b.Maximum := AScale.High;
+    b.Target := AScale.Target;
+    b.Formatting.Suffix := AScale.UnitText;
+    b.Subtitle := Format(CTargetText, [b.Formatting.FormatValue(AScale.Target, '')]);
+    b.ValueAnimation.Active := AAnimate;
+  end;
+end;
+
+procedure SetInstrumentValue(AControl: TControl; AValue: Double);
+begin
+  if AControl is TTMSFNCWidgetGauge then
+    TTMSFNCWidgetGauge(AControl).Value := AValue
+  else if AControl is TTMSFNCWidgetSetPoint then
+    TTMSFNCWidgetSetPoint(AControl).Value := EnsureRange(AValue, TTMSFNCWidgetSetPoint(AControl).ValueOptions.Min,
+      TTMSFNCWidgetSetPoint(AControl).ValueOptions.Max)
+  else if AControl is TTMSFNCWidgetLinearGauge then
+    TTMSFNCWidgetLinearGauge(AControl).Value := AValue
+  else
+    (AControl as TTMSFNCWidgetBulletGraph).Value := AValue;
+end;
+
+{ the form }
+
+procedure TForm1.FormCreate(Sender: TObject);
+begin
+  FInstruments[rdRoadSpeed] := RoadSpeedGauge;
+  FInstruments[rdEngineSpeed] := EngineSpeedGauge;
+  FInstruments[rdCoolant] := CoolantGauge;
+  FInstruments[rdCruise] := CruiseSetPoint;
+  FInstruments[rdTyre] := TyreSetPoint;
+  FInstruments[rdIntake] := IntakeGauge;
+  FInstruments[rdPower] := PowerBullet;
+  FInstruments[rdTorque] := TorqueBullet;
+  FInstruments[rdBrake] := BrakeGauge;
+  KeepMetricDesign;
+  {$IFDEF VCL}
+  ThrottleBar.TickStyle := tsNone;
+  BrakeBar.TickStyle := tsNone;
+  CoolantBar.TickStyle := tsNone;
+  {$ENDIF}
+  {$IFDEF WEBLIB}
+  MetricRadio.GroupName := 'Units';
+  ImperialRadio.GroupName := 'Units';
+  {$ENDIF}
+  FRun := 17;
+  StartRun;
+  DisplayChanged(nil);
+  TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
+  ThemeChanged(nil);
+  {$IFNDEF WEBLIB}
+  FitToScreen;
+  {$ENDIF}
+  {$IFDEF VCL}
+  OnMouseWheel := FormMouseWheel;
+  {$ENDIF}
+end;
+
+procedure TForm1.FormDestroy(Sender: TObject);
+var
+  r: TReading;
+begin
+  TTMSFNCTheme.RemoveChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
+  for r := Low(TReading) to High(TReading) do
+    FMetricBands[r].Free;
+end;
+
+{ the scales and bands as designed (metric): the units and the bands switch from this copy }
+procedure TForm1.KeepMetricDesign;
+var
+  r: TReading;
+  b: TTMSFNCWidgetBands;
+begin
+  for r := Low(TReading) to High(TReading) do
+  begin
+    FMetric[r] := InstrumentScale(FInstruments[r], b);
+    FMetricBands[r] := TTMSFNCWidgetBands.Create(nil);
+    FMetricBands[r].Assign(b);
+  end;
+end;
+
+{ the run }
+
+procedure TForm1.StartRun;
+var
+  r: TReading;
+begin
+  Inc(FRun);
+  FSeconds := 0;
+  FRunning := True;
+  for r := Low(TReading) to High(TReading) do
+    FValues[r] := FMetric[r].Low;
+  FValues[rdCoolant] := TrackValue(CoolantBar);
+  FValues[rdIntake] := CAmbient;
+  FValues[rdTyre] := CTyreCold;
+  StopButton.Enabled := True;
+  ShowRun;
+end;
+
+procedure TForm1.Simulate;
+var
+  throttle, brake, rpm, torque, jitter: Double;
+  target: array[TReading] of Double;
+  r: TReading;
+begin
+  throttle := 0;
+  brake := 0;
+  rpm := 0;
+  torque := 0;
+  if FRunning then
+  begin
+    throttle := TrackValue(ThrottleBar) / 100;
+    brake := TrackValue(BrakeBar) / 100;
+    rpm := CIdleSpeed + CSpeedRange * throttle * (1 - CBrakeSlowDown * brake);
+    torque := CIdleTorque + CTorqueRange * throttle * (0.5 + 0.5 * brake);
+  end;
+  target[rdEngineSpeed] := rpm;
+  target[rdRoadSpeed] := rpm * CKmhPer1000Rpm;
+  target[rdCruise] := target[rdRoadSpeed];
+  target[rdTorque] := torque;
+  target[rdPower] := torque * rpm / CNmRpmPerKW;
+  target[rdCoolant] := TrackValue(CoolantBar) + CCoolantRise * throttle * (0.5 + brake);
+  target[rdIntake] := CAmbient + CIntakeRise * throttle;
+  target[rdBrake] := CBrakeBar * brake;
+  target[rdTyre] := CTyreCold + CTyreRisePerKmh * target[rdRoadSpeed];
+
+  for r := Low(TReading) to High(TReading) do
+  begin
+    jitter := 0;
+    if FRunning then
+      jitter := (2 * Random - 1) * CJitter * (FMetric[r].High - FMetric[r].Low);
+    FValues[r] := EnsureRange(FValues[r] + (target[r] - FValues[r]) * CResponse + jitter, FMetric[r].Low,
+      FMetric[r].High);
+  end;
+end;
+
+procedure TForm1.BenchTimerTimer(Sender: TObject);
+begin
+  if FRunning then
+    FSeconds := FSeconds + BenchTimer.Interval / 1000;
+  Simulate;
+  ShowReadings;
+  ShowRun;
+end;
+
+procedure TForm1.StopButtonClick(Sender: TObject);
+begin
+  FRunning := False;
+  StopButton.Enabled := False;
+  ShowRun;
+end;
+
+procedure TForm1.NewRunButtonClick(Sender: TObject);
+begin
+  StartRun;
+  ShowReadings;
+end;
+
+procedure TForm1.ProgramChanged(Sender: TObject);
+begin
+  ShowProgram;
+end;
+
+{ the display }
+
+{ a metric value in the units shown }
+function TForm1.Shown(AReading: TReading; AValue: Double): Double;
+begin
+  Result := AValue;
+  if FImperial then
+    Result := AValue * CImperial[AReading].Factor + CImperial[AReading].Offset;
+end;
+
+procedure TForm1.ShowReadings;
+var
+  r: TReading;
+begin
+  for r := Low(TReading) to High(TReading) do
+    SetInstrumentValue(FInstruments[r], Shown(r, FValues[r]));
+end;
+
+procedure TForm1.ShowScales;
+var
+  r: TReading;
+  s: TScale;
+  live: TTMSFNCWidgetBands;
+  I: Integer;
+begin
+  for r := Low(TReading) to High(TReading) do
+  begin
+    s := FMetric[r];
+    if FImperial then
+    begin
+      s.UnitText := CImperial[r].UnitText;
+      s.Low := CImperial[r].Low;
+      s.High := CImperial[r].High;
+      s.Target := Shown(r, s.Target);
+    end;
+    SetInstrumentScale(FInstruments[r], s, IsChecked(AnimateCheck));
+
+    InstrumentScale(FInstruments[r], live);
+    live.Items.Clear;
+    if IsChecked(BandsCheck) then
+      for I := 0 to FMetricBands[r].Items.Count - 1 do
+        live.Add(Shown(r, FMetricBands[r].Items[I].StartValue), Shown(r, FMetricBands[r].Items[I].EndValue),
+          FMetricBands[r].Items[I].Kind);
+  end;
+end;
+
+procedure TForm1.ShowProgram;
+begin
+  SetText(ThrottleLabel, Format(CThrottleText, [TrackValue(ThrottleBar)]));
+  SetText(BrakeLabel, Format(CBrakeText, [TrackValue(BrakeBar)]));
+  SetText(CoolantLabel, Format(CCoolantText, [Shown(rdCoolant, TrackValue(CoolantBar)), CoolantGauge.DialText]));
+end;
+
+procedure TForm1.ShowRun;
+begin
+  if FRunning then
+    SetText(RunLabel, Format(CRunText, [FRun, TimeText(FSeconds)]))
+  else
+    SetText(RunLabel, Format(CStoppedText, [FRun, TimeText(FSeconds)]));
+end;
+
+procedure TForm1.DisplayChanged(Sender: TObject);
+begin
+  FImperial := IsChecked(ImperialRadio);
+  ShowScales;
+  ShowReadings;
+  ShowProgram;
+end;
+
+{$IFNDEF FMX}
+{ the text of a check box or radio button is a label next to it (a themed VCL check box keeps its text black in
+  the dark theme): a click on the label works as a click on the button }
+procedure TForm1.OptionLabelClick(Sender: TObject);
+var
+  c: TWinControl;
+begin
+  c := (Sender as TLabel).FocusControl;
+  if c is TCheckBox then
+    TCheckBox(c).Checked := not TCheckBox(c).Checked
+  else if c is TRadioButton then
+    TRadioButton(c).Checked := True;
+  // VCL: a change of Checked runs the OnClick of the button, which is DisplayChanged; WEB does not run it
+  {$IFDEF WEBLIB}
+  DisplayChanged(c);
+  {$ENDIF}
+end;
+{$ENDIF}
+
+{ the header of a tile names the widget in it, at the right }
+procedure TForm1.BoardAfterDrawTile(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF;
+  AItem: TTMSFNCDashboardBoardTile);
+var
+  p: Integer;
+  r: TRectF;
+begin
+  if not Assigned(AItem.Control) or (AItem.Control.Hint = '') then
+    Exit;
+  p := Board.ScalePaintValue(Board.Appearance.TilePadding);
+  r := RectF(ARect.Left + p, ARect.Top + p, ARect.Right - p,
+    ARect.Top + p + Board.ScalePaintValue(Board.Appearance.HeaderHeight));
+  AGraphics.Font.Assign(Board.Appearance.HeaderFont);
+  AGraphics.Font.Size := AGraphics.Font.Size - 1;
+  AGraphics.Font.Style := [];
+  AGraphics.Font.Color := FNoteColor;
+  AGraphics.DrawText(r, AItem.Control.Hint, False, gtaTrailing, gtaCenter);
+end;
+
+{ theme }
+
+procedure TForm1.ThemeButtonClick(Sender: TObject);
+begin
+  if Sender = DarkButton then
+    ThemeManager.Theme := CDarkTheme
+  else
+    ThemeManager.Theme := CLightTheme;
+end;
+
+{ the header, the test program and the tile notes take the colors of the theme in effect }
+procedure TForm1.ThemeChanged(Sender: TObject);
+var
+  t: TTMSFNCResolvedTheme;
+begin
+  t := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current);
+  if not Assigned(t) then
+    Exit;
+  PaintBars([Header, SidePanel], t[ttSurface]);
+  PaintBars([HeaderLine, SideLine, ProgramLine, DisplayLine], t[ttDivider]);
+  PaintTexts([TitleLabel, ProgramLabel, DisplayLabel], t[ttText]);
+  PaintTexts([RunLabel, ThrottleLabel, BrakeLabel, CoolantLabel, InfoLabel], t[ttTextSecondary]);
+  {$IFDEF FMX}
+  PaintTexts([BandsCheck, AnimateCheck, MetricRadio, ImperialRadio], t[ttText]);
+  {$ELSE}
+  PaintBars([BandsRow, AnimateRow, UnitsPanel], t[ttSurface]);
+  PaintTexts([BandsLabel, AnimateLabel, MetricLabel, ImperialLabel], t[ttText]);
+  BoardScroll.Color := t[ttWindowBackground];
+  {$ENDIF}
+  {$IFDEF VCL}
+  PaintButtons([StopButton, NewRunButton], t.Mode = tmDark);
+  {$ENDIF}
+  PaintSwitch(LightButton, t.Mode <> tmDark, t);
+  PaintSwitch(DarkButton, t.Mode = tmDark, t);
+  FNoteColor := t[ttTextSecondary];
+  Board.Invalidate;
+end;
+
+{$IFNDEF WEBLIB}
+{ the board scrolls: on a small screen the window fits the work area }
+procedure TForm1.FitToScreen;
+begin
+  if (Width > Screen.WorkAreaWidth) or (Height > Screen.WorkAreaHeight) then
+    SetBounds(Round(Screen.WorkAreaLeft), Round(Screen.WorkAreaTop), Min(Width, Round(Screen.WorkAreaWidth)),
+      Min(Height, Round(Screen.WorkAreaHeight)));
+end;
+{$ENDIF}
+
+{$IFDEF VCL}
+{ a VCL scroll box does not scroll with the mouse wheel by itself }
+procedure TForm1.FormMouseWheel(Sender: TObject; Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint;
+  var Handled: Boolean);
+begin
+  BoardScroll.VertScrollBar.Position := BoardScroll.VertScrollBar.Position - WheelDelta;
+  Handled := True;
+end;
+{$ENDIF}
+
+end.
