@@ -289,8 +289,13 @@ begin
   LiveTimerTimer(LiveTimer);
   TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
   ThemeChanged(nil);
-  // the body keeps the height of its design as its least height (assigned here, after the form scaled it)
+  // the body keeps the height of its design as its least height; VCL keeps it at 96 DPI, FormResize scales it to
+  // the DPI of the monitor the window is on
+  {$IFDEF VCL}
+  FBodyHeight := Round(Body.Height / ScaleFactor);
+  {$ELSE}
   FBodyHeight := Round(Body.Height);
+  {$ENDIF}
   OnResize := {$IFDEF WEBLIB}@{$ENDIF}FormResize;
   FormResize(Self);
   {$IFNDEF WEBLIB}
@@ -382,8 +387,14 @@ end;
 
 { the body fills the window, but keeps the height of its design: on a small screen the scroll box scrolls it }
 procedure TForm1.FormResize(Sender: TObject);
+var
+  least: Integer;
 begin
-  Body.Height := Max(FBodyHeight, Round(BodyScroll.Height));
+  least := FBodyHeight;
+  {$IFDEF VCL}
+  least := ScaleValue(least);
+  {$ENDIF}
+  Body.Height := Max(least, Round(BodyScroll.Height));
 end;
 
 {$IFNDEF WEBLIB}

@@ -62,8 +62,9 @@ type
     Products: array[0..3] of Double;
   end;
 
-  { a row of the product table: its sparkline, its total and its change against the period before, and the part
-    of its last point before today (the days of the current week of the quarter before today) }
+  { a row of the product table: its sparkline, its total and its change against the revenue per day of the period
+    before, and the part of its last point before today (the days of the current week of the quarter before
+    today) }
   TProductRow = record
     Spark: TTMSFNCWidgetSparkline;
     ValueLabel: TLabel;
@@ -172,6 +173,8 @@ type
     FHours: array of THourSales;
     FEarlierOrders: Double;
     FEarlierRevenue: Double;
+    FOrdersPerDay: array of Double;
+    FRevenuePerDay: array of Double;
     FPreviousConversion: Double;
     FGoodColor: TTMSFNCGraphicsColor;
     FBadColor: TTMSFNCGraphicsColor;
@@ -180,7 +183,7 @@ type
     procedure AddHours;
     procedure FillToday;
     procedure AddOrder(AHour: Integer);
-    procedure AddVisits(ACount: Integer);
+    procedure AddVisits(AMSecs: Double);
     function TodaySales: THourSales;
     function PeriodSoFar: Double;
     procedure ShowPeriod;
@@ -243,14 +246,17 @@ const
   CProductShare: array[0..3] of Double = (0.145, 0.1, 0.075, 0.06);
   { the visits, product views, carts, checkouts and orders of an average day }
   CFunnelDay: array[0..4] of Double = (83000, 39600, 12000, 5100, CDayOrders);
-  { a tick brings fewer than this many visits and orders }
-  CTickVisits = 28;
-  CTickOrders = 2;
 
 { a factor of 1 that is off by at most ASpread (0.1: between 0.9 and 1.1) }
 function Noise(ASpread: Double): Double;
 begin
   Result := 1 + (2 * Random - 1) * ASpread;
+end;
+
+{ how many of ADayCount (the count of an average day) come in AMSecs: the part of the day, at random }
+function Arrivals(ADayCount, AMSecs: Double): Integer;
+begin
+  Result := Trunc(ADayCount * AMSecs / MSecsPerDay * Noise(0.5) + Random);
 end;
 
 { the product of the table an order is for, each as often as its share of the revenue; -1 for another product of
@@ -366,6 +372,18 @@ begin
   ACard.Value := AValue;
 end;
 
+{ the totals of a card: the periods before are counted up to the same moment as the current one (ADays), so they
+  grow with the clock and the change compares like with like }
+procedure SetTotals(ACard: TTMSFNCWidgetKPICard; const APerDay: array of Double; ADays, ACurrent: Double);
+var
+  I: Integer;
+begin
+  for I := 0 to High(APerDay) - 1 do
+    ACard.History[I].Value := APerDay[I] * ADays;
+  ACard.PreviousValue := APerDay[High(APerDay) - 1] * ADays;
+  SetCurrent(ACard, ACurrent);
+end;
+
 function SparkTotal(ASpark: TTMSFNCWidgetSparkline): Double;
 var
   I: Integer;
@@ -399,8 +417,13 @@ begin
   ShowPeriod;
   TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
   ThemeChanged(nil);
-  // the body keeps the height of its design as its least height (assigned here, after the form scaled it)
+  // the body keeps the height of its design as its least height; VCL keeps it at 96 DPI, FormResize scales it to
+  // the DPI of the monitor the window is on
+  {$IFDEF VCL}
+  FBodyHeight := Round(Body.Height / ScaleFactor);
+  {$ELSE}
   FBodyHeight := Round(Body.Height);
+  {$ENDIF}
   OnResize := {$IFDEF WEBLIB}@{$ENDIF}FormResize;
   FormResize(Self);
   {$IFNDEF WEBLIB}
@@ -458,13 +481,13 @@ begin
     FHours[AHour].Products[p] := FHours[AHour].Products[p] + amount;
 end;
 
-{ visits run through the funnel: some look at a product, fewer fill a cart and check out }
-procedure TForm1.AddVisits(ACount: Integer);
+{ the visits of AMSecs run through the funnel: some look at a product, fewer fill a cart and check out }
+procedure TForm1.AddVisits(AMSecs: Double);
 var
   I: Integer;
 begin
   for I := 0 to Funnel.Values.Count - 2 do
-    Funnel.Values[I].Value := Funnel.Values[I].Value + Round(ACount * CFunnelDay[I] / CFunnelDay[0] * Noise(0.5));
+    Funnel.Values[I].Value := Funnel.Values[I].Value + Arrivals(CFunnelDay[I], AMSecs);
 end;
 
 { the sales of today so far: the hours added up }
@@ -523,30 +546,32 @@ begin
   ShowSales;
 end;
 
+{ the cards: the periods as orders and revenue per day (ShowSales counts them up to now), the average order and the
+  return rate }
 procedure TForm1.FillCards;
 var
-  revenue, orders, average, returns: array of Double;
+  average, returns: array of Double;
   grow: Double;
   I: Integer;
 begin
-  SetLength(revenue, CHistoryCount);
-  SetLength(orders, CHistoryCount);
+  SetLength(FOrdersPerDay, CHistoryCount);
+  SetLength(FRevenuePerDay, CHistoryCount);
   SetLength(average, CHistoryCount);
   SetLength(returns, CHistoryCount);
   for I := 0 to CHistoryCount - 1 do
   begin
     // the shop grows a little over the periods
     grow := 0.85 + 0.15 * I / (CHistoryCount - 1);
-    orders[I] := Max(1, Round(CDayOrders * PeriodSoFar * grow * Noise(0.08)));
-    revenue[I] := orders[I] * COrderAverage * Noise(0.04);
-    average[I] := revenue[I] / orders[I];
+    FOrdersPerDay[I] := CDayOrders * grow * Noise(0.08);
+    FRevenuePerDay[I] := FOrdersPerDay[I] * COrderAverage * Noise(0.04);
+    average[I] := FRevenuePerDay[I] / FOrdersPerDay[I];
     returns[I] := CReturnRate * Noise(0.4);
   end;
   // the current period: the days before today are made up, ShowSales adds the orders of today
   FEarlierOrders := Round(CDayOrders * (CPeriodDays[FPeriod] - 1) * Noise(0.08));
   FEarlierRevenue := FEarlierOrders * COrderAverage * Noise(0.04);
-  FillCard(RevenueCard, revenue);
-  FillCard(OrdersCard, orders);
+  FillCard(RevenueCard, FRevenuePerDay);
+  FillCard(OrdersCard, FOrdersPerDay);
   FillCard(AverageCard, average);
   FillCard(ReturnsCard, returns);
   RevenueCard.DeltaCaption := CPreviousName[FPeriod];
@@ -571,16 +596,20 @@ begin
       for J := 1 to CPeriodPoints[FPeriod] do
         FProducts[I].Spark.Values.Add(dayRevenue * pointDays * Noise(0.4));
     FProducts[I].Earlier := dayRevenue * Max(0.0, pointDays - 1) * Noise(0.4);
-    FProducts[I].Previous := dayRevenue * PeriodSoFar * Noise(0.12);
+    FProducts[I].Previous := dayRevenue * Noise(0.12);
   end;
 end;
 
 procedure TForm1.ShowProduct(AIndex: Integer);
 var
-  total, change: Double;
+  total, previous, change: Double;
 begin
   total := SparkTotal(FProducts[AIndex].Spark);
-  change := (total / FProducts[AIndex].Previous - 1) * 100;
+  // the period before up to the same moment; nothing to compare with at the very start of the day
+  previous := FProducts[AIndex].Previous * PeriodSoFar;
+  change := 0;
+  if previous > 0 then
+    change := (total / previous - 1) * 100;
   SetText(FProducts[AIndex].ValueLabel, RevenueCard.Formatting.FormatValue(total, ''));
   if change >= 0 then
   begin
@@ -615,8 +644,8 @@ begin
   today := TodaySales;
   orders := FEarlierOrders + today.Orders;
   revenue := FEarlierRevenue + today.Revenue;
-  SetCurrent(RevenueCard, revenue);
-  SetCurrent(OrdersCard, orders);
+  SetTotals(RevenueCard, FRevenuePerDay, PeriodSoFar, revenue);
+  SetTotals(OrdersCard, FOrdersPerDay, PeriodSoFar, orders);
   if orders > 0 then
     SetCurrent(AverageCard, revenue / orders);
   Funnel.Values[Funnel.Values.Count - 1].Value := orders;
@@ -683,7 +712,8 @@ end;
 
 { live }
 
-{ the visits and orders of the tick go into the current hour; after midnight a new day starts }
+{ the visits and orders of the tick, as many as an average day brings in that time, go into the current hour;
+  after midnight a new day starts }
 procedure TForm1.LiveTimerTimer(Sender: TObject);
 var
   I: Integer;
@@ -694,8 +724,8 @@ begin
     ShowPeriod;
   end;
   AddHours;
-  AddVisits(Random(CTickVisits));
-  for I := 1 to Random(CTickOrders) do
+  AddVisits(LiveTimer.Interval);
+  for I := 1 to Arrivals(CDayOrders, LiveTimer.Interval) do
     AddOrder(High(FHours));
   ShowSales;
 end;
@@ -759,8 +789,14 @@ end;
 
 { the body fills the window, but keeps the height of its design: on a small screen the scroll box scrolls it }
 procedure TForm1.FormResize(Sender: TObject);
+var
+  least: Integer;
 begin
-  Body.Height := Max(FBodyHeight, Round(BodyScroll.Height));
+  least := FBodyHeight;
+  {$IFDEF VCL}
+  least := ScaleValue(least);
+  {$ENDIF}
+  Body.Height := Max(least, Round(BodyScroll.Height));
 end;
 
 {$IFNDEF WEBLIB}
