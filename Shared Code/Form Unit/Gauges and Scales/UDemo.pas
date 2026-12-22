@@ -10,7 +10,9 @@
     Inspector; the gauges, linear gauges and bullet graphs animate a new value, a set point shows it at once (it
     has no value animation);
   * the TTMSFNCThemeManager themes the FNC controls in Fluent Light or Fluent Dark; the header and the test
-    program are the framework's own controls, colored from the theme whenever it changes.
+    program are the framework's own controls, colored from the theme whenever it changes;
+  * in a narrower window the board shows two or one instrument to a row and the header buttons go under the title;
+    on WEB, where the window has no least width, the test program goes above the board.
 
   This unit runs the simulation: at every tick of the timer the readings move toward what the throttle, the brake
   load and the coolant set point ask for. The display options switch the bands, the value animation and the
@@ -47,12 +49,14 @@ uses
   {$ENDIF}
 
 type
-  { the bars of the page: a rectangle on FMX, a panel on VCL and WEB }
+  { the bars of the page: a rectangle on FMX, a panel on VCL and WEB; a group of controls: a layout on FMX }
   {$IFDEF FMX}
   TDemoBar = TRectangle;
+  TDemoPanel = TLayout;
   TDemoText = TPresentedTextControl;
   {$ELSE}
   TDemoBar = TPanel;
+  TDemoPanel = TPanel;
   TDemoText = TLabel;
   {$ENDIF}
 
@@ -96,6 +100,7 @@ type
     HeaderLine: TDemoBar;
     TitleLabel: TLabel;
     RunLabel: TLabel;
+    HeaderTools: TDemoPanel;
     LightButton: TDemoBar;
     DarkButton: TDemoBar;
     StopButton: TButton;
@@ -166,6 +171,11 @@ type
     FRunning: Boolean;
     FImperial: Boolean;
     FNoteColor: TTMSFNCGraphicsColor;
+    FHeaderRow: Single;
+    {$IFDEF WEBLIB}
+    FProgramWidth: Integer;
+    FProgramHeight: Integer;
+    {$ENDIF}
     procedure KeepMetricDesign;
     procedure StartRun;
     procedure Simulate;
@@ -175,6 +185,13 @@ type
     procedure ShowRun;
     function Shown(AReading: TReading; AValue: Double): Double;
     procedure ThemeChanged(Sender: TObject);
+    procedure FormResize(Sender: TObject);
+    procedure BoardResize(Sender: TObject);
+    procedure FitBoard;
+    function ScaledSize(ASize: Single): Single;
+    {$IFDEF WEBLIB}
+    procedure ArrangeProgram;
+    {$ENDIF}
     {$IFNDEF WEBLIB}
     procedure FitToScreen;
     {$ENDIF}
@@ -204,6 +221,11 @@ const
   CBrakeText = 'Brake load '#183' %.0f %%';
   CCoolantText = 'Coolant set point '#183' %.0f %s';
   CTargetText = 'target %s';
+  {$IFNDEF WEBLIB}
+  { the least width of the window, in pixels at 100 %: the board beside the test program shows an instrument to a
+    row }
+  CMinWidth = 640;
+  {$ENDIF}
 
   { the bench model: engine speed (x1000 rpm) and torque (Nm) follow the throttle, the brake load slows the engine
     down and asks more torque; the rest follows from them }
@@ -368,6 +390,56 @@ begin
   {$ENDIF}
 end;
 
+{ the width the buttons of the header need }
+function ToolsWidth(ATools: TDemoPanel): Single;
+var
+  I: Integer;
+  c: TControl;
+begin
+  Result := 0;
+  for I := 0 to ATools.{$IFDEF FMX}ControlsCount{$ELSE}ControlCount{$ENDIF} - 1 do
+  begin
+    c := ATools.Controls[I];
+    Result := Result + c.Width;
+    {$IFNDEF FMX}
+    if c.AlignWithMargins then
+    {$ENDIF}
+      Result := Result + c.Margins.Left + c.Margins.Right;
+  end;
+end;
+
+{ the header keeps its buttons at the right while they fit next to the title (ATitle: the width of the title and
+  what goes with it), else the buttons take a row of their own under the title; the detail shows while it fits.
+  ARow is the height of a row of the header }
+procedure FitHeader(AHeader: TDemoBar; ATools: TDemoPanel; ATitle: Single; ADetail: TLabel; ARow: Single);
+var
+  tools, beside: Single;
+  stacked: Boolean;
+begin
+  tools := ToolsWidth(ATools);
+  stacked := ATitle + tools > AHeader.Width;
+  beside := 0;
+  if not stacked then
+    beside := tools;
+  ADetail.Visible := ATitle + ADetail.Margins.Left + ADetail.Width + beside <= AHeader.Width;
+  AHeader.Height := Round(ARow * (1 + Ord(stacked)));
+  {$IFDEF FMX}
+  if stacked then
+    ATools.Align := TAlignLayout.Bottom
+  else
+    ATools.Align := TAlignLayout.Right;
+  {$ELSE}
+  if stacked then
+    ATools.Align := alBottom
+  else
+    ATools.Align := alRight;
+  {$ENDIF}
+  if stacked then
+    ATools.Height := Round(ARow)
+  else
+    ATools.Width := Round(tools);
+end;
+
 function TrackValue(ATrack: TTrackBar): Double;
 begin
   {$IFDEF FMX}
@@ -530,6 +602,27 @@ begin
   DisplayChanged(nil);
   TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
   ThemeChanged(nil);
+  // a row of the header keeps the height of its design; VCL keeps it at 96 DPI, ScaledSize scales it to the DPI of
+  // the monitor the window is on (Delphi 10.4 and later)
+  FHeaderRow := Header.Height;
+  {$IFDEF VCL}{$IF CompilerVersion >= 34}
+  FHeaderRow := FHeaderRow / ScaleFactor;
+  Constraints.MinWidth := ScaleValue(CMinWidth);
+  {$ELSE}
+  Constraints.MinWidth := CMinWidth;
+  {$IFEND}{$ENDIF}
+  {$IFDEF FMX}{$IF CompilerVersion >= 35}
+  Constraints.MinWidth := CMinWidth;
+  {$IFEND}{$ENDIF}
+  {$IFDEF WEBLIB}
+  // the test program above the board is as high as its controls, with its top margin below the last one
+  FProgramWidth := SidePanel.Width;
+  FProgramHeight := NewRunButton.Top + NewRunButton.Height + ProgramLabel.Margins.Top;
+  {$ENDIF}
+  Board.OnResize := {$IFDEF WEBLIB}@{$ENDIF}BoardResize;
+  OnResize := {$IFDEF WEBLIB}@{$ENDIF}FormResize;
+  FormResize(Self);
+  FitBoard;
   {$IFNDEF WEBLIB}
   FitToScreen;
   {$ENDIF}
@@ -755,6 +848,33 @@ begin
   AGraphics.DrawText(r, AItem.Control.Hint, False, gtaTrailing, gtaCenter);
 end;
 
+{ the board is as high as its tiles, with the margin above the first row below the last: the scroll box scrolls it }
+procedure TForm1.FitBoard;
+var
+  I: Integer;
+  r: TRectF;
+  top, bottom: Single;
+begin
+  top := Board.Height;
+  bottom := 0;
+  for I := 0 to Board.Tiles.Count - 1 do
+    if Board.Tiles[I].Visible then
+    begin
+      r := Board.TileRect(Board.Tiles[I]);
+      top := Min(top, r.Top);
+      bottom := Max(bottom, r.Bottom);
+    end;
+  if bottom > 0 then
+    Board.Height := Round(bottom + top);
+end;
+
+{ a new width can start or end a breakpoint: the board lays the tiles out for it before it is fitted }
+procedure TForm1.BoardResize(Sender: TObject);
+begin
+  Board.ArrangeTiles;
+  FitBoard;
+end;
+
 { theme }
 
 procedure TForm1.ThemeButtonClick(Sender: TObject);
@@ -780,7 +900,7 @@ begin
   {$IFDEF FMX}
   PaintTexts([BandsCheck, AnimateCheck, MetricRadio, ImperialRadio], t[ttText]);
   {$ELSE}
-  PaintBars([BandsRow, AnimateRow, UnitsPanel], t[ttSurface]);
+  PaintBars([HeaderTools, BandsRow, AnimateRow, UnitsPanel], t[ttSurface]);
   PaintTexts([BandsLabel, AnimateLabel, MetricLabel, ImperialLabel], t[ttText]);
   BoardScroll.Color := t[ttWindowBackground];
   {$ENDIF}
@@ -788,11 +908,61 @@ begin
   PaintButtons([StopButton, NewRunButton], t.Mode = tmDark);
   PaintSliders([ThrottleBar, BrakeBar, CoolantBar], t);
   {$ENDIF}
-  PaintSwitch(LightButton, t.Mode <> tmDark, t);
+  PaintSwitch(LightButton, t.Mode = tmLight, t);
   PaintSwitch(DarkButton, t.Mode = tmDark, t);
   FNoteColor := t[ttTextSecondary];
   Board.Invalidate;
 end;
+
+{ the window }
+
+procedure TForm1.FormResize(Sender: TObject);
+begin
+  FitHeader(Header, HeaderTools, TitleLabel.Margins.Left + TitleLabel.Width, RunLabel, ScaledSize(FHeaderRow));
+  {$IFDEF WEBLIB}
+  ArrangeProgram;
+  {$ENDIF}
+end;
+
+function TForm1.ScaledSize(ASize: Single): Single;
+begin
+  {$IFDEF VCL}{$IF CompilerVersion >= 34}
+  Result := ASize * ScaleFactor;
+  {$ELSE}
+  Result := ASize;
+  {$IFEND}{$ELSE}
+  Result := ASize;
+  {$ENDIF}
+end;
+
+{$IFDEF WEBLIB}
+{ the board beside the test program keeps at least the width of the program, else the program goes above the board,
+  in its scroll box }
+procedure TForm1.ArrangeProgram;
+var
+  above: Boolean;
+begin
+  above := Width - SideLine.Width < 2 * FProgramWidth;
+  if above = (SidePanel.Parent = BoardScroll) then
+    Exit;
+  SideLine.Visible := not above;
+  // the panel leaves its alignment before it moves, else it keeps the size the old one gave it
+  SidePanel.Align := alNone;
+  if above then
+  begin
+    SidePanel.Parent := BoardScroll;
+    SidePanel.SetBounds(0, 0, BoardScroll.Width, FProgramHeight);
+    SidePanel.Align := alTop;
+    Board.Top := SidePanel.Height;
+  end
+  else
+  begin
+    SidePanel.Parent := Self;
+    SidePanel.SetBounds(0, BoardScroll.Top, FProgramWidth, BoardScroll.Height);
+    SidePanel.Align := alLeft;
+  end;
+end;
+{$ENDIF}
 
 {$IFNDEF WEBLIB}
 { the board scrolls: on a small screen the window fits the work area }

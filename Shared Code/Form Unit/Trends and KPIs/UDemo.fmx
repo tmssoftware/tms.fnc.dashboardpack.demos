@@ -35,101 +35,109 @@ object Form1: TForm1
       Text = 'Sales overview'
       WordWrap = False
     end
-    object DayButton: TRectangle
+    object PeriodTools: TLayout
       Align = Left
-      Margins.Left = 16.000000000000000000
-      Margins.Top = 12.000000000000000000
-      Margins.Bottom = 12.000000000000000000
-      Position.X = 160.000000000000000000
-      Position.Y = 12.000000000000000000
-      Size.Width = 72.000000000000000000
-      Size.Height = 32.000000000000000000
+      Position.X = 144.000000000000000000
+      Size.Width = 304.000000000000000000
+      Size.Height = 56.000000000000000000
       Size.PlatformDefault = False
-      Stroke.Kind = None
-      OnClick = PeriodButtonClick
-      object DayText: TLabel
-        Align = Client
+      TabOrder = 1
+      object DayButton: TRectangle
+        Align = Left
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 12.000000000000000000
         Size.Width = 72.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 0
-        TextSettings.Font.Size = 12.000000000000000000
-        TextSettings.HorzAlign = Center
-        StyledSettings = [Family]
-        Text = 'Day'
-        WordWrap = False
+        Stroke.Kind = None
+        OnClick = PeriodButtonClick
+        object DayText: TLabel
+          Align = Client
+          Size.Width = 72.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Day'
+          WordWrap = False
+        end
       end
-    end
-    object WeekButton: TRectangle
-      Align = Left
-      Margins.Top = 12.000000000000000000
-      Margins.Bottom = 12.000000000000000000
-      Position.X = 232.000000000000000000
-      Position.Y = 12.000000000000000000
-      Size.Width = 72.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      Stroke.Kind = None
-      OnClick = PeriodButtonClick
-      object WeekText: TLabel
-        Align = Client
+      object WeekButton: TRectangle
+        Align = Left
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 88.000000000000000000
+        Position.Y = 12.000000000000000000
         Size.Width = 72.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 0
-        TextSettings.Font.Size = 12.000000000000000000
-        TextSettings.HorzAlign = Center
-        StyledSettings = [Family]
-        Text = 'Week'
-        WordWrap = False
+        Stroke.Kind = None
+        OnClick = PeriodButtonClick
+        object WeekText: TLabel
+          Align = Client
+          Size.Width = 72.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Week'
+          WordWrap = False
+        end
       end
-    end
-    object MonthButton: TRectangle
-      Align = Left
-      Margins.Top = 12.000000000000000000
-      Margins.Bottom = 12.000000000000000000
-      Position.X = 304.000000000000000000
-      Position.Y = 12.000000000000000000
-      Size.Width = 72.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      Stroke.Kind = None
-      OnClick = PeriodButtonClick
-      object MonthText: TLabel
-        Align = Client
+      object MonthButton: TRectangle
+        Align = Left
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 160.000000000000000000
+        Position.Y = 12.000000000000000000
         Size.Width = 72.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 0
-        TextSettings.Font.Size = 12.000000000000000000
-        TextSettings.HorzAlign = Center
-        StyledSettings = [Family]
-        Text = 'Month'
-        WordWrap = False
+        Stroke.Kind = None
+        OnClick = PeriodButtonClick
+        object MonthText: TLabel
+          Align = Client
+          Size.Width = 72.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Month'
+          WordWrap = False
+        end
       end
-    end
-    object QuarterButton: TRectangle
-      Align = Left
-      Margins.Top = 12.000000000000000000
-      Margins.Bottom = 12.000000000000000000
-      Position.X = 376.000000000000000000
-      Position.Y = 12.000000000000000000
-      Size.Width = 72.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      Stroke.Kind = None
-      OnClick = PeriodButtonClick
-      object QuarterText: TLabel
-        Align = Client
+      object QuarterButton: TRectangle
+        Align = Left
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 232.000000000000000000
+        Position.Y = 12.000000000000000000
         Size.Width = 72.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 0
-        TextSettings.Font.Size = 12.000000000000000000
-        TextSettings.HorzAlign = Center
-        StyledSettings = [Family]
-        Text = 'Quarter'
-        WordWrap = False
+        Stroke.Kind = None
+        OnClick = PeriodButtonClick
+        object QuarterText: TLabel
+          Align = Client
+          Size.Width = 72.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Quarter'
+          WordWrap = False
+        end
       end
     end
     object RangeLabel: TLabel
@@ -140,7 +148,7 @@ object Form1: TForm1
       Size.Width = 200.000000000000000000
       Size.Height = 56.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 1
+      TabOrder = 2
       AutoSize = True
       TextSettings.Font.Size = 12.000000000000000000
       StyledSettings = [Family]
@@ -452,6 +460,7 @@ object Form1: TForm1
             Size.Height = 56.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 2
+            Border.Kind = gskNone
             Appearance.Kind = spkLine
             Appearance.ShowMaximum = True
           end
@@ -553,6 +562,7 @@ object Form1: TForm1
             Size.Height = 56.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 2
+            Border.Kind = gskNone
             Appearance.Kind = spkArea
           end
           object Product2Value: TLabel
@@ -653,6 +663,7 @@ object Form1: TForm1
             Size.Height = 56.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 2
+            Border.Kind = gskNone
             Appearance.Kind = spkBars
           end
           object Product3Value: TLabel
@@ -753,6 +764,7 @@ object Form1: TForm1
             Size.Height = 56.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 2
+            Border.Kind = gskNone
             Appearance.Kind = spkLine
             Appearance.ShowMinimum = True
           end
@@ -868,6 +880,7 @@ object Form1: TForm1
               Size.Height = 144.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 0
+              Border.Kind = gskNone
               GraphType = gtBar
               BarGap = 2
               ValueFormat = '%.0n'
@@ -936,6 +949,7 @@ object Form1: TForm1
               Size.Height = 144.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 0
+              Border.Kind = gskNone
               CaptionOptions.Text = 'orders per visit'
               ArrowOptions.Width = 14
               ArrowOptions.HeadWidth = 30
@@ -1005,6 +1019,7 @@ object Form1: TForm1
             Size.Height = 199.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
+            Border.Kind = gskNone
             DistributionType = dtFunnel
             ValueType = vtAbsolute
             ValueFormatAbsolute = '%.0n'

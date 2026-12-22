@@ -50,81 +50,88 @@ object Form1: TForm1
       Text = 'Pipeline started 10:12 by the nightly schedule'
       WordWrap = False
     end
-    object RunButton: TButton
+    object HeaderTools: TLayout
       Align = Right
-      Margins.Left = 8.000000000000000000
-      Margins.Top = 12.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 12.000000000000000000
-      Position.X = 1156.000000000000000000
-      Position.Y = 12.000000000000000000
-      Size.Width = 100.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 3
-      Text = 'Run again'
-      OnClick = RunButtonClick
-    end
-    object PauseButton: TButton
-      Align = Right
-      Margins.Left = 16.000000000000000000
-      Margins.Top = 12.000000000000000000
-      Margins.Bottom = 12.000000000000000000
-      Position.X = 1058.000000000000000000
-      Position.Y = 12.000000000000000000
-      Size.Width = 90.000000000000000000
-      Size.Height = 32.000000000000000000
+      Size.Width = 358.000000000000000000
+      Size.Height = 56.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 2
-      Text = 'Pause'
-      OnClick = PauseButtonClick
-    end
-    object DarkButton: TRectangle
-      Align = Right
-      Margins.Top = 12.000000000000000000
-      Margins.Bottom = 12.000000000000000000
-      Position.X = 982.000000000000000000
-      Position.Y = 0.000000000000000000
-      Size.Width = 60.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      Stroke.Kind = None
-      OnClick = ThemeButtonClick
-      object DarkText: TLabel
-        Align = Client
+      object LightButton: TRectangle
+        Align = Right
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
         Size.Width = 60.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 0
-        TextSettings.Font.Size = 12.000000000000000000
-        TextSettings.HorzAlign = Center
-        StyledSettings = [Family]
-        Text = 'Dark'
-        WordWrap = False
+        Stroke.Kind = None
+        OnClick = ThemeButtonClick
+        object LightText: TLabel
+          Align = Client
+          Size.Width = 60.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Light'
+          WordWrap = False
+        end
       end
-    end
-    object LightButton: TRectangle
-      Align = Right
-      Margins.Top = 12.000000000000000000
-      Margins.Bottom = 12.000000000000000000
-      Position.X = 922.000000000000000000
-      Position.Y = 0.000000000000000000
-      Size.Width = 60.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      Stroke.Kind = None
-      OnClick = ThemeButtonClick
-      object LightText: TLabel
-        Align = Client
+      object DarkButton: TRectangle
+        Align = Right
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 60.000000000000000000
+        Position.Y = 0.000000000000000000
         Size.Width = 60.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 0
-        TextSettings.Font.Size = 12.000000000000000000
-        TextSettings.HorzAlign = Center
-        StyledSettings = [Family]
-        Text = 'Light'
-        WordWrap = False
+        Stroke.Kind = None
+        OnClick = ThemeButtonClick
+        object DarkText: TLabel
+          Align = Client
+          Size.Width = 60.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Dark'
+          WordWrap = False
+        end
+      end
+      object PauseButton: TButton
+        Align = Right
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 136.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 90.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'Pause'
+        OnClick = PauseButtonClick
+      end
+      object RunButton: TButton
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 234.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Text = 'Run again'
+        OnClick = RunButtonClick
       end
     end
   end
@@ -429,6 +436,14 @@ object Form1: TForm1
       Columns = 4
       RowHeight = 120
       OnAfterDrawTile = BoardAfterDrawTile
+      Breakpoints = <
+        item
+          Columns = 1
+        end
+        item
+          MaxWidth = 1000
+          Columns = 2
+        end>
       object OverallPanel: TLayout
         Position.X = 36.000000000000000000
         Position.Y = 72.000000000000000000
@@ -444,6 +459,7 @@ object Form1: TForm1
           Size.Height = 196.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
+          Border.Kind = gskNone
           Legend.Position = lpOnCircle
           CircleOptions.Thickness = 10
           CircleOptions.Gap = 4

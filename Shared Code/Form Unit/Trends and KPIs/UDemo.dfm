@@ -44,93 +44,107 @@ object Form1: TForm1
       ParentFont = False
       Layout = tlCenter
     end
-    object DayButton: TPanel
+    object PeriodTools: TPanel
       Align = alLeft
       AlignWithMargins = True
-      Margins.Left = 16
-      Margins.Top = 12
+      Margins.Left = 0
+      Margins.Top = 0
       Margins.Right = 0
-      Margins.Bottom = 12
-      Left = 160
-      Top = 12
-      Width = 72
-      Height = 32
+      Margins.Bottom = 0
+      Left = 144
+      Width = 304
+      Height = 56
       BorderStyle = bsNone
-      Caption = 'Day'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
+      ShowCaption = False
       TabOrder = 0
-      OnClick = PeriodButtonClick
-    end
-    object WeekButton: TPanel
-      Align = alLeft
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 0
-      Margins.Bottom = 12
-      Left = 232
-      Top = 12
-      Width = 72
-      Height = 32
-      BorderStyle = bsNone
-      Caption = 'Week'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
-      TabOrder = 1
-      OnClick = PeriodButtonClick
-    end
-    object MonthButton: TPanel
-      Align = alLeft
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 0
-      Margins.Bottom = 12
-      Left = 304
-      Top = 12
-      Width = 72
-      Height = 32
-      BorderStyle = bsNone
-      Caption = 'Month'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
-      TabOrder = 2
-      OnClick = PeriodButtonClick
-    end
-    object QuarterButton: TPanel
-      Align = alLeft
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 0
-      Margins.Bottom = 12
-      Left = 376
-      Top = 12
-      Width = 72
-      Height = 32
-      BorderStyle = bsNone
-      Caption = 'Quarter'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
-      TabOrder = 3
-      OnClick = PeriodButtonClick
+      object DayButton: TPanel
+        Align = alLeft
+        AlignWithMargins = True
+        Margins.Left = 16
+        Margins.Top = 12
+        Margins.Right = 0
+        Margins.Bottom = 12
+        Left = 16
+        Top = 12
+        Width = 72
+        Height = 32
+        BorderStyle = bsNone
+        Caption = 'Day'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 0
+        OnClick = PeriodButtonClick
+      end
+      object WeekButton: TPanel
+        Align = alLeft
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 12
+        Margins.Right = 0
+        Margins.Bottom = 12
+        Left = 88
+        Top = 12
+        Width = 72
+        Height = 32
+        BorderStyle = bsNone
+        Caption = 'Week'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 1
+        OnClick = PeriodButtonClick
+      end
+      object MonthButton: TPanel
+        Align = alLeft
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 12
+        Margins.Right = 0
+        Margins.Bottom = 12
+        Left = 160
+        Top = 12
+        Width = 72
+        Height = 32
+        BorderStyle = bsNone
+        Caption = 'Month'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 2
+        OnClick = PeriodButtonClick
+      end
+      object QuarterButton: TPanel
+        Align = alLeft
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 12
+        Margins.Right = 0
+        Margins.Bottom = 12
+        Left = 232
+        Top = 12
+        Width = 72
+        Height = 32
+        BorderStyle = bsNone
+        Caption = 'Quarter'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 3
+        OnClick = PeriodButtonClick
+      end
     end
     object RangeLabel: TLabel
       Align = alLeft
@@ -496,6 +510,7 @@ object Form1: TForm1
             Appearance.Kind = spkLine
             Appearance.ShowMaximum = True
             TabOrder = 1
+            Border.Kind = gskNone
           end
           object Product1Value: TLabel
             Align = alLeft
@@ -621,6 +636,7 @@ object Form1: TForm1
             Height = 56
             Appearance.Kind = spkArea
             TabOrder = 1
+            Border.Kind = gskNone
           end
           object Product2Value: TLabel
             Align = alLeft
@@ -746,6 +762,7 @@ object Form1: TForm1
             Height = 56
             Appearance.Kind = spkBars
             TabOrder = 1
+            Border.Kind = gskNone
           end
           object Product3Value: TLabel
             Align = alLeft
@@ -872,6 +889,7 @@ object Form1: TForm1
             Appearance.Kind = spkLine
             Appearance.ShowMinimum = True
             TabOrder = 1
+            Border.Kind = gskNone
           end
           object Product4Value: TLabel
             Align = alLeft
@@ -1026,6 +1044,7 @@ object Form1: TForm1
               ShowMaximum = True
               ValueAnimation.Active = True
               TabOrder = 1
+              Border.Kind = gskNone
             end
           end
           object ConversionTile: TPanel
@@ -1102,6 +1121,7 @@ object Form1: TForm1
               ValueAnimation.Active = True
               OnGetValueText = ConversionArrowGetValueText
               TabOrder = 1
+              Border.Kind = gskNone
             end
           end
         end
@@ -1172,6 +1192,7 @@ object Form1: TForm1
             Width = 432
             Height = 199
             TabOrder = 1
+            Border.Kind = gskNone
             DistributionType = dtFunnel
             ValueType = vtAbsolute
             ValueFormatAbsolute = '%.0n'

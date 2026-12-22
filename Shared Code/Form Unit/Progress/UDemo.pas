@@ -11,7 +11,9 @@
     amber and red as the deploy window closes, a marquee while test jobs wait for an agent and a continuous
     marquee while the symbols are indexed;
   * the TTMSFNCThemeManager themes the FNC controls in Fluent Light or Fluent Dark; the framework's controls are
-    colored from the theme whenever it changes.
+    colored from the theme whenever it changes;
+  * in a narrower window the board shows two or one tile to a row, the step bar leaves out the names of the steps
+    and the header buttons go under the title.
 
   This unit runs the pipeline: every tick of the timer stands for some seconds of work of the current stage. }
 
@@ -72,6 +74,7 @@ type
     HeaderLine: TDemoBar;
     TitleLabel: TLabel;
     StartedLabel: TLabel;
+    HeaderTools: TDemoPanel;
     LightButton: TDemoBar;
     DarkButton: TDemoBar;
     PauseButton: TButton;
@@ -164,6 +167,9 @@ type
     FPipelineSeconds: Double;
     FPaused: Boolean;
     FNoteColor: TTMSFNCGraphicsColor;
+    FHeaderRow: Single;
+    FStepGap: Single;
+    FLineGap: Single;
     function Part(const AName: string; AStage: Integer): TComponent;
     function StateOf(AStage: Integer): TStageState;
     function CurrentStage: Integer;
@@ -175,6 +181,12 @@ type
     procedure ShowStages(ATheme: TTMSFNCResolvedTheme);
     procedure ShowWidgets;
     procedure ThemeChanged(Sender: TObject);
+    procedure FormResize(Sender: TObject);
+    procedure ArrangeSteps;
+    procedure OverallPanelResize(Sender: TObject);
+    procedure BoardResize(Sender: TObject);
+    procedure FitBoard;
+    function ScaledSize(ASize: Single): Single;
     {$IFNDEF WEBLIB}
     procedure FitToScreen;
     {$ENDIF}
@@ -211,6 +223,7 @@ const
   CUploadText = '%.2f of %.1f GB';
   CDeployText = '%.0f min left';
   CQueuedText = '%d jobs queued';
+  COneQueuedText = '1 job queued';
   CNoQueueText = 'No jobs queued';
   CSymbolsText = '%.1fk';
 
@@ -231,6 +244,10 @@ const
   { the test jobs that wait for an agent before the tests start, and the symbols indexed in a tick }
   CQueuedJobs = 6;
   CSymbolStep = 380;
+  {$IFNDEF WEBLIB}
+  { the least width of the window, in pixels at 100 %: the board shows a tile to a row }
+  CMinWidth = 380;
+  {$ENDIF}
 
 procedure PaintBars(const ABars: array of TDemoBar; AColor: TTMSFNCGraphicsColor);
 var
@@ -317,6 +334,102 @@ begin
   {$ENDIF}
 end;
 
+{ the width the buttons of the header need }
+function ToolsWidth(ATools: TDemoPanel): Single;
+var
+  I: Integer;
+  c: TControl;
+begin
+  Result := 0;
+  for I := 0 to ATools.{$IFDEF FMX}ControlsCount{$ELSE}ControlCount{$ENDIF} - 1 do
+  begin
+    c := ATools.Controls[I];
+    Result := Result + c.Width;
+    {$IFNDEF FMX}
+    if c.AlignWithMargins then
+    {$ENDIF}
+      Result := Result + c.Margins.Left + c.Margins.Right;
+  end;
+end;
+
+{ the header keeps its buttons at the right while they fit next to the title (ATitle: the width of the title and
+  what goes with it), else the buttons take a row of their own under the title; the detail shows while it fits.
+  ARow is the height of a row of the header }
+procedure FitHeader(AHeader: TDemoBar; ATools: TDemoPanel; ATitle: Single; ADetail: TLabel; ARow: Single);
+var
+  tools, beside: Single;
+  stacked: Boolean;
+begin
+  tools := ToolsWidth(ATools);
+  stacked := ATitle + tools > AHeader.Width;
+  beside := 0;
+  if not stacked then
+    beside := tools;
+  ADetail.Visible := ATitle + ADetail.Margins.Left + ADetail.Width + beside <= AHeader.Width;
+  AHeader.Height := Round(ARow * (1 + Ord(stacked)));
+  {$IFDEF FMX}
+  if stacked then
+    ATools.Align := TAlignLayout.Bottom
+  else
+    ATools.Align := TAlignLayout.Right;
+  {$ELSE}
+  if stacked then
+    ATools.Align := alBottom
+  else
+    ATools.Align := alRight;
+  {$ENDIF}
+  if stacked then
+    ATools.Height := Round(ARow)
+  else
+    ATools.Width := Round(tools);
+end;
+
+{ the width of the text of a label in its font }
+function TextWidth(ALabel: TLabel): Single;
+var
+  g: TTMSFNCGraphics;
+begin
+  g := TTMSFNCGraphics.CreateBitmapCanvas;
+  try
+    {$IFDEF FMX}
+    g.Font.Assign(ALabel.TextSettings.Font);
+    Result := g.CalculateTextWidth(ALabel.Text);
+    {$ELSE}
+    g.Font.Assign(ALabel.Font);
+    Result := g.CalculateTextWidth(ALabel.Caption);
+    {$ENDIF}
+  finally
+    g.Free;
+  end;
+end;
+
+{ a color that differs from AOther: AColor, or AFallback where a theme (High Contrast) gives both the same color }
+function Distinct(AColor, AOther, AFallback: TTMSFNCGraphicsColor): TTMSFNCGraphicsColor;
+begin
+  Result := AColor;
+  if AColor = AOther then
+    Result := AFallback;
+end;
+
+{ the place of a control in its parent, from the left }
+function ControlX(AControl: TControl): Single;
+begin
+  {$IFDEF FMX}
+  Result := AControl.Position.X;
+  {$ELSE}
+  Result := AControl.Left;
+  {$ENDIF}
+end;
+
+procedure SetControlX(AControl: TControl; ALeft: Single);
+begin
+  {$IFDEF FMX}
+  AControl.Position.X := ALeft;
+  {$ELSE}
+  AControl.Left := Round(ALeft);
+  {$ENDIF}
+end;
+
 function TimeText(ASeconds: Double): string;
 begin
   Result := Format('%d:%.2d', [Trunc(ASeconds) div 60, Trunc(ASeconds) mod 60]);
@@ -331,6 +444,27 @@ begin
   TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
   ThemeChanged(nil);
   StartPipeline(CStartedText);
+  // a row of the header and the gaps of the step bar keep the sizes of their design; VCL keeps them at 96 DPI,
+  // ScaledSize scales them to the DPI of the monitor the window is on (Delphi 10.4 and later)
+  FHeaderRow := Header.Height;
+  FStepGap := ControlX(Step1Name) - ControlX(Step1Badge) - Step1Badge.Width;
+  FLineGap := ControlX(Step2Badge) - ControlX(Step1Line) - Step1Line.Width;
+  {$IFDEF VCL}{$IF CompilerVersion >= 34}
+  FHeaderRow := FHeaderRow / ScaleFactor;
+  FStepGap := FStepGap / ScaleFactor;
+  FLineGap := FLineGap / ScaleFactor;
+  Constraints.MinWidth := ScaleValue(CMinWidth);
+  {$ELSE}
+  Constraints.MinWidth := CMinWidth;
+  {$IFEND}{$ENDIF}
+  {$IFDEF FMX}{$IF CompilerVersion >= 35}
+  Constraints.MinWidth := CMinWidth;
+  {$IFEND}{$ENDIF}
+  Board.OnResize := {$IFDEF WEBLIB}@{$ENDIF}BoardResize;
+  OverallPanel.OnResize := {$IFDEF WEBLIB}@{$ENDIF}OverallPanelResize;
+  OnResize := {$IFDEF WEBLIB}@{$ENDIF}FormResize;
+  FormResize(Self);
+  FitBoard;
   {$IFNDEF WEBLIB}
   FitToScreen;
   {$ENDIF}
@@ -492,7 +626,8 @@ begin
         nameColor := ATheme[ttAccent];
       end;
     else
-      badgeColor := ATheme[ttTrack];
+      // the number stays readable on the badge, also where a theme (High Contrast) gives both the same color
+      badgeColor := Distinct(ATheme[ttTrack], ATheme[ttTextSecondary], ATheme[ttTextDisabled]);
       markColor := ATheme[ttTextSecondary];
       nameColor := ATheme[ttTextSecondary];
     end;
@@ -509,22 +644,24 @@ end;
 procedure TForm1.ShowStages(ATheme: TTMSFNCResolvedTheme);
 var
   I: Integer;
-  stateColor: TTMSFNCGraphicsColor;
+  stateColor, trackColor: TTMSFNCGraphicsColor;
   track, bar: TDemoBar;
 begin
+  // the track stays apart from a done bar, also where a theme (High Contrast) gives both the same color
+  trackColor := Distinct(ATheme[ttTrack], ATheme[ttSuccess], ATheme[ttTextDisabled]);
   for I := 0 to High(CStages) do
   begin
     case StateOf(I) of
       ssDone: stateColor := ATheme[ttSuccess];
       ssRunning: stateColor := ATheme[ttAccent];
     else
-      stateColor := ATheme[ttTrack];
+      stateColor := trackColor;
     end;
     track := Part('Stage%dTrack', I) as TDemoBar;
     bar := Part('Stage%dFill', I) as TDemoBar;
     PaintBars([Part('Stage%dRow', I) as TDemoBar], ATheme[ttSurface]);
     PaintBars([Part('Stage%dDot', I) as TDemoBar, bar], stateColor);
-    PaintBars([track], ATheme[ttTrack]);
+    PaintBars([track], trackColor);
     bar.Width := Round(track.Width * FDone[I] / CStages[I].Work);
     bar.Visible := FDone[I] > 0;
     PaintTexts([Part('Stage%dName', I) as TLabel], ATheme[ttText]);
@@ -558,8 +695,10 @@ begin
   { the test jobs queue until the tests start, then they get an agent one by one }
   queued := Ceil(CQueuedJobs * (1 - FDone[CTests] / CStages[CTests].Work));
   AgentMarquee.MarqueeAnimation.Active := running and (queued > 0);
-  if queued > 0 then
+  if queued > 1 then
     AgentMarquee.CaptionOptions.Text := Format(CQueuedText, [queued])
+  else if queued = 1 then
+    AgentMarquee.CaptionOptions.Text := COneQueuedText
   else
     AgentMarquee.CaptionOptions.Text := CNoQueueText;
 
@@ -591,6 +730,33 @@ begin
   AGraphics.DrawText(r, AItem.Control.Hint, False, gtaTrailing, gtaCenter);
 end;
 
+{ the board is as high as its tiles, with the margin above the first row below the last: the scroll box scrolls it }
+procedure TForm1.FitBoard;
+var
+  I: Integer;
+  r: TRectF;
+  top, bottom: Single;
+begin
+  top := Board.Height;
+  bottom := 0;
+  for I := 0 to Board.Tiles.Count - 1 do
+    if Board.Tiles[I].Visible then
+    begin
+      r := Board.TileRect(Board.Tiles[I]);
+      top := Min(top, r.Top);
+      bottom := Max(bottom, r.Bottom);
+    end;
+  if bottom > 0 then
+    Board.Height := Round(bottom + top);
+end;
+
+{ a new width can start or end a breakpoint: the board lays the tiles out for it before it is fitted }
+procedure TForm1.BoardResize(Sender: TObject);
+begin
+  Board.ArrangeTiles;
+  FitBoard;
+end;
+
 { theme }
 
 procedure TForm1.ThemeButtonClick(Sender: TObject);
@@ -614,10 +780,10 @@ begin
   PaintBars([StepBar], t[ttWindowBackground]);
   PaintTexts([TitleLabel, OverallValueLabel], t[ttText]);
   PaintTexts([StartedLabel, OverallNoteLabel], t[ttTextSecondary]);
-  PaintSwitch(LightButton, t.Mode <> tmDark, t);
+  PaintSwitch(LightButton, t.Mode = tmLight, t);
   PaintSwitch(DarkButton, t.Mode = tmDark, t);
   {$IFNDEF FMX}
-  PaintBars([OverallPanel, StagesPanel], t[ttSurface]);
+  PaintBars([HeaderTools, OverallPanel, StagesPanel], t[ttSurface]);
   BoardScroll.Color := t[ttWindowBackground];
   {$ENDIF}
   FNoteColor := t[ttTextSecondary];
@@ -626,6 +792,73 @@ begin
   {$ENDIF}
   ShowPipeline;
   Board.Invalidate;
+end;
+
+{ the window }
+
+procedure TForm1.FormResize(Sender: TObject);
+begin
+  FitHeader(Header, HeaderTools, TitleLabel.Margins.Left + TitleLabel.Width, StartedLabel, ScaledSize(FHeaderRow));
+  ArrangeSteps;
+end;
+
+{ the percentage and the note show beside the rings while the tile has room for them }
+procedure TForm1.OverallPanelResize(Sender: TObject);
+var
+  room: Boolean;
+begin
+  room := OverallPanel.Width >= ControlX(OverallNoteLabel) + TextWidth(OverallNoteLabel);
+  OverallValueLabel.Visible := room;
+  OverallNoteLabel.Visible := room;
+end;
+
+function TForm1.ScaledSize(ASize: Single): Single;
+begin
+  {$IFDEF VCL}{$IF CompilerVersion >= 34}
+  Result := ASize * ScaleFactor;
+  {$ELSE}
+  Result := ASize;
+  {$IFEND}{$ELSE}
+  Result := ASize;
+  {$ENDIF}
+end;
+
+{ the steps keep the margin, the gaps and the sizes of their design; the lines between them take the width that is
+  left. Where a line would be shorter than a badge, the names of the steps are left out }
+procedure TForm1.ArrangeSteps;
+var
+  I, count: Integer;
+  margin, badge, name, gap, after, line, x: Single;
+  named: Boolean;
+begin
+  count := Length(CStages);
+  margin := ControlX(Step1Badge);
+  badge := Step1Badge.Width;
+  name := Step1Name.Width;
+  gap := ScaledSize(FStepGap);
+  after := ScaledSize(FLineGap);
+  line := (StepBar.Width - 2 * margin - count * (badge + gap + name) - (count - 1) * (gap + after)) / (count - 1);
+  named := line >= badge;
+  if not named then
+    line := (StepBar.Width - 2 * margin - count * badge - (count - 1) * (gap + after)) / (count - 1);
+  x := margin;
+  for I := 0 to count - 1 do
+  begin
+    SetControlX(Part('Step%dBadge', I) as TControl, x);
+    x := x + badge + gap;
+    (Part('Step%dName', I) as TControl).Visible := named;
+    if named then
+    begin
+      SetControlX(Part('Step%dName', I) as TControl, x);
+      x := x + name + gap;
+    end;
+    if I < count - 1 then
+    begin
+      SetControlX(Part('Step%dLine', I) as TControl, x);
+      (Part('Step%dLine', I) as TControl).Width := Max(0, Round(line));
+      x := x + line + after;
+    end;
+  end;
 end;
 
 {$IFNDEF WEBLIB}

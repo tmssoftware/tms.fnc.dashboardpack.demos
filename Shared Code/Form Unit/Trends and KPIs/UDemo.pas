@@ -49,8 +49,10 @@ type
   { the bars and panels of the page: a rectangle on FMX, a panel on VCL and WEB }
   {$IFDEF FMX}
   TDemoBar = TRectangle;
+  TDemoPanel = TLayout;
   {$ELSE}
   TDemoBar = TPanel;
+  TDemoPanel = TPanel;
   {$ENDIF}
 
   TDemoPeriod = (dpDay, dpWeek, dpMonth, dpQuarter);
@@ -79,6 +81,7 @@ type
     Header: TDemoBar;
     HeaderLine: TDemoBar;
     TitleLabel: TLabel;
+    PeriodTools: TDemoPanel;
     DayButton: TDemoBar;
     WeekButton: TDemoBar;
     MonthButton: TDemoBar;
@@ -180,6 +183,8 @@ type
     FBadColor: TTMSFNCGraphicsColor;
     FPanelHeight: Single;
     FProductWidth: Single;
+    FHeaderRow: Single;
+    FPeriodsLeft: Single;
     procedure StartDay;
     procedure AddHours;
     procedure FillToday;
@@ -240,10 +245,9 @@ const
   CHistoryCount = 12;
   { the least width of a side tile, in pixels at 100 %: in a narrower body the side tiles go under the product table }
   CTileMinWidth = 180;
-  {$IFNDEF WEBLIB}
-  { the least width of the window, in pixels at 100 % }
+  { the least width of the window, in pixels at 100 %; a browser window can be narrower: there the body keeps this
+    width and scrolls }
   CMinWidth = 720;
-  {$ENDIF}
   { an order is worth between these amounts; an average day of the shop has this many orders, and this percentage
     of the orders comes back }
   COrderLow = 40;
@@ -442,6 +446,24 @@ begin
   AddToTabOrder([Body, KpiRow, ProductPanel, Product1, Product2, Product3, Product4, SidePanel, SideRow, OrdersTile,
     ConversionTile, FunnelTile]);
   {$ENDIF}
+  // the panels keep the height, the product table the width and a row of the header the height of their design; VCL
+  // keeps them at 96 DPI, ScaledSize scales them to the DPI of the monitor the window is on (Delphi 10.4 and later)
+  FPanelHeight := ProductPanel.Height;
+  FProductWidth := ProductPanel.Width;
+  FHeaderRow := Header.Height;
+  FPeriodsLeft := DayButton.Margins.Left;
+  {$IFDEF VCL}{$IF CompilerVersion >= 34}
+  FPanelHeight := FPanelHeight / ScaleFactor;
+  FProductWidth := FProductWidth / ScaleFactor;
+  FHeaderRow := FHeaderRow / ScaleFactor;
+  FPeriodsLeft := FPeriodsLeft / ScaleFactor;
+  Constraints.MinWidth := ScaleValue(CMinWidth);
+  {$ELSE}
+  Constraints.MinWidth := CMinWidth;
+  {$IFEND}{$ENDIF}
+  {$IFDEF FMX}{$IF CompilerVersion >= 35}
+  Constraints.MinWidth := CMinWidth;
+  {$IFEND}{$ENDIF}
   FProducts[0] := ProductRow(Product1Spark, Product1Value, Product1Change);
   FProducts[1] := ProductRow(Product2Spark, Product2Value, Product2Change);
   FProducts[2] := ProductRow(Product3Spark, Product3Value, Product3Change);
@@ -451,20 +473,6 @@ begin
   ShowPeriod;
   TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
   ThemeChanged(nil);
-  // the panels keep the height and the product table the width of their design; VCL keeps them at 96 DPI,
-  // ScaledSize scales them to the DPI of the monitor the window is on (Delphi 10.4 and later)
-  FPanelHeight := ProductPanel.Height;
-  FProductWidth := ProductPanel.Width;
-  {$IFDEF VCL}{$IF CompilerVersion >= 34}
-  FPanelHeight := FPanelHeight / ScaleFactor;
-  FProductWidth := FProductWidth / ScaleFactor;
-  Constraints.MinWidth := ScaleValue(CMinWidth);
-  {$ELSE}
-  Constraints.MinWidth := CMinWidth;
-  {$IFEND}{$ENDIF}
-  {$IFDEF FMX}{$IF CompilerVersion >= 35}
-  Constraints.MinWidth := CMinWidth;
-  {$IFEND}{$ENDIF}
   OnResize := {$IFDEF WEBLIB}@{$ENDIF}FormResize;
   FormResize(Self);
   {$IFNDEF WEBLIB}
@@ -795,6 +803,7 @@ begin
   PaintBars([Body, KpiRow, SidePanel, SideRow], t[ttWindowBackground]);
   {$IFNDEF FMX}
   BodyScroll.Color := t[ttWindowBackground];
+  PaintBars([PeriodTools], t[ttSurface]);
   {$ENDIF}
   PaintBars([Header, ProductPanel, ProductHead, Product1, Product1Info, Product2, Product2Info, Product3, Product3Info,
     Product4, Product4Info, OrdersTile, OrdersHead, ConversionTile, ConversionHead, FunnelTile, FunnelHead],
@@ -824,7 +833,7 @@ begin
   PaintSwitch(WeekButton, FPeriod = dpWeek, t);
   PaintSwitch(MonthButton, FPeriod = dpMonth, t);
   PaintSwitch(QuarterButton, FPeriod = dpQuarter, t);
-  PaintSwitch(LightButton, t.Mode <> tmDark, t);
+  PaintSwitch(LightButton, t.Mode = tmLight, t);
   PaintSwitch(DarkButton, t.Mode = tmDark, t);
 end;
 
@@ -847,12 +856,44 @@ begin
   {$ENDIF}
 end;
 
-{ the date range shows while the header has room for it }
+{ the period buttons follow the title while they fit between it and the theme switch, else they take a row of their
+  own under the title, in line with it; the date range shows while the header has room for it }
 procedure TForm1.FitHeader;
+var
+  title, periods, switch, row: Single;
+  stacked: Boolean;
 begin
-  RangeLabel.Visible := TitleLabel.Margins.Left + TitleLabel.Width + DayButton.Margins.Left + DayButton.Width +
-    WeekButton.Width + MonthButton.Width + QuarterButton.Width + RangeLabel.Margins.Left + RangeLabel.Width +
-    LightButton.Width + DarkButton.Width + DarkButton.Margins.Right <= Header.Width;
+  title := TitleLabel.Margins.Left + TitleLabel.Width;
+  periods := ScaledSize(FPeriodsLeft) + DayButton.Width + WeekButton.Width + MonthButton.Width + QuarterButton.Width;
+  switch := LightButton.Width + DarkButton.Width + DarkButton.Margins.Right;
+  stacked := title + periods + switch > Header.Width;
+  RangeLabel.Visible := title + Ord(not stacked) * periods + RangeLabel.Margins.Left + RangeLabel.Width + switch <=
+    Header.Width;
+  row := ScaledSize(FHeaderRow);
+  Header.Height := Round(row * (1 + Ord(stacked)));
+  if stacked then
+  begin
+    DayButton.Margins.Left := Round(TitleLabel.Margins.Left);
+    {$IFDEF FMX}
+    PeriodTools.Align := TAlignLayout.Bottom;
+    {$ELSE}
+    PeriodTools.Align := alBottom;
+    {$ENDIF}
+    PeriodTools.Height := Round(row);
+  end
+  else
+  begin
+    DayButton.Margins.Left := Round(ScaledSize(FPeriodsLeft));
+    // the buttons go back between the title and the date range
+    {$IFDEF FMX}
+    PeriodTools.Position.X := title;
+    PeriodTools.Align := TAlignLayout.Left;
+    {$ELSE}
+    PeriodTools.Left := Round(title);
+    PeriodTools.Align := alLeft;
+    {$ENDIF}
+    PeriodTools.Width := Round(periods);
+  end;
 end;
 
 { the KPI cards in a row and the side tiles beside the product table, or in a narrow body the cards in two rows and
@@ -864,6 +905,16 @@ var
   narrow: Boolean;
   least, columns: Integer;
 begin
+  {$IFDEF WEBLIB}
+  // a browser window can be narrower than the least width: the body keeps it and the scroll box scrolls sideways
+  if BodyScroll.Width < CMinWidth then
+  begin
+    Body.Align := alNone;
+    Body.Width := CMinWidth;
+  end
+  else
+    Body.Align := alTop;
+  {$ENDIF}
   gap := KpiRow.Margins.Bottom;
   panel := ScaledSize(FPanelHeight);
   narrow := Body.Width - Body.Padding.Left - Body.Padding.Right < ScaledSize(FProductWidth + 2 * CTileMinWidth) +

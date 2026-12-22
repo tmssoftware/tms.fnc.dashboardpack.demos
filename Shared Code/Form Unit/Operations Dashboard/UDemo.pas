@@ -153,6 +153,8 @@ type
     FReadings: TDemoDataSet;
     FLines: TDemoDataSet;
     FDesignedLayout: string;
+    FHeaderRow: Single;
+    FHintRow: Single;
     function NewDataSet(ASource: TDataSource): TDemoDataSet;
     procedure OpenDataSet(ADataSet: TDemoDataSet);
     procedure CreateData;
@@ -168,6 +170,7 @@ type
     procedure ThemeChanged(Sender: TObject);
     procedure FormResize(Sender: TObject);
     procedure BoardResize(Sender: TObject);
+    function ScaledSize(ASize: Single): Single;
     {$IFNDEF WEBLIB}
     procedure FitToScreen;
     {$ENDIF}
@@ -354,26 +357,6 @@ begin
   end;
 end;
 
-{ the row the buttons of a bar need: their height and margins }
-function ToolsHeight(ATools: TDemoPanel): Single;
-var
-  I: Integer;
-  c: TControl;
-  h: Single;
-begin
-  Result := 0;
-  for I := 0 to ATools.{$IFDEF FMX}ControlsCount{$ELSE}ControlCount{$ENDIF} - 1 do
-  begin
-    c := ATools.Controls[I];
-    h := c.Height;
-    {$IFNDEF FMX}
-    if c.AlignWithMargins then
-    {$ENDIF}
-      h := h + c.Margins.Top + c.Margins.Bottom;
-    Result := Max(Result, h);
-  end;
-end;
-
 { the size of the text of a label in its font: on one line, or wrapped at words within AWidth }
 function TextSize(ALabel: TLabel; AWidth: Single; AWrap: Boolean): TSizeF;
 var
@@ -396,13 +379,14 @@ end;
 { a bar keeps its buttons at the right of its texts while they fit next to the title, else the buttons take a row of
   their own under the texts. The second text of the header shows while it fits; the hint of the hint bar (AWrap) is
   never hidden: it needs its whole line beside the buttons, else the buttons go under it and the hint wraps at words,
-  the bar growing with its lines }
-procedure FitBar(ABar: TDemoBar; ATools: TDemoPanel; ATitle, ADetail: TLabel; AWrap: Boolean);
+  the bar growing with its lines. ARow is the height of a row of the bar: the height of its design, not that of its
+  buttons, which stretch with the bar }
+procedure FitBar(ABar: TDemoBar; ATools: TDemoPanel; ATitle, ADetail: TLabel; AWrap: Boolean; ARow: Single);
 var
   row, title, beside, tools, line, text: Single;
   stacked: Boolean;
 begin
-  row := ToolsHeight(ATools);
+  row := ARow;
   title := ATitle.Margins.Left + ATitle.Width;
   tools := ToolsWidth(ATools);
   stacked := title + tools > ABar.Width;
@@ -459,7 +443,13 @@ begin
   ShowUpdated;
   TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
   ThemeChanged(nil);
+  // a row of the bars keeps the height of its design; VCL keeps it at 96 DPI, ScaledSize scales it to the DPI of the
+  // monitor the window is on (Delphi 10.4 and later)
+  FHeaderRow := Header.Height;
+  FHintRow := HintBar.Height;
   {$IFDEF VCL}{$IF CompilerVersion >= 34}
+  FHeaderRow := FHeaderRow / ScaleFactor;
+  FHintRow := FHintRow / ScaleFactor;
   Constraints.MinWidth := ScaleValue(CMinWidth);
   {$ELSE}
   Constraints.MinWidth := CMinWidth;
@@ -755,7 +745,7 @@ begin
   PaintBars([HintBar], t[ttSelection]);
   PaintTexts([TitleLabel, HintTitle], t[ttText]);
   PaintTexts([UpdatedLabel, HintText], t[ttTextSecondary]);
-  PaintSwitch(LightButton, t.Mode <> tmDark, t);
+  PaintSwitch(LightButton, t.Mode = tmLight, t);
   PaintSwitch(DarkButton, t.Mode = tmDark, t);
   {$IFNDEF FMX}
   PaintBars([HeaderTools], t[ttSurface]);
@@ -776,8 +766,19 @@ end;
 
 procedure TForm1.FitBars;
 begin
-  FitBar(Header, HeaderTools, TitleLabel, UpdatedLabel, False);
-  FitBar(HintBar, HintTools, HintTitle, HintText, True);
+  FitBar(Header, HeaderTools, TitleLabel, UpdatedLabel, False, ScaledSize(FHeaderRow));
+  FitBar(HintBar, HintTools, HintTitle, HintText, True, ScaledSize(FHintRow));
+end;
+
+function TForm1.ScaledSize(ASize: Single): Single;
+begin
+  {$IFDEF VCL}{$IF CompilerVersion >= 34}
+  Result := ASize * ScaleFactor;
+  {$ELSE}
+  Result := ASize;
+  {$IFEND}{$ELSE}
+  Result := ASize;
+  {$ENDIF}
 end;
 
 {$IFNDEF WEBLIB}

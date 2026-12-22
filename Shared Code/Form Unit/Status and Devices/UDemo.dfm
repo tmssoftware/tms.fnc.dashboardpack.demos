@@ -57,7 +57,7 @@ object Form1: TForm1
       Height = 20
       BorderStyle = bsNone
       ShowCaption = False
-      TabOrder = 3
+      TabOrder = 1
       object LiveLabel: TLabel
         Align = alClient
         Left = 0
@@ -97,70 +97,78 @@ object Form1: TForm1
       ParentFont = False
       Layout = tlCenter
     end
-    object FullScreenButton: TButton
+    object HeaderTools: TPanel
       Align = alRight
-      AlignWithMargins = True
-      Margins.Left = 12
-      Margins.Top = 12
-      Margins.Right = 24
-      Margins.Bottom = 12
-      Left = 1146
-      Top = 12
-      Width = 110
-      Height = 32
-      Caption = 'Full screen'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
-      TabOrder = 2
-      OnClick = FullScreenButtonClick
-    end
-    object DarkButton: TPanel
-      Align = alRight
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 0
-      Margins.Bottom = 12
-      Left = 1074
-      Top = 12
-      Width = 60
-      Height = 32
+      Width = 266
+      Height = 56
       BorderStyle = bsNone
-      Caption = 'Dark'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
-      TabOrder = 1
-      OnClick = ThemeButtonClick
-    end
-    object LightButton: TPanel
-      Align = alRight
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 0
-      Margins.Bottom = 12
-      Left = 1014
-      Top = 12
-      Width = 60
-      Height = 32
-      BorderStyle = bsNone
-      Caption = 'Light'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
+      ShowCaption = False
       TabOrder = 0
-      OnClick = ThemeButtonClick
+      object LightButton: TPanel
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 12
+        Margins.Right = 0
+        Margins.Bottom = 12
+        Left = 0
+        Top = 12
+        Width = 60
+        Height = 32
+        BorderStyle = bsNone
+        Caption = 'Light'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 0
+        OnClick = ThemeButtonClick
+      end
+      object DarkButton: TPanel
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 12
+        Margins.Right = 0
+        Margins.Bottom = 12
+        Left = 60
+        Top = 12
+        Width = 60
+        Height = 32
+        BorderStyle = bsNone
+        Caption = 'Dark'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 1
+        OnClick = ThemeButtonClick
+      end
+      object FullScreenButton: TButton
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 12
+        Margins.Top = 12
+        Margins.Right = 24
+        Margins.Bottom = 12
+        Left = 132
+        Top = 12
+        Width = 110
+        Height = 32
+        Caption = 'Full screen'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 2
+        OnClick = FullScreenButtonClick
+      end
     end
   end
   object HeaderLine: TPanel
@@ -182,892 +190,500 @@ object Form1: TForm1
     BorderStyle = bsNone
     Color = clWindow
     TabOrder = 2
-    object Body: TPanel
+    object Board: TTMSFNCDashboardBoard
       Align = alTop
       Left = 0
       Top = 0
       Width = 1280
-      Height = 703
-      BorderStyle = bsNone
-      ShowCaption = False
-      Padding.Left = 24
-      Padding.Top = 24
-      Padding.Right = 24
-      Padding.Bottom = 24
+      Height = 680
       TabOrder = 0
-      object Row1: TPanel
-        Align = alTop
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 0
-        Margins.Bottom = 16
-        Left = 24
-        Top = 24
-        Width = 1232
-        Height = 196
-        BorderStyle = bsNone
-        ShowCaption = False
+      Tiles = <
+        item
+          Control = GateSign
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Gate sign'
+        end
+        item
+          Control = ClockLCD
+          Column = 3
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Local time'
+        end
+        item
+          Control = ScannedLCD
+          Column = 6
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Units scanned'
+        end
+        item
+          Control = BoardingLight
+          Column = 9
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Boarding'
+        end
+        item
+          Control = FlowScope
+          Row = 1
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Passenger flow'
+        end
+        item
+          Control = Belt3Bar
+          Column = 3
+          Row = 1
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Belt 3 load'
+        end
+        item
+          Control = SystemsPanel
+          Column = 6
+          Row = 1
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Systems'
+        end
+        item
+          Control = CheckinStrip
+          Column = 9
+          Row = 1
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Check-in API'
+        end
+        item
+          Control = BackupsStrip
+          Row = 2
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Backups'
+        end
+        item
+          Control = PaBar
+          Column = 3
+          Row = 2
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'PA system'
+        end
+        item
+          Control = Belt4Light
+          Column = 6
+          Row = 2
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Belt 4'
+        end
+        item
+          Control = UpsBar
+          Column = 9
+          Row = 2
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'UPS battery'
+        end>
+      Columns = 12
+      RowHeight = 200
+      OnAfterDrawTile = BoardAfterDrawTile
+      Breakpoints = <
+        item
+          Columns = 3
+        end
+        item
+          MaxWidth = 1000
+          Columns = 6
+        end>
+      object GateSign: TTMSFNCWidgetMatrixLabel
+        Left = 36
+        Top = 72
+        Width = 272
+        Height = 140
+        Hint = 'Matrix label'
         TabOrder = 0
-        object SignTile: TPanel
-          Align = alLeft
-          AlignWithMargins = True
-          Margins.Left = 0
-          Margins.Top = 0
-          Margins.Right = 16
-          Margins.Bottom = 0
-          Left = 0
-          Top = 0
-          Width = 400
-          Height = 196
-          BorderStyle = bsNone
-          ShowCaption = False
-          Padding.Left = 12
-          Padding.Top = 12
-          Padding.Right = 12
-          Padding.Bottom = 12
-          TabOrder = 0
-          object SignTitle: TLabel
-            Align = alTop
-            Left = 12
-            Top = 12
-            Width = 376
-            Height = 16
-            AutoSize = False
-            Caption = 'GATE SIGN '#183' MATRIX LABEL'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            Layout = tlCenter
-          end
-          object GateSign: TTMSFNCWidgetMatrixLabel
-            Align = alClient
-            AlignWithMargins = True
-            Margins.Left = 0
-            Margins.Top = 8
-            Margins.Right = 0
-            Margins.Bottom = 0
-            Left = 12
-            Top = 36
-            Width = 376
-            Height = 148
-            Text = 'B12 FN1234 AMSTERDAM BOARDING'
-            Leds = 14
-            Appearance.LedStyle = mls19x27
-            Scroll.Enabled = True
-            Scroll.Interval = 150
-            TabOrder = 0
-          end
-        end
-        object ClockTile: TPanel
-          Align = alLeft
-          AlignWithMargins = True
-          Margins.Left = 0
-          Margins.Top = 0
-          Margins.Right = 16
-          Margins.Bottom = 0
-          Left = 416
-          Top = 0
-          Width = 250
-          Height = 196
-          BorderStyle = bsNone
-          ShowCaption = False
-          Padding.Left = 12
-          Padding.Top = 12
-          Padding.Right = 12
-          Padding.Bottom = 12
-          TabOrder = 1
-          object ClockTitle: TLabel
-            Align = alTop
-            Left = 12
-            Top = 12
-            Width = 226
-            Height = 16
-            AutoSize = False
-            Caption = 'LOCAL TIME '#183' LCD LABEL'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            Layout = tlCenter
-          end
-          object ClockLCD: TTMSFNCWidgetLCDLabel
-            Align = alClient
-            AlignWithMargins = True
-            Margins.Left = 0
-            Margins.Top = 8
-            Margins.Right = 0
-            Margins.Bottom = 0
-            Left = 12
-            Top = 36
-            Width = 226
-            Height = 148
-            Caption.ValueType = vtDateTime
-            Caption.TimeFormat = 'hh:nn:ss'
-            TabOrder = 0
-          end
-        end
-        object ScannedTile: TPanel
-          Align = alLeft
-          AlignWithMargins = True
-          Margins.Left = 0
-          Margins.Top = 0
-          Margins.Right = 16
-          Margins.Bottom = 0
-          Left = 682
-          Top = 0
-          Width = 250
-          Height = 196
-          BorderStyle = bsNone
-          ShowCaption = False
-          Padding.Left = 12
-          Padding.Top = 12
-          Padding.Right = 12
-          Padding.Bottom = 12
-          TabOrder = 2
-          object ScannedTitle: TLabel
-            Align = alTop
-            Left = 12
-            Top = 12
-            Width = 226
-            Height = 16
-            AutoSize = False
-            Caption = 'UNITS SCANNED '#183' LCD LABEL'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            Layout = tlCenter
-          end
-          object ScannedLCD: TTMSFNCWidgetLCDLabel
-            Align = alClient
-            AlignWithMargins = True
-            Margins.Left = 0
-            Margins.Top = 8
-            Margins.Right = 0
-            Margins.Bottom = 0
-            Left = 12
-            Top = 36
-            Width = 226
-            Height = 148
-            Caption.Format = '00000'
-            Caption.Value = 1268.000000000000000000
-            ValueAnimation.Active = True
-            TabOrder = 0
-          end
-        end
-        object BoardingTile: TPanel
-          Align = alClient
-          Left = 948
-          Top = 0
-          Width = 284
-          Height = 196
-          BorderStyle = bsNone
-          ShowCaption = False
-          Padding.Left = 12
-          Padding.Top = 12
-          Padding.Right = 12
-          Padding.Bottom = 12
-          TabOrder = 3
-          object BoardingTitle: TLabel
-            Align = alTop
-            Left = 12
-            Top = 12
-            Width = 260
-            Height = 16
-            AutoSize = False
-            Caption = 'BOARDING '#183' STATUS LIGHT'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            Layout = tlCenter
-          end
-          object BoardingLight: TTMSFNCWidgetStatusLight
-            Align = alClient
-            AlignWithMargins = True
-            Margins.Left = 0
-            Margins.Top = 8
-            Margins.Right = 0
-            Margins.Bottom = 0
-            Left = 12
-            Top = 36
-            Width = 260
-            Height = 148
-            Orientation = wsoHorizontal
-            Text = 'Boarding'
-            State = wssGood
-            TabOrder = 0
-          end
-        end
+        Text = 'B12 FN1234 AMSTERDAM BOARDING'
+        Leds = 14
+        Appearance.LedStyle = mls19x27
+        Scroll.Enabled = True
+        Scroll.Interval = 150
       end
-      object Row2: TPanel
-        Align = alTop
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 0
-        Margins.Bottom = 16
-        Left = 24
-        Top = 236
-        Width = 1232
-        Height = 196
-        BorderStyle = bsNone
-        ShowCaption = False
+      object ClockLCD: TTMSFNCWidgetLCDLabel
+        Left = 348
+        Top = 72
+        Width = 272
+        Height = 140
+        Hint = 'LCD label'
         TabOrder = 1
-        object FlowTile: TPanel
-          Align = alLeft
-          AlignWithMargins = True
-          Margins.Left = 0
-          Margins.Top = 0
-          Margins.Right = 16
-          Margins.Bottom = 0
-          Left = 0
-          Top = 0
-          Width = 250
-          Height = 196
-          BorderStyle = bsNone
-          ShowCaption = False
-          Padding.Left = 12
-          Padding.Top = 12
-          Padding.Right = 12
-          Padding.Bottom = 12
-          TabOrder = 0
-          object FlowTitle: TLabel
-            Align = alTop
-            Left = 12
-            Top = 12
-            Width = 226
-            Height = 16
-            AutoSize = False
-            Caption = 'PASSENGER FLOW '#183' LED SCOPE'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            Layout = tlCenter
-          end
-          object FlowScope: TTMSFNCWidgetLEDScope
-            Align = alClient
-            AlignWithMargins = True
-            Margins.Left = 0
-            Margins.Top = 8
-            Margins.Right = 0
-            Margins.Bottom = 0
-            Left = 12
-            Top = 36
-            Width = 226
-            Height = 148
-            TabOrder = 0
-            DefaultChannel.Steps = 20
-            Count = 8
-            Bands.Items = <
-              item
-                StartValue = 0.000000000000000000
-                EndValue = 12.000000000000000000
-                Kind = wbkGood
-              end
-              item
-                StartValue = 12.000000000000000000
-                EndValue = 16.000000000000000000
-                Kind = wbkWarning
-              end
-              item
-                StartValue = 16.000000000000000000
-                EndValue = 20.000000000000000000
-                Kind = wbkBad
-              end>
-          end
-        end
-        object Belt3Tile: TPanel
-          Align = alLeft
-          AlignWithMargins = True
-          Margins.Left = 0
-          Margins.Top = 0
-          Margins.Right = 16
-          Margins.Bottom = 0
-          Left = 266
-          Top = 0
-          Width = 250
-          Height = 196
-          BorderStyle = bsNone
-          ShowCaption = False
-          Padding.Left = 12
-          Padding.Top = 12
-          Padding.Right = 12
-          Padding.Bottom = 12
-          TabOrder = 1
-          object Belt3Title: TLabel
-            Align = alTop
-            Left = 12
-            Top = 12
-            Width = 226
-            Height = 16
-            AutoSize = False
-            Caption = 'BELT 3 LOAD '#183' LED BAR'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            Layout = tlCenter
-          end
-          object Belt3Bar: TTMSFNCWidgetLEDBar
-            Align = alClient
-            AlignWithMargins = True
-            Margins.Left = 0
-            Margins.Top = 8
-            Margins.Right = 0
-            Margins.Bottom = 0
-            Left = 12
-            Top = 36
-            Width = 226
-            Height = 148
-            TabOrder = 0
-            Spacing = 3
-            ValueAnimation.Active = True
-            Leds = <
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end>
-            Bands.Items = <
-              item
-                StartValue = 0.000000000000000000
-                EndValue = 12.000000000000000000
-                Kind = wbkGood
-              end
-              item
-                StartValue = 12.000000000000000000
-                EndValue = 16.000000000000000000
-                Kind = wbkWarning
-              end
-              item
-                StartValue = 16.000000000000000000
-                EndValue = 20.000000000000000000
-                Kind = wbkBad
-              end>
-          end
-        end
-        object SystemsTile: TPanel
-          Align = alLeft
-          AlignWithMargins = True
-          Margins.Left = 0
-          Margins.Top = 0
-          Margins.Right = 16
-          Margins.Bottom = 0
-          Left = 532
-          Top = 0
-          Width = 240
-          Height = 196
-          BorderStyle = bsNone
-          ShowCaption = False
-          Padding.Left = 12
-          Padding.Top = 12
-          Padding.Right = 12
-          Padding.Bottom = 12
-          TabOrder = 2
-          object SystemsTitle: TLabel
-            Align = alTop
-            Left = 12
-            Top = 12
-            Width = 216
-            Height = 16
-            AutoSize = False
-            Caption = 'SYSTEMS '#183' STATUS LIGHTS'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            Layout = tlCenter
-          end
-          object BaggageLight: TTMSFNCWidgetStatusLight
-            Align = alTop
-            AlignWithMargins = True
-            Margins.Left = 0
-            Margins.Top = 4
-            Margins.Right = 0
-            Margins.Bottom = 0
-            Left = 12
-            Top = 32
-            Width = 216
-            Height = 36
-            Kind = wslDot
-            Text = 'Baggage handling'
-            State = wssGood
-            TabOrder = 0
-          end
-          object DisplaysLight: TTMSFNCWidgetStatusLight
-            Align = alTop
-            AlignWithMargins = True
-            Margins.Left = 0
-            Margins.Top = 4
-            Margins.Right = 0
-            Margins.Bottom = 0
-            Left = 12
-            Top = 72
-            Width = 216
-            Height = 36
-            Kind = wslDot
-            Text = 'Flight displays'
-            State = wssGood
-            TabOrder = 1
-          end
-          object WifiLight: TTMSFNCWidgetStatusLight
-            Align = alTop
-            AlignWithMargins = True
-            Margins.Left = 0
-            Margins.Top = 4
-            Margins.Right = 0
-            Margins.Bottom = 0
-            Left = 12
-            Top = 112
-            Width = 216
-            Height = 36
-            Kind = wslDot
-            Text = 'Passenger Wi-Fi'
-            State = wssGood
-            TabOrder = 2
-          end
-        end
-        object CheckinTile: TPanel
-          Align = alClient
-          Left = 788
-          Top = 0
-          Width = 444
-          Height = 196
-          BorderStyle = bsNone
-          ShowCaption = False
-          Padding.Left = 12
-          Padding.Top = 12
-          Padding.Right = 12
-          Padding.Bottom = 12
-          TabOrder = 3
-          object CheckinTitle: TLabel
-            Align = alTop
-            Left = 12
-            Top = 12
-            Width = 420
-            Height = 16
-            AutoSize = False
-            Caption = 'CHECK-IN API '#183' STATUS STRIP'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            Layout = tlCenter
-          end
-          object CheckinStrip: TTMSFNCWidgetStatusStrip
-            Align = alClient
-            AlignWithMargins = True
-            Margins.Left = 0
-            Margins.Top = 8
-            Margins.Right = 0
-            Margins.Bottom = 0
-            Left = 12
-            Top = 36
-            Width = 420
-            Height = 148
-            TabOrder = 0
-            Caption = 'Response time'
-            SummaryFormat = '%.0f ms'
-            MaxCount = 30
-            Bands.Items = <
-              item
-                StartValue = 0.000000000000000000
-                EndValue = 300.000000000000000000
-                Kind = wbkGood
-              end
-              item
-                StartValue = 300.000000000000000000
-                EndValue = 700.000000000000000000
-                Kind = wbkWarning
-              end
-              item
-                StartValue = 700.000000000000000000
-                EndValue = 100000.000000000000000000
-                Kind = wbkBad
-              end>
-          end
-        end
+        Caption.ValueType = vtDateTime
+        Caption.TimeFormat = 'hh:nn:ss'
       end
-      object Row3: TPanel
-        Align = alClient
-        Left = 24
-        Top = 448
-        Width = 1232
-        Height = 231
+      object ScannedLCD: TTMSFNCWidgetLCDLabel
+        Left = 660
+        Top = 72
+        Width = 272
+        Height = 140
+        Hint = 'LCD label'
+        TabOrder = 2
+        Caption.Format = '00000'
+        Caption.Value = 1268.000000000000000000
+        ValueAnimation.Active = True
+      end
+      object BoardingLight: TTMSFNCWidgetStatusLight
+        Left = 972
+        Top = 72
+        Width = 272
+        Height = 140
+        Hint = 'Status light'
+        TabOrder = 3
+        Orientation = wsoHorizontal
+        Text = 'Boarding'
+        State = wssGood
+      end
+      object FlowScope: TTMSFNCWidgetLEDScope
+        Left = 36
+        Top = 288
+        Width = 272
+        Height = 140
+        Hint = 'LED scope'
+        TabOrder = 4
+        DefaultChannel.Steps = 20
+        Count = 8
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 12.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 12.000000000000000000
+            EndValue = 16.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 16.000000000000000000
+            EndValue = 20.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object Belt3Bar: TTMSFNCWidgetLEDBar
+        Left = 348
+        Top = 288
+        Width = 272
+        Height = 140
+        Hint = 'LED bar'
+        TabOrder = 5
+        Spacing = 3
+        ValueAnimation.Active = True
+        Leds = <
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end>
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 12.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 12.000000000000000000
+            EndValue = 16.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 16.000000000000000000
+            EndValue = 20.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object SystemsPanel: TPanel
+        Left = 660
+        Top = 288
+        Width = 272
+        Height = 140
+        Hint = 'Status lights'
+        TabOrder = 6
         BorderStyle = bsNone
         ShowCaption = False
-        TabOrder = 2
-        object BackupsTile: TPanel
-          Align = alLeft
+        object BaggageLight: TTMSFNCWidgetStatusLight
+          Align = alTop
           AlignWithMargins = True
           Margins.Left = 0
-          Margins.Top = 0
-          Margins.Right = 16
+          Margins.Top = 4
+          Margins.Right = 0
           Margins.Bottom = 0
-          Left = 0
-          Top = 0
-          Width = 400
-          Height = 231
-          BorderStyle = bsNone
-          ShowCaption = False
-          Padding.Left = 12
-          Padding.Top = 12
-          Padding.Right = 12
-          Padding.Bottom = 12
+          Left = 12
+          Top = 32
+          Width = 216
+          Height = 36
+          Kind = wslDot
+          Text = 'Baggage handling'
+          State = wssGood
           TabOrder = 0
-          object BackupsTitle: TLabel
-            Align = alTop
-            Left = 12
-            Top = 12
-            Width = 376
-            Height = 16
-            AutoSize = False
-            Caption = 'BACKUPS '#183' STATUS STRIP'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            Layout = tlCenter
-          end
-          object BackupsStrip: TTMSFNCWidgetStatusStrip
-            Align = alClient
-            AlignWithMargins = True
-            Margins.Left = 0
-            Margins.Top = 8
-            Margins.Right = 0
-            Margins.Bottom = 0
-            Left = 12
-            Top = 36
-            Width = 376
-            Height = 183
-            TabOrder = 0
-            Caption = 'Last 14 nights'
-            SummaryFormat = '%.0f of 14 OK'
-            Items = <
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssWarning
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssBad
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end>
-          end
+          Stroke.Kind = gskNone
         end
-        object PaTile: TPanel
-          Align = alLeft
+        object DisplaysLight: TTMSFNCWidgetStatusLight
+          Align = alTop
           AlignWithMargins = True
           Margins.Left = 0
-          Margins.Top = 0
-          Margins.Right = 16
+          Margins.Top = 4
+          Margins.Right = 0
           Margins.Bottom = 0
-          Left = 416
-          Top = 0
-          Width = 290
-          Height = 231
-          BorderStyle = bsNone
-          ShowCaption = False
-          Padding.Left = 12
-          Padding.Top = 12
-          Padding.Right = 12
-          Padding.Bottom = 12
+          Left = 12
+          Top = 72
+          Width = 216
+          Height = 36
+          Kind = wslDot
+          Text = 'Flight displays'
+          State = wssGood
           TabOrder = 1
-          object PaTitle: TLabel
-            Align = alTop
-            Left = 12
-            Top = 12
-            Width = 266
-            Height = 16
-            AutoSize = False
-            Caption = 'PA SYSTEM '#183' LED BAR'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            Layout = tlCenter
-          end
-          object PaBar: TTMSFNCWidgetLEDBar
-            Align = alClient
-            AlignWithMargins = True
-            Margins.Left = 0
-            Margins.Top = 8
-            Margins.Right = 0
-            Margins.Bottom = 0
-            Left = 12
-            Top = 36
-            Width = 266
-            Height = 183
-            TabOrder = 0
-            Spacing = 3
-            Leds = <
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end>
-            Bands.Items = <
-              item
-                StartValue = 0.000000000000000000
-                EndValue = 8.000000000000000000
-                Kind = wbkGood
-              end
-              item
-                StartValue = 8.000000000000000000
-                EndValue = 10.000000000000000000
-                Kind = wbkWarning
-              end
-              item
-                StartValue = 10.000000000000000000
-                EndValue = 12.000000000000000000
-                Kind = wbkBad
-              end>
-          end
+          Stroke.Kind = gskNone
         end
-        object Belt4Tile: TPanel
-          Align = alLeft
+        object WifiLight: TTMSFNCWidgetStatusLight
+          Align = alTop
           AlignWithMargins = True
           Margins.Left = 0
-          Margins.Top = 0
-          Margins.Right = 16
+          Margins.Top = 4
+          Margins.Right = 0
           Margins.Bottom = 0
-          Left = 722
-          Top = 0
-          Width = 190
-          Height = 231
-          BorderStyle = bsNone
-          ShowCaption = False
-          Padding.Left = 12
-          Padding.Top = 12
-          Padding.Right = 12
-          Padding.Bottom = 12
+          Left = 12
+          Top = 112
+          Width = 216
+          Height = 36
+          Kind = wslDot
+          Text = 'Passenger Wi-Fi'
+          State = wssGood
           TabOrder = 2
-          object Belt4Title: TLabel
-            Align = alTop
-            Left = 12
-            Top = 12
-            Width = 166
-            Height = 16
-            AutoSize = False
-            Caption = 'BELT 4 '#183' STATUS LIGHT'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            Layout = tlCenter
+          Stroke.Kind = gskNone
+        end
+      end
+      object CheckinStrip: TTMSFNCWidgetStatusStrip
+        Left = 972
+        Top = 288
+        Width = 272
+        Height = 140
+        Hint = 'Status strip'
+        TabOrder = 7
+        Caption = 'Response time'
+        SummaryFormat = '%.0f ms'
+        MaxCount = 30
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 300.000000000000000000
+            Kind = wbkGood
           end
-          object Belt4Light: TTMSFNCWidgetStatusLight
-            Align = alClient
-            AlignWithMargins = True
-            Margins.Left = 0
-            Margins.Top = 8
-            Margins.Right = 0
-            Margins.Bottom = 0
-            Left = 12
-            Top = 36
-            Width = 166
-            Height = 183
-            Kind = wslLampRow
-            Text = 'Belt 4'
+          item
+            StartValue = 300.000000000000000000
+            EndValue = 700.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 700.000000000000000000
+            EndValue = 100000.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object BackupsStrip: TTMSFNCWidgetStatusStrip
+        Left = 36
+        Top = 504
+        Width = 272
+        Height = 140
+        Hint = 'Status strip'
+        TabOrder = 8
+        Caption = 'Last 14 nights'
+        SummaryFormat = '%.0f of 14 OK'
+        Items = <
+          item
             State = wssGood
-            TabOrder = 0
           end
-        end
-        object UpsTile: TPanel
-          Align = alClient
-          Left = 928
-          Top = 0
-          Width = 304
-          Height = 231
-          BorderStyle = bsNone
-          ShowCaption = False
-          Padding.Left = 12
-          Padding.Top = 12
-          Padding.Right = 12
-          Padding.Bottom = 12
-          TabOrder = 3
-          object UpsTitle: TLabel
-            Align = alTop
-            Left = 12
-            Top = 12
-            Width = 280
-            Height = 16
-            AutoSize = False
-            Caption = 'UPS BATTERY '#183' LED BAR'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Segoe UI Semibold'
-            Font.Style = []
-            ParentFont = False
-            Layout = tlCenter
+          item
+            State = wssGood
           end
-          object UpsBar: TTMSFNCWidgetLEDBar
-            Align = alClient
-            AlignWithMargins = True
-            Margins.Left = 0
-            Margins.Top = 8
-            Margins.Right = 0
-            Margins.Bottom = 0
-            Left = 12
-            Top = 36
-            Width = 280
-            Height = 183
-            TabOrder = 0
-            Spacing = 3
-            ValueAnimation.Active = True
-            Leds = <
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end>
-            Bands.Items = <
-              item
-                StartValue = 0.000000000000000000
-                EndValue = 2.000000000000000000
-                Kind = wbkBad
-              end
-              item
-                StartValue = 2.000000000000000000
-                EndValue = 4.000000000000000000
-                Kind = wbkWarning
-              end
-              item
-                StartValue = 4.000000000000000000
-                EndValue = 10.000000000000000000
-                Kind = wbkGood
-              end>
+          item
+            State = wssGood
           end
-        end
+          item
+            State = wssGood
+          end
+          item
+            State = wssGood
+          end
+          item
+            State = wssWarning
+          end
+          item
+            State = wssGood
+          end
+          item
+            State = wssGood
+          end
+          item
+            State = wssGood
+          end
+          item
+            State = wssGood
+          end
+          item
+            State = wssBad
+          end
+          item
+            State = wssGood
+          end
+          item
+            State = wssGood
+          end
+          item
+            State = wssGood
+          end>
+      end
+      object PaBar: TTMSFNCWidgetLEDBar
+        Left = 348
+        Top = 504
+        Width = 272
+        Height = 140
+        Hint = 'LED bar'
+        TabOrder = 9
+        Spacing = 3
+        Leds = <
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end>
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 8.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 8.000000000000000000
+            EndValue = 10.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 10.000000000000000000
+            EndValue = 12.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object Belt4Light: TTMSFNCWidgetStatusLight
+        Left = 660
+        Top = 504
+        Width = 272
+        Height = 140
+        Hint = 'Status light'
+        TabOrder = 10
+        Kind = wslLampRow
+        Text = 'Belt 4'
+        State = wssGood
+      end
+      object UpsBar: TTMSFNCWidgetLEDBar
+        Left = 972
+        Top = 504
+        Width = 272
+        Height = 140
+        Hint = 'LED bar'
+        TabOrder = 11
+        Spacing = 3
+        ValueAnimation.Active = True
+        Leds = <
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end>
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 2.000000000000000000
+            Kind = wbkBad
+          end
+          item
+            StartValue = 2.000000000000000000
+            EndValue = 4.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 4.000000000000000000
+            EndValue = 10.000000000000000000
+            Kind = wbkGood
+          end>
       end
     end
   end

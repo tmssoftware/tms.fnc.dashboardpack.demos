@@ -63,70 +63,78 @@ object Form1: TForm1
       ParentFont = False
       Layout = tlCenter
     end
-    object StopButton: TButton
+    object HeaderTools: TPanel
       Align = alRight
-      AlignWithMargins = True
-      Margins.Left = 16
-      Margins.Top = 12
-      Margins.Right = 24
-      Margins.Bottom = 12
-      Left = 1156
-      Top = 12
-      Width = 100
-      Height = 32
-      Caption = 'Stop run'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
-      TabOrder = 2
-      OnClick = StopButtonClick
-    end
-    object DarkButton: TPanel
-      Align = alRight
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 0
-      Margins.Bottom = 12
-      Left = 1080
-      Top = 0
-      Width = 60
-      Height = 32
+      Width = 260
+      Height = 56
       BorderStyle = bsNone
-      Caption = 'Dark'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
-      TabOrder = 1
-      OnClick = ThemeButtonClick
-    end
-    object LightButton: TPanel
-      Align = alRight
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 0
-      Margins.Bottom = 12
-      Left = 1020
-      Top = 0
-      Width = 60
-      Height = 32
-      BorderStyle = bsNone
-      Caption = 'Light'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
+      ShowCaption = False
       TabOrder = 0
-      OnClick = ThemeButtonClick
+      object LightButton: TPanel
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 12
+        Margins.Right = 0
+        Margins.Bottom = 12
+        Left = 0
+        Top = 0
+        Width = 60
+        Height = 32
+        BorderStyle = bsNone
+        Caption = 'Light'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 0
+        OnClick = ThemeButtonClick
+      end
+      object DarkButton: TPanel
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 12
+        Margins.Right = 0
+        Margins.Bottom = 12
+        Left = 60
+        Top = 0
+        Width = 60
+        Height = 32
+        BorderStyle = bsNone
+        Caption = 'Dark'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 1
+        OnClick = ThemeButtonClick
+      end
+      object StopButton: TButton
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 16
+        Margins.Top = 12
+        Margins.Right = 24
+        Margins.Bottom = 12
+        Left = 136
+        Top = 12
+        Width = 100
+        Height = 32
+        Caption = 'Stop run'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 2
+        OnClick = StopButtonClick
+      end
     end
   end
   object HeaderLine: TPanel
@@ -632,6 +640,14 @@ object Form1: TForm1
       RowHeight = 236
       OnAfterDrawTile = BoardAfterDrawTile
       TabOrder = 0
+      Breakpoints = <
+        item
+          Columns = 1
+        end
+        item
+          MaxWidth = 900
+          Columns = 2
+        end>
       object RoadSpeedGauge: TTMSFNCWidgetGauge
         Left = 36
         Top = 72

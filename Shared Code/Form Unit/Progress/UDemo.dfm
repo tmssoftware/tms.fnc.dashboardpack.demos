@@ -63,91 +63,99 @@ object Form1: TForm1
       ParentFont = False
       Layout = tlCenter
     end
-    object RunButton: TButton
+    object HeaderTools: TPanel
       Align = alRight
-      AlignWithMargins = True
-      Margins.Left = 8
-      Margins.Top = 12
-      Margins.Right = 24
-      Margins.Bottom = 12
-      Left = 1156
-      Top = 12
-      Width = 100
-      Height = 32
-      Caption = 'Run again'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
-      TabOrder = 3
-      OnClick = RunButtonClick
-    end
-    object PauseButton: TButton
-      Align = alRight
-      AlignWithMargins = True
-      Margins.Left = 16
-      Margins.Top = 12
-      Margins.Right = 0
-      Margins.Bottom = 12
-      Left = 1058
-      Top = 12
-      Width = 90
-      Height = 32
-      Caption = 'Pause'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
-      TabOrder = 2
-      OnClick = PauseButtonClick
-    end
-    object DarkButton: TPanel
-      Align = alRight
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 0
-      Margins.Bottom = 12
-      Left = 982
-      Top = 0
-      Width = 60
-      Height = 32
+      Width = 358
+      Height = 56
       BorderStyle = bsNone
-      Caption = 'Dark'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
-      TabOrder = 1
-      OnClick = ThemeButtonClick
-    end
-    object LightButton: TPanel
-      Align = alRight
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 0
-      Margins.Bottom = 12
-      Left = 922
-      Top = 0
-      Width = 60
-      Height = 32
-      BorderStyle = bsNone
-      Caption = 'Light'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
+      ShowCaption = False
       TabOrder = 0
-      OnClick = ThemeButtonClick
+      object LightButton: TPanel
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 12
+        Margins.Right = 0
+        Margins.Bottom = 12
+        Left = 0
+        Top = 0
+        Width = 60
+        Height = 32
+        BorderStyle = bsNone
+        Caption = 'Light'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 0
+        OnClick = ThemeButtonClick
+      end
+      object DarkButton: TPanel
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 12
+        Margins.Right = 0
+        Margins.Bottom = 12
+        Left = 60
+        Top = 0
+        Width = 60
+        Height = 32
+        BorderStyle = bsNone
+        Caption = 'Dark'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 1
+        OnClick = ThemeButtonClick
+      end
+      object PauseButton: TButton
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 16
+        Margins.Top = 12
+        Margins.Right = 0
+        Margins.Bottom = 12
+        Left = 136
+        Top = 12
+        Width = 90
+        Height = 32
+        Caption = 'Pause'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 2
+        OnClick = PauseButtonClick
+      end
+      object RunButton: TButton
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 8
+        Margins.Top = 12
+        Margins.Right = 24
+        Margins.Bottom = 12
+        Left = 234
+        Top = 12
+        Width = 100
+        Height = 32
+        Caption = 'Run again'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 3
+        OnClick = RunButtonClick
+      end
     end
   end
   object HeaderLine: TPanel
@@ -478,6 +486,14 @@ object Form1: TForm1
       RowHeight = 120
       OnAfterDrawTile = BoardAfterDrawTile
       TabOrder = 0
+      Breakpoints = <
+        item
+          Columns = 1
+        end
+        item
+          MaxWidth = 1000
+          Columns = 2
+        end>
       object OverallPanel: TPanel
         Left = 36
         Top = 72
@@ -493,6 +509,7 @@ object Form1: TForm1
           Width = 240
           Height = 196
           TabOrder = 0
+          Border.Kind = gskNone
           Legend.Position = lpOnCircle
           CircleOptions.Thickness = 10
           CircleOptions.Gap = 4

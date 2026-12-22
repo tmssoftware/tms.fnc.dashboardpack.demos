@@ -77,67 +77,74 @@ object Form1: TForm1
       Text = 'Wall display '#183' refreshes every 2 s'
       WordWrap = False
     end
-    object FullScreenButton: TButton
+    object HeaderTools: TLayout
       Align = Right
-      Margins.Left = 12.000000000000000000
-      Margins.Top = 12.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 12.000000000000000000
-      Position.X = 1146.000000000000000000
-      Position.Y = 12.000000000000000000
-      Size.Width = 110.000000000000000000
-      Size.Height = 32.000000000000000000
+      Size.Width = 266.000000000000000000
+      Size.Height = 56.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 2
-      Text = 'Full screen'
-      OnClick = FullScreenButtonClick
-    end
-    object DarkButton: TRectangle
-      Align = Right
-      Margins.Top = 12.000000000000000000
-      Margins.Bottom = 12.000000000000000000
-      Position.X = 1074.000000000000000000
-      Position.Y = 12.000000000000000000
-      Size.Width = 60.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      Stroke.Kind = None
-      OnClick = ThemeButtonClick
-      object DarkText: TLabel
-        Align = Client
+      object LightButton: TRectangle
+        Align = Right
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 12.000000000000000000
         Size.Width = 60.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 0
-        TextSettings.Font.Size = 12.000000000000000000
-        TextSettings.HorzAlign = Center
-        StyledSettings = [Family]
-        Text = 'Dark'
-        WordWrap = False
+        Stroke.Kind = None
+        OnClick = ThemeButtonClick
+        object LightText: TLabel
+          Align = Client
+          Size.Width = 60.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Light'
+          WordWrap = False
+        end
       end
-    end
-    object LightButton: TRectangle
-      Align = Right
-      Margins.Top = 12.000000000000000000
-      Margins.Bottom = 12.000000000000000000
-      Position.X = 1014.000000000000000000
-      Position.Y = 12.000000000000000000
-      Size.Width = 60.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      Stroke.Kind = None
-      OnClick = ThemeButtonClick
-      object LightText: TLabel
-        Align = Client
+      object DarkButton: TRectangle
+        Align = Right
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 60.000000000000000000
+        Position.Y = 12.000000000000000000
         Size.Width = 60.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 0
-        TextSettings.Font.Size = 12.000000000000000000
-        TextSettings.HorzAlign = Center
-        StyledSettings = [Family]
-        Text = 'Light'
-        WordWrap = False
+        Stroke.Kind = None
+        OnClick = ThemeButtonClick
+        object DarkText: TLabel
+          Align = Client
+          Size.Width = 60.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Dark'
+          WordWrap = False
+        end
+      end
+      object FullScreenButton: TButton
+        Align = Right
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 132.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 110.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'Full screen'
+        OnClick = FullScreenButtonClick
       end
     end
   end
@@ -158,766 +165,502 @@ object Form1: TForm1
     Size.Height = 703.000000000000000000
     Size.PlatformDefault = False
     TabOrder = 0
-    object Body: TRectangle
+    object Board: TTMSFNCDashboardBoard
       Align = Top
-      Padding.Left = 24.000000000000000000
-      Padding.Top = 24.000000000000000000
-      Padding.Right = 24.000000000000000000
-      Padding.Bottom = 24.000000000000000000
       Position.X = 0.000000000000000000
       Position.Y = 0.000000000000000000
       Size.Width = 1280.000000000000000000
-      Size.Height = 703.000000000000000000
+      Size.Height = 680.000000000000000000
       Size.PlatformDefault = False
-      Stroke.Kind = None
-      object Row1: TRectangle
-        Align = Top
-        Margins.Bottom = 16.000000000000000000
-        Position.X = 24.000000000000000000
-        Position.Y = 24.000000000000000000
-        Size.Width = 1232.000000000000000000
-        Size.Height = 196.000000000000000000
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = GateSign
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Gate sign'
+        end
+        item
+          Control = ClockLCD
+          Column = 3
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Local time'
+        end
+        item
+          Control = ScannedLCD
+          Column = 6
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Units scanned'
+        end
+        item
+          Control = BoardingLight
+          Column = 9
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Boarding'
+        end
+        item
+          Control = FlowScope
+          Row = 1
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Passenger flow'
+        end
+        item
+          Control = Belt3Bar
+          Column = 3
+          Row = 1
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Belt 3 load'
+        end
+        item
+          Control = SystemsPanel
+          Column = 6
+          Row = 1
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Systems'
+        end
+        item
+          Control = CheckinStrip
+          Column = 9
+          Row = 1
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Check-in API'
+        end
+        item
+          Control = BackupsStrip
+          Row = 2
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Backups'
+        end
+        item
+          Control = PaBar
+          Column = 3
+          Row = 2
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'PA system'
+        end
+        item
+          Control = Belt4Light
+          Column = 6
+          Row = 2
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Belt 4'
+        end
+        item
+          Control = UpsBar
+          Column = 9
+          Row = 2
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'UPS battery'
+        end>
+      Columns = 12
+      RowHeight = 200
+      OnAfterDrawTile = BoardAfterDrawTile
+      Breakpoints = <
+        item
+          Columns = 3
+        end
+        item
+          MaxWidth = 1000
+          Columns = 6
+        end>
+      object GateSign: TTMSFNCWidgetMatrixLabel
+        Position.X = 36.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 140.000000000000000000
         Size.PlatformDefault = False
-        Stroke.Kind = None
-        object SignTile: TRectangle
-          Align = Left
-          Margins.Right = 16.000000000000000000
-          Padding.Left = 12.000000000000000000
-          Padding.Top = 12.000000000000000000
-          Padding.Right = 12.000000000000000000
-          Padding.Bottom = 12.000000000000000000
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 400.000000000000000000
-          Size.Height = 196.000000000000000000
+        Hint = 'Matrix label'
+        TabOrder = 0
+        Text = 'B12 FN1234 AMSTERDAM BOARDING'
+        Leds = 14
+        Appearance.LedStyle = mls19x27
+        Scroll.Enabled = True
+        Scroll.Interval = 150
+      end
+      object ClockLCD: TTMSFNCWidgetLCDLabel
+        Position.X = 348.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'LCD label'
+        TabOrder = 1
+        Caption.ValueType = vtDateTime
+        Caption.TimeFormat = 'hh:nn:ss'
+      end
+      object ScannedLCD: TTMSFNCWidgetLCDLabel
+        Position.X = 660.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'LCD label'
+        TabOrder = 2
+        Caption.Format = '00000'
+        Caption.Value = 1268.000000000000000000
+        ValueAnimation.Active = True
+      end
+      object BoardingLight: TTMSFNCWidgetStatusLight
+        Position.X = 972.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'Status light'
+        TabOrder = 3
+        Orientation = wsoHorizontal
+        Text = 'Boarding'
+        State = wssGood
+      end
+      object FlowScope: TTMSFNCWidgetLEDScope
+        Position.X = 36.000000000000000000
+        Position.Y = 288.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'LED scope'
+        TabOrder = 4
+        DefaultChannel.Steps = 20
+        Count = 8
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 12.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 12.000000000000000000
+            EndValue = 16.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 16.000000000000000000
+            EndValue = 20.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object Belt3Bar: TTMSFNCWidgetLEDBar
+        Position.X = 348.000000000000000000
+        Position.Y = 288.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'LED bar'
+        TabOrder = 5
+        Spacing = 3
+        ValueAnimation.Active = True
+        Leds = <
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end>
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 12.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 12.000000000000000000
+            EndValue = 16.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 16.000000000000000000
+            EndValue = 20.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object SystemsPanel: TLayout
+        Position.X = 660.000000000000000000
+        Position.Y = 288.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'Status lights'
+        TabOrder = 6
+        object BaggageLight: TTMSFNCWidgetStatusLight
+          Align = Top
+          Margins.Top = 4.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 32.000000000000000000
+          Size.Width = 216.000000000000000000
+          Size.Height = 36.000000000000000000
           Size.PlatformDefault = False
-          Stroke.Kind = None
-          object SignTitle: TLabel
-            Align = Top
-            Position.X = 12.000000000000000000
-            Position.Y = 12.000000000000000000
-            Size.Width = 376.000000000000000000
-            Size.Height = 16.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 0
-            TextSettings.Font.Size = 11.000000000000000000
-            TextSettings.Font.StyleExt = {00060000000000000004000000}
-            StyledSettings = [Family]
-            Text = 'GATE SIGN '#183' MATRIX LABEL'
-            WordWrap = False
-          end
-          object GateSign: TTMSFNCWidgetMatrixLabel
-            Align = Client
-            Margins.Top = 8.000000000000000000
-            Position.X = 12.000000000000000000
-            Position.Y = 36.000000000000000000
-            Size.Width = 376.000000000000000000
-            Size.Height = 148.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 1
-            Text = 'B12 FN1234 AMSTERDAM BOARDING'
-            Leds = 14
-            Appearance.LedStyle = mls19x27
-            Scroll.Enabled = True
-            Scroll.Interval = 150
-          end
+          TabOrder = 0
+          Kind = wslDot
+          Text = 'Baggage handling'
+          State = wssGood
+          Stroke.Kind = gskNone
         end
-        object ClockTile: TRectangle
-          Align = Left
-          Margins.Right = 16.000000000000000000
-          Padding.Left = 12.000000000000000000
-          Padding.Top = 12.000000000000000000
-          Padding.Right = 12.000000000000000000
-          Padding.Bottom = 12.000000000000000000
-          Position.X = 416.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 250.000000000000000000
-          Size.Height = 196.000000000000000000
+        object DisplaysLight: TTMSFNCWidgetStatusLight
+          Align = Top
+          Margins.Top = 4.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 72.000000000000000000
+          Size.Width = 216.000000000000000000
+          Size.Height = 36.000000000000000000
           Size.PlatformDefault = False
-          Stroke.Kind = None
-          object ClockTitle: TLabel
-            Align = Top
-            Position.X = 12.000000000000000000
-            Position.Y = 12.000000000000000000
-            Size.Width = 226.000000000000000000
-            Size.Height = 16.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 0
-            TextSettings.Font.Size = 11.000000000000000000
-            TextSettings.Font.StyleExt = {00060000000000000004000000}
-            StyledSettings = [Family]
-            Text = 'LOCAL TIME '#183' LCD LABEL'
-            WordWrap = False
-          end
-          object ClockLCD: TTMSFNCWidgetLCDLabel
-            Align = Client
-            Margins.Top = 8.000000000000000000
-            Position.X = 12.000000000000000000
-            Position.Y = 36.000000000000000000
-            Size.Width = 226.000000000000000000
-            Size.Height = 148.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 1
-            Caption.ValueType = vtDateTime
-            Caption.TimeFormat = 'hh:nn:ss'
-          end
+          TabOrder = 1
+          Kind = wslDot
+          Text = 'Flight displays'
+          State = wssGood
+          Stroke.Kind = gskNone
         end
-        object ScannedTile: TRectangle
-          Align = Left
-          Margins.Right = 16.000000000000000000
-          Padding.Left = 12.000000000000000000
-          Padding.Top = 12.000000000000000000
-          Padding.Right = 12.000000000000000000
-          Padding.Bottom = 12.000000000000000000
-          Position.X = 682.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 250.000000000000000000
-          Size.Height = 196.000000000000000000
+        object WifiLight: TTMSFNCWidgetStatusLight
+          Align = Top
+          Margins.Top = 4.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 112.000000000000000000
+          Size.Width = 216.000000000000000000
+          Size.Height = 36.000000000000000000
           Size.PlatformDefault = False
-          Stroke.Kind = None
-          object ScannedTitle: TLabel
-            Align = Top
-            Position.X = 12.000000000000000000
-            Position.Y = 12.000000000000000000
-            Size.Width = 226.000000000000000000
-            Size.Height = 16.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 0
-            TextSettings.Font.Size = 11.000000000000000000
-            TextSettings.Font.StyleExt = {00060000000000000004000000}
-            StyledSettings = [Family]
-            Text = 'UNITS SCANNED '#183' LCD LABEL'
-            WordWrap = False
-          end
-          object ScannedLCD: TTMSFNCWidgetLCDLabel
-            Align = Client
-            Margins.Top = 8.000000000000000000
-            Position.X = 12.000000000000000000
-            Position.Y = 36.000000000000000000
-            Size.Width = 226.000000000000000000
-            Size.Height = 148.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 1
-            Caption.Format = '00000'
-            Caption.Value = 1268.000000000000000000
-            ValueAnimation.Active = True
-          end
-        end
-        object BoardingTile: TRectangle
-          Align = Client
-          Padding.Left = 12.000000000000000000
-          Padding.Top = 12.000000000000000000
-          Padding.Right = 12.000000000000000000
-          Padding.Bottom = 12.000000000000000000
-          Position.X = 948.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 284.000000000000000000
-          Size.Height = 196.000000000000000000
-          Size.PlatformDefault = False
-          Stroke.Kind = None
-          object BoardingTitle: TLabel
-            Align = Top
-            Position.X = 12.000000000000000000
-            Position.Y = 12.000000000000000000
-            Size.Width = 260.000000000000000000
-            Size.Height = 16.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 0
-            TextSettings.Font.Size = 11.000000000000000000
-            TextSettings.Font.StyleExt = {00060000000000000004000000}
-            StyledSettings = [Family]
-            Text = 'BOARDING '#183' STATUS LIGHT'
-            WordWrap = False
-          end
-          object BoardingLight: TTMSFNCWidgetStatusLight
-            Align = Client
-            Margins.Top = 8.000000000000000000
-            Position.X = 12.000000000000000000
-            Position.Y = 36.000000000000000000
-            Size.Width = 260.000000000000000000
-            Size.Height = 148.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 1
-            Orientation = wsoHorizontal
-            Text = 'Boarding'
-            State = wssGood
-          end
+          TabOrder = 2
+          Kind = wslDot
+          Text = 'Passenger Wi-Fi'
+          State = wssGood
+          Stroke.Kind = gskNone
         end
       end
-      object Row2: TRectangle
-        Align = Top
-        Margins.Bottom = 16.000000000000000000
-        Position.X = 24.000000000000000000
-        Position.Y = 236.000000000000000000
-        Size.Width = 1232.000000000000000000
-        Size.Height = 196.000000000000000000
+      object CheckinStrip: TTMSFNCWidgetStatusStrip
+        Position.X = 972.000000000000000000
+        Position.Y = 288.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 140.000000000000000000
         Size.PlatformDefault = False
-        Stroke.Kind = None
-        object FlowTile: TRectangle
-          Align = Left
-          Margins.Right = 16.000000000000000000
-          Padding.Left = 12.000000000000000000
-          Padding.Top = 12.000000000000000000
-          Padding.Right = 12.000000000000000000
-          Padding.Bottom = 12.000000000000000000
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 250.000000000000000000
-          Size.Height = 196.000000000000000000
-          Size.PlatformDefault = False
-          Stroke.Kind = None
-          object FlowTitle: TLabel
-            Align = Top
-            Position.X = 12.000000000000000000
-            Position.Y = 12.000000000000000000
-            Size.Width = 226.000000000000000000
-            Size.Height = 16.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 0
-            TextSettings.Font.Size = 11.000000000000000000
-            TextSettings.Font.StyleExt = {00060000000000000004000000}
-            StyledSettings = [Family]
-            Text = 'PASSENGER FLOW '#183' LED SCOPE'
-            WordWrap = False
+        Hint = 'Status strip'
+        TabOrder = 7
+        Caption = 'Response time'
+        SummaryFormat = '%.0f ms'
+        MaxCount = 30
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 300.000000000000000000
+            Kind = wbkGood
           end
-          object FlowScope: TTMSFNCWidgetLEDScope
-            Align = Client
-            Margins.Top = 8.000000000000000000
-            Position.X = 12.000000000000000000
-            Position.Y = 36.000000000000000000
-            Size.Width = 226.000000000000000000
-            Size.Height = 148.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 1
-            DefaultChannel.Steps = 20
-            Count = 8
-            Bands.Items = <
-              item
-                StartValue = 0.000000000000000000
-                EndValue = 12.000000000000000000
-                Kind = wbkGood
-              end
-              item
-                StartValue = 12.000000000000000000
-                EndValue = 16.000000000000000000
-                Kind = wbkWarning
-              end
-              item
-                StartValue = 16.000000000000000000
-                EndValue = 20.000000000000000000
-                Kind = wbkBad
-              end>
+          item
+            StartValue = 300.000000000000000000
+            EndValue = 700.000000000000000000
+            Kind = wbkWarning
           end
-        end
-        object Belt3Tile: TRectangle
-          Align = Left
-          Margins.Right = 16.000000000000000000
-          Padding.Left = 12.000000000000000000
-          Padding.Top = 12.000000000000000000
-          Padding.Right = 12.000000000000000000
-          Padding.Bottom = 12.000000000000000000
-          Position.X = 266.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 250.000000000000000000
-          Size.Height = 196.000000000000000000
-          Size.PlatformDefault = False
-          Stroke.Kind = None
-          object Belt3Title: TLabel
-            Align = Top
-            Position.X = 12.000000000000000000
-            Position.Y = 12.000000000000000000
-            Size.Width = 226.000000000000000000
-            Size.Height = 16.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 0
-            TextSettings.Font.Size = 11.000000000000000000
-            TextSettings.Font.StyleExt = {00060000000000000004000000}
-            StyledSettings = [Family]
-            Text = 'BELT 3 LOAD '#183' LED BAR'
-            WordWrap = False
-          end
-          object Belt3Bar: TTMSFNCWidgetLEDBar
-            Align = Client
-            Margins.Top = 8.000000000000000000
-            Position.X = 12.000000000000000000
-            Position.Y = 36.000000000000000000
-            Size.Width = 226.000000000000000000
-            Size.Height = 148.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 1
-            Spacing = 3
-            ValueAnimation.Active = True
-            Leds = <
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end>
-            Bands.Items = <
-              item
-                StartValue = 0.000000000000000000
-                EndValue = 12.000000000000000000
-                Kind = wbkGood
-              end
-              item
-                StartValue = 12.000000000000000000
-                EndValue = 16.000000000000000000
-                Kind = wbkWarning
-              end
-              item
-                StartValue = 16.000000000000000000
-                EndValue = 20.000000000000000000
-                Kind = wbkBad
-              end>
-          end
-        end
-        object SystemsTile: TRectangle
-          Align = Left
-          Margins.Right = 16.000000000000000000
-          Padding.Left = 12.000000000000000000
-          Padding.Top = 12.000000000000000000
-          Padding.Right = 12.000000000000000000
-          Padding.Bottom = 12.000000000000000000
-          Position.X = 532.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 240.000000000000000000
-          Size.Height = 196.000000000000000000
-          Size.PlatformDefault = False
-          Stroke.Kind = None
-          object SystemsTitle: TLabel
-            Align = Top
-            Position.X = 12.000000000000000000
-            Position.Y = 12.000000000000000000
-            Size.Width = 216.000000000000000000
-            Size.Height = 16.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 0
-            TextSettings.Font.Size = 11.000000000000000000
-            TextSettings.Font.StyleExt = {00060000000000000004000000}
-            StyledSettings = [Family]
-            Text = 'SYSTEMS '#183' STATUS LIGHTS'
-            WordWrap = False
-          end
-          object BaggageLight: TTMSFNCWidgetStatusLight
-            Align = Top
-            Margins.Top = 4.000000000000000000
-            Position.X = 12.000000000000000000
-            Position.Y = 32.000000000000000000
-            Size.Width = 216.000000000000000000
-            Size.Height = 36.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 1
-            Kind = wslDot
-            Text = 'Baggage handling'
-            State = wssGood
-          end
-          object DisplaysLight: TTMSFNCWidgetStatusLight
-            Align = Top
-            Margins.Top = 4.000000000000000000
-            Position.X = 12.000000000000000000
-            Position.Y = 72.000000000000000000
-            Size.Width = 216.000000000000000000
-            Size.Height = 36.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 2
-            Kind = wslDot
-            Text = 'Flight displays'
-            State = wssGood
-          end
-          object WifiLight: TTMSFNCWidgetStatusLight
-            Align = Top
-            Margins.Top = 4.000000000000000000
-            Position.X = 12.000000000000000000
-            Position.Y = 112.000000000000000000
-            Size.Width = 216.000000000000000000
-            Size.Height = 36.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 3
-            Kind = wslDot
-            Text = 'Passenger Wi-Fi'
-            State = wssGood
-          end
-        end
-        object CheckinTile: TRectangle
-          Align = Client
-          Padding.Left = 12.000000000000000000
-          Padding.Top = 12.000000000000000000
-          Padding.Right = 12.000000000000000000
-          Padding.Bottom = 12.000000000000000000
-          Position.X = 788.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 444.000000000000000000
-          Size.Height = 196.000000000000000000
-          Size.PlatformDefault = False
-          Stroke.Kind = None
-          object CheckinTitle: TLabel
-            Align = Top
-            Position.X = 12.000000000000000000
-            Position.Y = 12.000000000000000000
-            Size.Width = 420.000000000000000000
-            Size.Height = 16.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 0
-            TextSettings.Font.Size = 11.000000000000000000
-            TextSettings.Font.StyleExt = {00060000000000000004000000}
-            StyledSettings = [Family]
-            Text = 'CHECK-IN API '#183' STATUS STRIP'
-            WordWrap = False
-          end
-          object CheckinStrip: TTMSFNCWidgetStatusStrip
-            Align = Client
-            Margins.Top = 8.000000000000000000
-            Position.X = 12.000000000000000000
-            Position.Y = 36.000000000000000000
-            Size.Width = 420.000000000000000000
-            Size.Height = 148.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 1
-            Caption = 'Response time'
-            SummaryFormat = '%.0f ms'
-            MaxCount = 30
-            Bands.Items = <
-              item
-                StartValue = 0.000000000000000000
-                EndValue = 300.000000000000000000
-                Kind = wbkGood
-              end
-              item
-                StartValue = 300.000000000000000000
-                EndValue = 700.000000000000000000
-                Kind = wbkWarning
-              end
-              item
-                StartValue = 700.000000000000000000
-                EndValue = 100000.000000000000000000
-                Kind = wbkBad
-              end>
-          end
-        end
+          item
+            StartValue = 700.000000000000000000
+            EndValue = 100000.000000000000000000
+            Kind = wbkBad
+          end>
       end
-      object Row3: TRectangle
-        Align = Client
-        Position.X = 24.000000000000000000
-        Position.Y = 448.000000000000000000
-        Size.Width = 1232.000000000000000000
-        Size.Height = 231.000000000000000000
+      object BackupsStrip: TTMSFNCWidgetStatusStrip
+        Position.X = 36.000000000000000000
+        Position.Y = 504.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 140.000000000000000000
         Size.PlatformDefault = False
-        Stroke.Kind = None
-        object BackupsTile: TRectangle
-          Align = Left
-          Margins.Right = 16.000000000000000000
-          Padding.Left = 12.000000000000000000
-          Padding.Top = 12.000000000000000000
-          Padding.Right = 12.000000000000000000
-          Padding.Bottom = 12.000000000000000000
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 400.000000000000000000
-          Size.Height = 231.000000000000000000
-          Size.PlatformDefault = False
-          Stroke.Kind = None
-          object BackupsTitle: TLabel
-            Align = Top
-            Position.X = 12.000000000000000000
-            Position.Y = 12.000000000000000000
-            Size.Width = 376.000000000000000000
-            Size.Height = 16.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 0
-            TextSettings.Font.Size = 11.000000000000000000
-            TextSettings.Font.StyleExt = {00060000000000000004000000}
-            StyledSettings = [Family]
-            Text = 'BACKUPS '#183' STATUS STRIP'
-            WordWrap = False
-          end
-          object BackupsStrip: TTMSFNCWidgetStatusStrip
-            Align = Client
-            Margins.Top = 8.000000000000000000
-            Position.X = 12.000000000000000000
-            Position.Y = 36.000000000000000000
-            Size.Width = 376.000000000000000000
-            Size.Height = 183.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 1
-            Caption = 'Last 14 nights'
-            SummaryFormat = '%.0f of 14 OK'
-            Items = <
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssWarning
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssBad
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end
-              item
-                State = wssGood
-              end>
-          end
-        end
-        object PaTile: TRectangle
-          Align = Left
-          Margins.Right = 16.000000000000000000
-          Padding.Left = 12.000000000000000000
-          Padding.Top = 12.000000000000000000
-          Padding.Right = 12.000000000000000000
-          Padding.Bottom = 12.000000000000000000
-          Position.X = 416.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 290.000000000000000000
-          Size.Height = 231.000000000000000000
-          Size.PlatformDefault = False
-          Stroke.Kind = None
-          object PaTitle: TLabel
-            Align = Top
-            Position.X = 12.000000000000000000
-            Position.Y = 12.000000000000000000
-            Size.Width = 266.000000000000000000
-            Size.Height = 16.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 0
-            TextSettings.Font.Size = 11.000000000000000000
-            TextSettings.Font.StyleExt = {00060000000000000004000000}
-            StyledSettings = [Family]
-            Text = 'PA SYSTEM '#183' LED BAR'
-            WordWrap = False
-          end
-          object PaBar: TTMSFNCWidgetLEDBar
-            Align = Client
-            Margins.Top = 8.000000000000000000
-            Position.X = 12.000000000000000000
-            Position.Y = 36.000000000000000000
-            Size.Width = 266.000000000000000000
-            Size.Height = 183.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 1
-            Spacing = 3
-            Leds = <
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end>
-            Bands.Items = <
-              item
-                StartValue = 0.000000000000000000
-                EndValue = 8.000000000000000000
-                Kind = wbkGood
-              end
-              item
-                StartValue = 8.000000000000000000
-                EndValue = 10.000000000000000000
-                Kind = wbkWarning
-              end
-              item
-                StartValue = 10.000000000000000000
-                EndValue = 12.000000000000000000
-                Kind = wbkBad
-              end>
-          end
-        end
-        object Belt4Tile: TRectangle
-          Align = Left
-          Margins.Right = 16.000000000000000000
-          Padding.Left = 12.000000000000000000
-          Padding.Top = 12.000000000000000000
-          Padding.Right = 12.000000000000000000
-          Padding.Bottom = 12.000000000000000000
-          Position.X = 722.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 190.000000000000000000
-          Size.Height = 231.000000000000000000
-          Size.PlatformDefault = False
-          Stroke.Kind = None
-          object Belt4Title: TLabel
-            Align = Top
-            Position.X = 12.000000000000000000
-            Position.Y = 12.000000000000000000
-            Size.Width = 166.000000000000000000
-            Size.Height = 16.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 0
-            TextSettings.Font.Size = 11.000000000000000000
-            TextSettings.Font.StyleExt = {00060000000000000004000000}
-            StyledSettings = [Family]
-            Text = 'BELT 4 '#183' STATUS LIGHT'
-            WordWrap = False
-          end
-          object Belt4Light: TTMSFNCWidgetStatusLight
-            Align = Client
-            Margins.Top = 8.000000000000000000
-            Position.X = 12.000000000000000000
-            Position.Y = 36.000000000000000000
-            Size.Width = 166.000000000000000000
-            Size.Height = 183.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 1
-            Kind = wslLampRow
-            Text = 'Belt 4'
+        Hint = 'Status strip'
+        TabOrder = 8
+        Caption = 'Last 14 nights'
+        SummaryFormat = '%.0f of 14 OK'
+        Items = <
+          item
             State = wssGood
           end
-        end
-        object UpsTile: TRectangle
-          Align = Client
-          Padding.Left = 12.000000000000000000
-          Padding.Top = 12.000000000000000000
-          Padding.Right = 12.000000000000000000
-          Padding.Bottom = 12.000000000000000000
-          Position.X = 928.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 304.000000000000000000
-          Size.Height = 231.000000000000000000
-          Size.PlatformDefault = False
-          Stroke.Kind = None
-          object UpsTitle: TLabel
-            Align = Top
-            Position.X = 12.000000000000000000
-            Position.Y = 12.000000000000000000
-            Size.Width = 280.000000000000000000
-            Size.Height = 16.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 0
-            TextSettings.Font.Size = 11.000000000000000000
-            TextSettings.Font.StyleExt = {00060000000000000004000000}
-            StyledSettings = [Family]
-            Text = 'UPS BATTERY '#183' LED BAR'
-            WordWrap = False
+          item
+            State = wssGood
           end
-          object UpsBar: TTMSFNCWidgetLEDBar
-            Align = Client
-            Margins.Top = 8.000000000000000000
-            Position.X = 12.000000000000000000
-            Position.Y = 36.000000000000000000
-            Size.Width = 280.000000000000000000
-            Size.Height = 183.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 1
-            Spacing = 3
-            ValueAnimation.Active = True
-            Leds = <
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end
-              item
-              end>
-            Bands.Items = <
-              item
-                StartValue = 0.000000000000000000
-                EndValue = 2.000000000000000000
-                Kind = wbkBad
-              end
-              item
-                StartValue = 2.000000000000000000
-                EndValue = 4.000000000000000000
-                Kind = wbkWarning
-              end
-              item
-                StartValue = 4.000000000000000000
-                EndValue = 10.000000000000000000
-                Kind = wbkGood
-              end>
+          item
+            State = wssGood
           end
-        end
+          item
+            State = wssGood
+          end
+          item
+            State = wssGood
+          end
+          item
+            State = wssWarning
+          end
+          item
+            State = wssGood
+          end
+          item
+            State = wssGood
+          end
+          item
+            State = wssGood
+          end
+          item
+            State = wssGood
+          end
+          item
+            State = wssBad
+          end
+          item
+            State = wssGood
+          end
+          item
+            State = wssGood
+          end
+          item
+            State = wssGood
+          end>
+      end
+      object PaBar: TTMSFNCWidgetLEDBar
+        Position.X = 348.000000000000000000
+        Position.Y = 504.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'LED bar'
+        TabOrder = 9
+        Spacing = 3
+        Leds = <
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end>
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 8.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 8.000000000000000000
+            EndValue = 10.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 10.000000000000000000
+            EndValue = 12.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object Belt4Light: TTMSFNCWidgetStatusLight
+        Position.X = 660.000000000000000000
+        Position.Y = 504.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'Status light'
+        TabOrder = 10
+        Kind = wslLampRow
+        Text = 'Belt 4'
+        State = wssGood
+      end
+      object UpsBar: TTMSFNCWidgetLEDBar
+        Position.X = 972.000000000000000000
+        Position.Y = 504.000000000000000000
+        Size.Width = 272.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'LED bar'
+        TabOrder = 11
+        Spacing = 3
+        ValueAnimation.Active = True
+        Leds = <
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end
+          item
+          end>
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 2.000000000000000000
+            Kind = wbkBad
+          end
+          item
+            StartValue = 2.000000000000000000
+            EndValue = 4.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 4.000000000000000000
+            EndValue = 10.000000000000000000
+            Kind = wbkGood
+          end>
       end
     end
   end

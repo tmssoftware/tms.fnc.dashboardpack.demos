@@ -9,11 +9,13 @@
     of lamps); the check-in API and the backups are status strips, one block per reading or per night;
   * the passenger flow per security lane is an LED scope with a peak per lane; belt 3, the PA system and the UPS
     battery are LED bars; the bands of each widget color its LEDs good, warning or bad;
-  * the TTMSFNCThemeManager themes the widgets in Fluent Light or Fluent Dark; the panels and labels are the
+  * a TTMSFNCDashboardBoard lays the twelve readings out as tiles, four to a row, two or one in a narrower window;
+    the header of a tile names the widget in it (the Hint of the widget);
+  * the TTMSFNCThemeManager themes the widgets and the board in Fluent Light or Fluent Dark; the header is the
     framework's own controls, colored from the theme whenever it changes.
 
-  This unit moves the readings at every tick of the timer and switches to full screen; on a small screen the body
-  scrolls. }
+  This unit moves the readings at every tick of the timer and switches to full screen; on a small screen the board
+  scrolls and the header buttons go under the title. }
 
 interface
 
@@ -22,7 +24,8 @@ uses
   System.SysUtils, System.Types, System.Classes, System.Math, Vcl.Controls, Vcl.Forms, Vcl.Graphics,
   Winapi.UxTheme, Vcl.StdCtrls, Vcl.ExtCtrls,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCWidgetGraphicsTypes, VCL.TMSFNCWidgetMatrixLabel,
+  VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCDashboardBoard, VCL.TMSFNCWidgetGraphicsTypes,
+  VCL.TMSFNCWidgetMatrixLabel,
   VCL.TMSFNCWidgetLCDLabel, VCL.TMSFNCWidgetStatusLight, VCL.TMSFNCWidgetStatusStrip, VCL.TMSFNCWidgetLEDBar,
   VCL.TMSFNCWidgetLEDScope;
   {$ENDIF}
@@ -31,7 +34,8 @@ uses
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Math, FMX.Types, FMX.Controls,
   FMX.Forms, FMX.Graphics, FMX.Objects, FMX.Layouts, FMX.StdCtrls, FMX.Controls.Presentation,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCWidgetGraphicsTypes, FMX.TMSFNCWidgetMatrixLabel,
+  FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCDashboardBoard, FMX.TMSFNCWidgetGraphicsTypes,
+  FMX.TMSFNCWidgetMatrixLabel,
   FMX.TMSFNCWidgetLCDLabel, FMX.TMSFNCWidgetStatusLight, FMX.TMSFNCWidgetStatusStrip, FMX.TMSFNCWidgetLEDBar,
   FMX.TMSFNCWidgetLEDScope;
   {$ENDIF}
@@ -40,17 +44,20 @@ uses
   SysUtils, Types, Classes, Math, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls,
   WEBLib.ExtCtrls,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCTheme, WEBLib.TMSFNCWidgetGraphicsTypes,
+  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCTheme, WEBLib.TMSFNCDashboardBoard,
+  WEBLib.TMSFNCWidgetGraphicsTypes,
   WEBLib.TMSFNCWidgetMatrixLabel, WEBLib.TMSFNCWidgetLCDLabel, WEBLib.TMSFNCWidgetStatusLight,
   WEBLib.TMSFNCWidgetStatusStrip, WEBLib.TMSFNCWidgetLEDBar, WEBLib.TMSFNCWidgetLEDScope;
   {$ENDIF}
 
 type
-  { the bars and tiles of the page: a rectangle on FMX, a panel on VCL and WEB }
+  { the bars of the page: a rectangle on FMX, a panel on VCL and WEB; a group of controls: a layout on FMX }
   {$IFDEF FMX}
   TDemoBar = TRectangle;
+  TDemoPanel = TLayout;
   {$ELSE}
   TDemoBar = TPanel;
+  TDemoPanel = TPanel;
   {$ENDIF}
 
   TForm1 = class(TForm)
@@ -62,6 +69,7 @@ type
     LiveBadge: TDemoBar;
     LiveLabel: TLabel;
     SubtitleLabel: TLabel;
+    HeaderTools: TDemoPanel;
     FullScreenButton: TButton;
     DarkButton: TDemoBar;
     LightButton: TDemoBar;
@@ -74,61 +82,42 @@ type
     {$ELSE}
     BodyScroll: TScrollBox;
     {$ENDIF}
-    Body: TDemoBar;
-    Row1: TDemoBar;
-    SignTile: TDemoBar;
-    SignTitle: TLabel;
+    Board: TTMSFNCDashboardBoard;
     GateSign: TTMSFNCWidgetMatrixLabel;
-    ClockTile: TDemoBar;
-    ClockTitle: TLabel;
     ClockLCD: TTMSFNCWidgetLCDLabel;
-    ScannedTile: TDemoBar;
-    ScannedTitle: TLabel;
     ScannedLCD: TTMSFNCWidgetLCDLabel;
-    BoardingTile: TDemoBar;
-    BoardingTitle: TLabel;
     BoardingLight: TTMSFNCWidgetStatusLight;
-    Row2: TDemoBar;
-    FlowTile: TDemoBar;
-    FlowTitle: TLabel;
     FlowScope: TTMSFNCWidgetLEDScope;
-    Belt3Tile: TDemoBar;
-    Belt3Title: TLabel;
     Belt3Bar: TTMSFNCWidgetLEDBar;
-    SystemsTile: TDemoBar;
-    SystemsTitle: TLabel;
+    SystemsPanel: TDemoPanel;
     BaggageLight: TTMSFNCWidgetStatusLight;
     DisplaysLight: TTMSFNCWidgetStatusLight;
     WifiLight: TTMSFNCWidgetStatusLight;
-    CheckinTile: TDemoBar;
-    CheckinTitle: TLabel;
     CheckinStrip: TTMSFNCWidgetStatusStrip;
-    Row3: TDemoBar;
-    BackupsTile: TDemoBar;
-    BackupsTitle: TLabel;
     BackupsStrip: TTMSFNCWidgetStatusStrip;
-    PaTile: TDemoBar;
-    PaTitle: TLabel;
     PaBar: TTMSFNCWidgetLEDBar;
-    Belt4Tile: TDemoBar;
-    Belt4Title: TLabel;
     Belt4Light: TTMSFNCWidgetStatusLight;
-    UpsTile: TDemoBar;
-    UpsTitle: TLabel;
     UpsBar: TTMSFNCWidgetLEDBar;
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure LiveTimerTimer(Sender: TObject);
     procedure ThemeButtonClick(Sender: TObject);
     procedure FullScreenButtonClick(Sender: TObject);
+    procedure BoardAfterDrawTile(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF;
+      AItem: TTMSFNCDashboardBoardTile);
   private
-    FBodyHeight: Integer;
+    FHeaderRow: Single;
+    FNoteColor: TTMSFNCGraphicsColor;
     procedure ShowBackups;
     procedure AddResponse(ATime: TDateTime);
     procedure ShowBoarding;
     procedure MoveFlow;
     procedure ThemeChanged(Sender: TObject);
     procedure FormResize(Sender: TObject);
+    procedure BoardResize(Sender: TObject);
+    procedure FitBoard;
+    procedure FitGateSign;
+    function ScaledSize(ASize: Single): Single;
     {$IFNDEF WEBLIB}
     procedure FitToScreen;
     {$ENDIF}
@@ -164,6 +153,10 @@ const
   { a system that is not good gets back to good with this chance per tick; a good one fails with the small chance }
   CRecoverChance = 0.3;
   CFailChance = 0.02;
+  {$IFNDEF WEBLIB}
+  { the least width of the window, in pixels at 100 %: the board shows a tile to a row }
+  CMinWidth = 380;
+  {$ENDIF}
 
 { a value that moves at random by at most AStep, between ALow and AHigh }
 function Drift(AValue, AStep, ALow, AHigh: Integer): Integer;
@@ -250,19 +243,55 @@ begin
 end;
 {$ENDIF}
 
-{$IFDEF FMX}
-{ the form file keeps no tab order for a rectangle (FMX does not publish it): the rows and tiles join the tab order of
-  their parent here, so that Tab reaches the widgets in the tiles }
-procedure AddToTabOrder(const ABars: array of TDemoBar);
+{ the width the buttons of the header need }
+function ToolsWidth(ATools: TDemoPanel): Single;
 var
   I: Integer;
-  parent: ITabStopController;
+  c: TControl;
 begin
-  for I := 0 to High(ABars) do
-    if Supports(ABars[I].Parent, ITabStopController, parent) then
-      parent.TabList.Add(ABars[I]);
+  Result := 0;
+  for I := 0 to ATools.{$IFDEF FMX}ControlsCount{$ELSE}ControlCount{$ENDIF} - 1 do
+  begin
+    c := ATools.Controls[I];
+    Result := Result + c.Width;
+    {$IFNDEF FMX}
+    if c.AlignWithMargins then
+    {$ENDIF}
+      Result := Result + c.Margins.Left + c.Margins.Right;
+  end;
 end;
-{$ENDIF}
+
+{ the header keeps its buttons at the right while they fit next to the title (ATitle: the width of the title and
+  what goes with it), else the buttons take a row of their own under the title; the detail shows while it fits.
+  ARow is the height of a row of the header }
+procedure FitHeader(AHeader: TDemoBar; ATools: TDemoPanel; ATitle: Single; ADetail: TLabel; ARow: Single);
+var
+  tools, beside: Single;
+  stacked: Boolean;
+begin
+  tools := ToolsWidth(ATools);
+  stacked := ATitle + tools > AHeader.Width;
+  beside := 0;
+  if not stacked then
+    beside := tools;
+  ADetail.Visible := ATitle + ADetail.Margins.Left + ADetail.Width + beside <= AHeader.Width;
+  AHeader.Height := Round(ARow * (1 + Ord(stacked)));
+  {$IFDEF FMX}
+  if stacked then
+    ATools.Align := TAlignLayout.Bottom
+  else
+    ATools.Align := TAlignLayout.Right;
+  {$ELSE}
+  if stacked then
+    ATools.Align := alBottom
+  else
+    ATools.Align := alRight;
+  {$ENDIF}
+  if stacked then
+    ATools.Height := Round(ARow)
+  else
+    ATools.Width := Round(tools);
+end;
 
 { the LEDs that are off take the track color of the theme }
 procedure PaintLeds(const ABars: array of TTMSFNCWidgetLEDBar; AColor: TTMSFNCGraphicsColor);
@@ -278,10 +307,6 @@ procedure TForm1.FormCreate(Sender: TObject);
 var
   I: Integer;
 begin
-  {$IFDEF FMX}
-  AddToTabOrder([Body, Row1, SignTile, ClockTile, ScannedTile, BoardingTile, Row2, FlowTile, Belt3Tile, SystemsTile,
-    CheckinTile, Row3, BackupsTile, PaTile, Belt4Tile, UpsTile]);
-  {$ENDIF}
   ShowBackups;
   { the readings of the check-in API before the start }
   for I := CheckinStrip.MaxCount - 1 downto 1 do
@@ -289,18 +314,23 @@ begin
   LiveTimerTimer(LiveTimer);
   TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
   ThemeChanged(nil);
-  // the body keeps the height of its design as its least height; VCL keeps it at 96 DPI, FormResize scales it to
-  // the DPI of the monitor the window is on (Delphi 10.4 and later)
+  // a row of the header keeps the height of its design; VCL keeps it at 96 DPI, ScaledSize scales it to the DPI of
+  // the monitor the window is on (Delphi 10.4 and later)
+  FHeaderRow := Header.Height;
   {$IFDEF VCL}{$IF CompilerVersion >= 34}
-  FBodyHeight := Round(Body.Height / ScaleFactor);
+  FHeaderRow := FHeaderRow / ScaleFactor;
+  Constraints.MinWidth := ScaleValue(CMinWidth);
   {$ELSE}
-  FBodyHeight := Round(Body.Height);
-  {$IFEND}
-  {$ELSE}
-  FBodyHeight := Round(Body.Height);
-  {$ENDIF}
+  Constraints.MinWidth := CMinWidth;
+  {$IFEND}{$ENDIF}
+  {$IFDEF FMX}{$IF CompilerVersion >= 35}
+  Constraints.MinWidth := CMinWidth;
+  {$IFEND}{$ENDIF}
+  Board.OnResize := {$IFDEF WEBLIB}@{$ENDIF}BoardResize;
   OnResize := {$IFDEF WEBLIB}@{$ENDIF}FormResize;
   FormResize(Self);
+  FitGateSign;
+  FitBoard;
   {$IFNDEF WEBLIB}
   FitToScreen;
   {$ENDIF}
@@ -386,18 +416,91 @@ begin
   AddResponse(Now);
 end;
 
+{ the board }
+
+{ the board is as high as its tiles, with the margin above the first row below the last: the scroll box scrolls it }
+procedure TForm1.FitBoard;
+var
+  I: Integer;
+  r: TRectF;
+  top, bottom: Single;
+begin
+  top := Board.Height;
+  bottom := 0;
+  for I := 0 to Board.Tiles.Count - 1 do
+    if Board.Tiles[I].Visible then
+    begin
+      r := Board.TileRect(Board.Tiles[I]);
+      top := Min(top, r.Top);
+      bottom := Max(bottom, r.Bottom);
+    end;
+  if bottom > 0 then
+    Board.Height := Round(bottom + top);
+end;
+
+{ a new width can start or end a breakpoint: the board lays the tiles out for it before it is fitted }
+procedure TForm1.BoardResize(Sender: TObject);
+begin
+  Board.ArrangeTiles;
+  FitGateSign;
+  FitBoard;
+end;
+
+{ the gate sign sizes itself to its cells: it gets as many cells as its tile has room for, so that it stays inside
+  the tile at every width }
+procedure TForm1.FitGateSign;
+var
+  r: TRectF;
+  room, pitch: Single;
+begin
+  r := Board.ContentRect(Board.Tiles.TileOf(GateSign));
+  room := r.Right - r.Left;
+  // the width of a cell and the spacing after it, from the width the sign has for its cells now
+  pitch := (GateSign.Width - GateSign.Appearance.Margin + GateSign.Appearance.Spacing) / GateSign.Leds;
+  GateSign.Leds := Max(1, Trunc((room - GateSign.Appearance.Margin + GateSign.Appearance.Spacing) / pitch));
+end;
+
+{ the header of a tile names the widget in it, at the right, where it fits next to the title }
+procedure TForm1.BoardAfterDrawTile(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF;
+  AItem: TTMSFNCDashboardBoardTile);
+var
+  p: Integer;
+  r: TRectF;
+  title: Single;
+begin
+  if not Assigned(AItem.Control) or (AItem.Control.Hint = '') then
+    Exit;
+  p := Board.ScalePaintValue(Board.Appearance.TilePadding);
+  r := RectF(ARect.Left + p, ARect.Top + p, ARect.Right - p,
+    ARect.Top + p + Board.ScalePaintValue(Board.Appearance.HeaderHeight));
+  AGraphics.Font.Assign(Board.Appearance.HeaderFont);
+  title := AGraphics.CalculateTextWidth(AItem.Title);
+  AGraphics.Font.Size := AGraphics.Font.Size - 1;
+  AGraphics.Font.Style := [];
+  // the note keeps the padding of the tile from the title, or it is left out
+  if title + p + AGraphics.CalculateTextWidth(AItem.Control.Hint) > r.Right - r.Left then
+    Exit;
+  AGraphics.Font.Color := FNoteColor;
+  AGraphics.DrawText(r, AItem.Control.Hint, False, gtaTrailing, gtaCenter);
+end;
+
 { the window }
 
-{ the body fills the window, but keeps the height of its design: on a small screen the scroll box scrolls it }
 procedure TForm1.FormResize(Sender: TObject);
-var
-  least: Integer;
 begin
-  least := FBodyHeight;
+  FitHeader(Header, HeaderTools, TitleLabel.Margins.Left + TitleLabel.Width + LiveBadge.Margins.Left + LiveBadge.Width,
+    SubtitleLabel, ScaledSize(FHeaderRow));
+end;
+
+function TForm1.ScaledSize(ASize: Single): Single;
+begin
   {$IFDEF VCL}{$IF CompilerVersion >= 34}
-  least := ScaleValue(least);
-  {$IFEND}{$ENDIF}
-  Body.Height := Max(least, Round(BodyScroll.Height));
+  Result := ASize * ScaleFactor;
+  {$ELSE}
+  Result := ASize;
+  {$IFEND}{$ELSE}
+  Result := ASize;
+  {$ENDIF}
 end;
 
 {$IFNDEF WEBLIB}
@@ -456,7 +559,7 @@ begin
     ThemeManager.Theme := CLightTheme;
 end;
 
-{ the bars, tiles and labels take the colors of the theme in effect }
+{ the header and the labels take the colors of the theme in effect }
 procedure TForm1.ThemeChanged(Sender: TObject);
 var
   t: TTMSFNCResolvedTheme;
@@ -465,32 +568,32 @@ begin
   t := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current);
   if not Assigned(t) then
     Exit;
-  PaintBars([Body, Row1, Row2, Row3], t[ttWindowBackground]);
   {$IFNDEF FMX}
+  PaintBars([HeaderTools, SystemsPanel], t[ttSurface]);
   BodyScroll.Color := t[ttWindowBackground];
   {$ENDIF}
   PaintBars([Header], t[ttSurface]);
   PaintBars([HeaderLine], t[ttDivider]);
   PaintBars([LiveBadge], t[ttSelection]);
-  PaintBars([SignTile, ClockTile, ScannedTile, BoardingTile, FlowTile, Belt3Tile, SystemsTile, CheckinTile,
-    BackupsTile, PaTile, Belt4Tile, UpsTile], t[ttSurfaceAlt]);
   PaintTexts([TitleLabel], t[ttText]);
-  PaintTexts([LiveLabel], t[ttSuccess]);
-  PaintTexts([SubtitleLabel, SignTitle, ClockTitle, ScannedTitle, BoardingTitle, FlowTitle, Belt3Title, SystemsTitle,
-    CheckinTitle, BackupsTitle, PaTitle, Belt4Title, UpsTitle], t[ttTextSecondary]);
+  // the text on the badge takes the text color of the selection it sits on: readable in every theme
+  PaintTexts([LiveLabel], t[ttSelectionText]);
+  PaintTexts([SubtitleLabel], t[ttTextSecondary]);
   PaintLeds([Belt3Bar, PaBar, UpsBar], t[ttTrack]);
   for I := 0 to FlowScope.Channels.Count - 1 do
   begin
     FlowScope.Channels[I].StartColor := t[ttTrack];
     FlowScope.Channels[I].StopColor := t[ttTrack];
     FlowScope.Channels[I].PeakColor := t[ttAccent];
-    FlowScope.Channels[I].Stroke.Color := t[ttSurfaceAlt];
+    FlowScope.Channels[I].Stroke.Color := t[ttSurface];
   end;
-  PaintSwitch(LightButton, t.Mode <> tmDark, t);
+  PaintSwitch(LightButton, t.Mode = tmLight, t);
   PaintSwitch(DarkButton, t.Mode = tmDark, t);
   {$IFDEF VCL}
   PaintButtons([FullScreenButton], t.Mode = tmDark);
   {$ENDIF}
+  FNoteColor := t[ttTextSecondary];
+  Board.Invalidate;
 end;
 
 end.
