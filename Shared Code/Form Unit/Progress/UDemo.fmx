@@ -986,6 +986,7 @@ object Form1: TForm1
         Size.PlatformDefault = False
         TabOrder = 4
         Hint = 'Marquee progress'
+        Value = 30.000000000000000000
         MarqueeAnimation.Active = True
         MarqueeAnimation.Step = 4
         CircleOptions.Thickness = 12

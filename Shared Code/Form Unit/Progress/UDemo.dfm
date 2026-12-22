@@ -1127,6 +1127,7 @@ object Form1: TForm1
         Width = 272
         Height = 196
         Hint = 'Marquee progress'
+        Value = 30.000000000000000000
         MarqueeAnimation.Active = True
         MarqueeAnimation.Step = 4
         CircleOptions.Thickness = 12
