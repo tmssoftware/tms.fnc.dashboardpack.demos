@@ -153,6 +153,8 @@ const
   { a system that is not good gets back to good with this chance per tick; a good one fails with the small chance }
   CRecoverChance = 0.3;
   CFailChance = 0.02;
+  { the brightness of a dot of the gate sign that is off, in percent of a lit one }
+  CUnlitLevel = 20;
   {$IFNDEF WEBLIB}
   { the least width of the window, in pixels at 100 %: the board shows a tile to a row }
   CMinWidth = 380;
@@ -293,7 +295,15 @@ begin
     ATools.Width := Round(tools);
 end;
 
-{ the LEDs that are off take the track color of the theme }
+{ a color that differs from AOther: AColor, or AFallback where a theme (High Contrast) gives both the same color }
+function Distinct(AColor, AOther, AFallback: TTMSFNCGraphicsColor): TTMSFNCGraphicsColor;
+begin
+  Result := AColor;
+  if AColor = AOther then
+    Result := AFallback;
+end;
+
+{ the LEDs that are off take the given color: the track color of the theme }
 procedure PaintLeds(const ABars: array of TTMSFNCWidgetLEDBar; AColor: TTMSFNCGraphicsColor);
 var
   I, J: Integer;
@@ -307,6 +317,8 @@ procedure TForm1.FormCreate(Sender: TObject);
 var
   I: Integer;
 begin
+  // the dots of the gate sign that are off: a dim shade of the lit color on the black of the sign
+  GateSign.Appearance.Low := TTMSFNCGraphics.BlendColor(GateSign.Appearance.High, GateSign.Fill.Color, CUnlitLevel);
   ShowBackups;
   { the readings of the check-in API before the start }
   for I := CheckinStrip.MaxCount - 1 downto 1 do
@@ -406,8 +418,8 @@ begin
   MoveFlow;
 
   Belt3Bar.Value := Drift(Belt3Bar.Value, 3, 4, Belt3Bar.Leds.Count);
-  PaBar.Value := Drift(PaBar.Value, 4, 2, PaBar.Leds.Count);
-  UpsBar.Value := Drift(UpsBar.Value, 1, 6, UpsBar.Leds.Count);
+  PaBar.Value := Drift(PaBar.Value, 7, 3, PaBar.Leds.Count);
+  UpsBar.Value := Drift(UpsBar.Value, 2, 12, UpsBar.Leds.Count);
 
   DriftState(BaggageLight);
   DriftState(DisplaysLight);
@@ -564,6 +576,7 @@ procedure TForm1.ThemeChanged(Sender: TObject);
 var
   t: TTMSFNCResolvedTheme;
   I: Integer;
+  unlit: TTMSFNCGraphicsColor;
 begin
   t := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current);
   if not Assigned(t) then
@@ -579,11 +592,14 @@ begin
   // the text on the badge takes the text color of the selection it sits on: readable in every theme
   PaintTexts([LiveLabel], t[ttSelectionText]);
   PaintTexts([SubtitleLabel], t[ttTextSecondary]);
-  PaintLeds([Belt3Bar, PaBar, UpsBar], t[ttTrack]);
+  // a LED that is off stays apart from a lit one, also where a theme (High Contrast) gives the track and the band
+  // colors the same color
+  unlit := Distinct(t[ttTrack], t[ttSuccess], t[ttTextDisabled]);
+  PaintLeds([Belt3Bar, PaBar, UpsBar], unlit);
   for I := 0 to FlowScope.Channels.Count - 1 do
   begin
-    FlowScope.Channels[I].StartColor := t[ttTrack];
-    FlowScope.Channels[I].StopColor := t[ttTrack];
+    FlowScope.Channels[I].StartColor := unlit;
+    FlowScope.Channels[I].StopColor := unlit;
     FlowScope.Channels[I].PeakColor := t[ttAccent];
     FlowScope.Channels[I].Stroke.Color := t[ttSurface];
   end;
