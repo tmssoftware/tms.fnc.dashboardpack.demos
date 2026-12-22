@@ -184,7 +184,7 @@ object Form1: TForm1
       Layout = tlCenter
     end
     object HintText: TLabel
-      Align = alLeft
+      Align = alClient
       AlignWithMargins = True
       Margins.Left = 12
       Margins.Top = 0
@@ -195,6 +195,7 @@ object Form1: TForm1
       Width = 460
       Height = 20
       AutoSize = False
+      WordWrap = True
       Caption = 'Drag a tile to move it, drag its corner to resize, or hide it with its close button.'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText

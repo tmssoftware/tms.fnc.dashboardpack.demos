@@ -202,6 +202,7 @@ const
   { the least width of the window, in pixels at 100 %: the header and the hint bar stack their buttons below }
   CMinWidth = 380;
   {$ENDIF}
+  CMeasureLimit = 100000;          // width or height that does not limit a text measure
   { the file (WEB: the local storage key) that keeps the layout between runs }
   CLayoutName = 'OperationsLayout.json';
   { the readings the strip, the trend and the sparkline show }
@@ -353,28 +354,71 @@ begin
   end;
 end;
 
-{ a bar keeps its buttons at the right of its texts while they fit next to the title, else the buttons take a row of
-  their own under the texts; the second text shows while it fits too }
-procedure FitBar(ABar: TDemoBar; ATools: TDemoPanel; ATitle, ADetail: TLabel);
+{ the row the buttons of a bar need: their height and margins }
+function ToolsHeight(ATools: TDemoPanel): Single;
 var
-  row, title, beside, tools: Single;
+  I: Integer;
+  c: TControl;
+  h: Single;
+begin
+  Result := 0;
+  for I := 0 to ATools.{$IFDEF FMX}ControlsCount{$ELSE}ControlCount{$ENDIF} - 1 do
+  begin
+    c := ATools.Controls[I];
+    h := c.Height;
+    {$IFNDEF FMX}
+    if c.AlignWithMargins then
+    {$ENDIF}
+      h := h + c.Margins.Top + c.Margins.Bottom;
+    Result := Max(Result, h);
+  end;
+end;
+
+{ the size of the text of a label in its font: on one line, or wrapped at words within AWidth }
+function TextSize(ALabel: TLabel; AWidth: Single; AWrap: Boolean): TSizeF;
+var
+  g: TTMSFNCGraphics;
+begin
+  g := TTMSFNCGraphics.CreateBitmapCanvas;
+  try
+    {$IFDEF FMX}
+    g.Font.Assign(ALabel.TextSettings.Font);
+    Result := g.CalculateTextSize(ALabel.Text, RectF(0, 0, AWidth, CMeasureLimit), AWrap);
+    {$ELSE}
+    g.Font.Assign(ALabel.Font);
+    Result := g.CalculateTextSize(ALabel.Caption, RectF(0, 0, AWidth, CMeasureLimit), AWrap);
+    {$ENDIF}
+  finally
+    g.Free;
+  end;
+end;
+
+{ a bar keeps its buttons at the right of its texts while they fit next to the title, else the buttons take a row of
+  their own under the texts. The second text of the header shows while it fits; the hint of the hint bar (AWrap) is
+  never hidden: it needs its whole line beside the buttons, else the buttons go under it and the hint wraps at words,
+  the bar growing with its lines }
+procedure FitBar(ABar: TDemoBar; ATools: TDemoPanel; ATitle, ADetail: TLabel; AWrap: Boolean);
+var
+  row, title, beside, tools, line, text: Single;
   stacked: Boolean;
 begin
-  // a row is as high as the bar beside its buttons, half the bar with the buttons under the texts
-  row := ABar.Height;
-  {$IFDEF FMX}
-  if ATools.Align = TAlignLayout.Bottom then
-  {$ELSE}
-  if ATools.Align = alBottom then
-  {$ENDIF}
-    row := row / 2;
+  row := ToolsHeight(ATools);
   title := ATitle.Margins.Left + ATitle.Width;
   tools := ToolsWidth(ATools);
   stacked := title + tools > ABar.Width;
+  if AWrap then
+    stacked := stacked or (title + ADetail.Margins.Left + TextSize(ADetail, CMeasureLimit, False).cx + tools > ABar.Width);
   beside := 0;
   if not stacked then
     beside := tools;
-  ADetail.Visible := title + ADetail.Margins.Left + ADetail.Width + beside <= ABar.Width;
+  text := row;
+  if AWrap then
+  begin
+    line := TextSize(ADetail, CMeasureLimit, False).cy;
+    text := Max(row, row - line + TextSize(ADetail, Max(1, ABar.Width - title - ADetail.Margins.Left - beside), True).cy);
+  end
+  else
+    ADetail.Visible := title + ADetail.Margins.Left + ADetail.Width + beside <= ABar.Width;
   {$IFDEF FMX}
   if stacked then
     ATools.Align := TAlignLayout.Bottom
@@ -389,12 +433,12 @@ begin
   if stacked then
   begin
     ATools.Height := Round(row);
-    ABar.Height := Round(2 * row);
+    ABar.Height := Round(text + row);
   end
   else
   begin
     ATools.Width := Round(tools);
-    ABar.Height := Round(row);
+    ABar.Height := Round(text);
   end;
 end;
 
@@ -598,6 +642,8 @@ begin
     SetText(HintText, CHintEdit)
   else
     SetText(HintText, CHintBreakpoint);
+  // the other hint can take another number of lines
+  FitBars;
 end;
 
 procedure TForm1.EditButtonClick(Sender: TObject);
@@ -730,8 +776,8 @@ end;
 
 procedure TForm1.FitBars;
 begin
-  FitBar(Header, HeaderTools, TitleLabel, UpdatedLabel);
-  FitBar(HintBar, HintTools, HintTitle, HintText);
+  FitBar(Header, HeaderTools, TitleLabel, UpdatedLabel, False);
+  FitBar(HintBar, HintTools, HintTitle, HintText, True);
 end;
 
 {$IFNDEF WEBLIB}
