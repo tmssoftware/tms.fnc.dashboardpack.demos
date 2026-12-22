@@ -245,6 +245,42 @@ begin
 end;
 {$ENDIF}
 
+{$IFDEF FMX}
+{$IFNDEF MSWINDOWS}
+{ the theme recolors the platform style of Windows only: on other systems a push button gets a face in the colors of
+  the theme in place of the background of the platform style }
+procedure PaintButtons(const AButtons: array of TButton; ATheme: TTMSFNCResolvedTheme);
+var
+  I: Integer;
+  bg: TFmxObject;
+  face: TRectangle;
+begin
+  for I := 0 to High(AButtons) do
+  begin
+    AButtons[I].ApplyStyleLookup;
+    if not AButtons[I].FindStyleResource<TRectangle>('demoface', face) then
+    begin
+      bg := AButtons[I].FindStyleResource('background');
+      if not (bg is TControl) or not Assigned(bg.Parent) then
+        Continue;
+      face := TRectangle.Create(nil);
+      face.StyleName := 'demoface';
+      face.Align := TAlignLayout.Contents;
+      face.HitTest := False;
+      face.XRadius := 4;
+      face.YRadius := 4;
+      bg.Parent.InsertObject(bg.Index, face);
+      TControl(bg).Visible := False;
+    end;
+    face.Fill.Color := ATheme[ttSurface];
+    face.Stroke.Color := ATheme[ttBorder];
+    AButtons[I].StyledSettings := AButtons[I].StyledSettings - [TStyledSetting.FontColor];
+    AButtons[I].TextSettings.FontColor := ATheme[ttText];
+  end;
+end;
+{$ENDIF}
+{$ENDIF}
+
 { the width the buttons of the header need }
 function ToolsWidth(ATools: TDemoPanel): Single;
 var
@@ -607,6 +643,11 @@ begin
   PaintSwitch(DarkButton, t.Mode = tmDark, t);
   {$IFDEF VCL}
   PaintButtons([FullScreenButton], t.Mode = tmDark);
+  {$ENDIF}
+  {$IFDEF FMX}
+  {$IFNDEF MSWINDOWS}
+  PaintButtons([FullScreenButton], t);
+  {$ENDIF}
   {$ENDIF}
   FNoteColor := t[ttTextSecondary];
   Board.Invalidate;
