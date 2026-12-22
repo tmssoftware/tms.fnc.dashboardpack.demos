@@ -4,8 +4,9 @@
 
   A live operations dashboard of a production plant with every widget of the pack as a tile of one
   TTMSFNCDashboardBoard. The page is designed in UDemo.fmx (FMX) and UDemo.dfm (VCL, WEB):
-  * the board lays the widgets out on its 12 columns; Edit layout lets the user drag a tile, resize it at its
-    corner and hide it, Add widget shows a hidden tile again and Reset layout returns to the designed layout. Done
+  * the board lays the widgets out on its 12 columns, in a narrower window in order on 6 or 2; Edit layout lets the
+    user drag a tile, resize it at its corner and hide it, Add widget shows a hidden tile again and Reset layout
+    returns to the designed layout. Done
     saves the layout as JSON (next to the executable, on WEB in the browser's local storage) and the next start
     loads it;
   * the widgets show the sample data through the TTMSFNCDataBinder (Binder): a value widget shows a field of the
@@ -68,11 +69,13 @@ type
   TDemoDataSet = TFDMemTable;
   {$ENDIF}
 
-  { the header bars: a rectangle on FMX, a panel on VCL and WEB }
+  { the header bars and the groups of buttons on them: a rectangle or a layout on FMX, a panel on VCL and WEB }
   {$IFDEF FMX}
   TDemoBar = TRectangle;
+  TDemoPanel = TLayout;
   {$ELSE}
   TDemoBar = TPanel;
+  TDemoPanel = TPanel;
   {$ENDIF}
 
   { a value of the sample data that moves at random between Low and High, by at most Step per reading }
@@ -106,11 +109,13 @@ type
     {$ENDIF}
     TitleLabel: TLabel;
     UpdatedLabel: TLabel;
+    HeaderTools: TDemoPanel;
     EditButton: TButton;
     LightButton: TDemoBar;
     DarkButton: TDemoBar;
     HintTitle: TLabel;
     HintText: TLabel;
+    HintTools: TDemoPanel;
     ResetButton: TButton;
     AddWidgetButton: TButton;
     Board: TTMSFNCDashboardBoard;
@@ -155,10 +160,14 @@ type
     procedure MoveLines;
     procedure ShowUpdated;
     procedure FitBoard;
+    procedure FitBars;
+    procedure ShowEditHint;
     procedure LoadLayout;
     procedure SaveLayout;
     procedure HiddenTileClick(Sender: TObject);
     procedure ThemeChanged(Sender: TObject);
+    procedure FormResize(Sender: TObject);
+    procedure BoardResize(Sender: TObject);
     {$IFNDEF WEBLIB}
     procedure FitToScreen;
     {$ENDIF}
@@ -185,6 +194,14 @@ const
   CEditLayout = 'Edit layout';
   CDone = 'Done';
   CUpdated = 'Updated %s '#183' live';
+  { the edit hint: at a breakpoint the board lays the tiles out in order and says itself that they cannot be moved
+    or resized there }
+  CHintEdit = 'Drag a tile to move it, drag its corner to resize, or hide it with its close button.';
+  CHintBreakpoint = 'Hide a tile with its close button.';
+  {$IFNDEF WEBLIB}
+  { the least width of the window, in pixels at 100 %: the header and the hint bar stack their buttons below }
+  CMinWidth = 380;
+  {$ENDIF}
   { the file (WEB: the local storage key) that keeps the layout between runs }
   CLayoutName = 'OperationsLayout.json';
   { the readings the strip, the trend and the sparkline show }
@@ -309,6 +326,78 @@ begin
   {$ENDIF}
 end;
 
+procedure SetText(ALabel: TLabel; const AText: string);
+begin
+  {$IFDEF FMX}
+  ALabel.Text := AText;
+  {$ELSE}
+  ALabel.Caption := AText;
+  {$ENDIF}
+end;
+
+{ the width the buttons of a bar need: in a row of their own the panel stretches over the whole bar }
+function ToolsWidth(ATools: TDemoPanel): Single;
+var
+  I: Integer;
+  c: TControl;
+begin
+  Result := 0;
+  for I := 0 to ATools.{$IFDEF FMX}ControlsCount{$ELSE}ControlCount{$ENDIF} - 1 do
+  begin
+    c := ATools.Controls[I];
+    Result := Result + c.Width;
+    {$IFNDEF FMX}
+    if c.AlignWithMargins then
+    {$ENDIF}
+      Result := Result + c.Margins.Left + c.Margins.Right;
+  end;
+end;
+
+{ a bar keeps its buttons at the right of its texts while they fit next to the title, else the buttons take a row of
+  their own under the texts; the second text shows while it fits too }
+procedure FitBar(ABar: TDemoBar; ATools: TDemoPanel; ATitle, ADetail: TLabel);
+var
+  row, title, beside, tools: Single;
+  stacked: Boolean;
+begin
+  // a row is as high as the bar beside its buttons, half the bar with the buttons under the texts
+  row := ABar.Height;
+  {$IFDEF FMX}
+  if ATools.Align = TAlignLayout.Bottom then
+  {$ELSE}
+  if ATools.Align = alBottom then
+  {$ENDIF}
+    row := row / 2;
+  title := ATitle.Margins.Left + ATitle.Width;
+  tools := ToolsWidth(ATools);
+  stacked := title + tools > ABar.Width;
+  beside := 0;
+  if not stacked then
+    beside := tools;
+  ADetail.Visible := title + ADetail.Margins.Left + ADetail.Width + beside <= ABar.Width;
+  {$IFDEF FMX}
+  if stacked then
+    ATools.Align := TAlignLayout.Bottom
+  else
+    ATools.Align := TAlignLayout.Right;
+  {$ELSE}
+  if stacked then
+    ATools.Align := alBottom
+  else
+    ATools.Align := alRight;
+  {$ENDIF}
+  if stacked then
+  begin
+    ATools.Height := Round(row);
+    ABar.Height := Round(2 * row);
+  end
+  else
+  begin
+    ATools.Width := Round(tools);
+    ABar.Height := Round(row);
+  end;
+end;
+
 { the name of a tile in the Add widget menu: its title, or the title of a KPI card, which is its own header }
 function TileCaption(ATile: TTMSFNCDashboardBoardTile): string;
 begin
@@ -326,6 +415,18 @@ begin
   ShowUpdated;
   TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
   ThemeChanged(nil);
+  {$IFDEF VCL}{$IF CompilerVersion >= 34}
+  Constraints.MinWidth := ScaleValue(CMinWidth);
+  {$ELSE}
+  Constraints.MinWidth := CMinWidth;
+  {$IFEND}{$ENDIF}
+  {$IFDEF FMX}{$IF CompilerVersion >= 35}
+  Constraints.MinWidth := CMinWidth;
+  {$IFEND}{$ENDIF}
+  Board.OnResize := {$IFDEF WEBLIB}@{$ENDIF}BoardResize;
+  BoardResize(Board);
+  OnResize := {$IFDEF WEBLIB}@{$ENDIF}FormResize;
+  FormResize(Self);
   {$IFNDEF WEBLIB}
   FitToScreen;
   {$ENDIF}
@@ -452,11 +553,7 @@ end;
 
 procedure TForm1.ShowUpdated;
 begin
-  {$IFDEF FMX}
-  UpdatedLabel.Text := Format(CUpdated, [FormatDateTime('hh:nn', Now)]);
-  {$ELSE}
-  UpdatedLabel.Caption := Format(CUpdated, [FormatDateTime('hh:nn', Now)]);
-  {$ENDIF}
+  SetText(UpdatedLabel, Format(CUpdated, [FormatDateTime('hh:nn', Now)]));
 end;
 
 { the board }
@@ -487,10 +584,27 @@ begin
   AddWidgetButton.Enabled := Board.HiddenTileCount > 0;
 end;
 
+{ a new width can start or end a breakpoint: the board lays the tiles out for it before it is fitted }
+procedure TForm1.BoardResize(Sender: TObject);
+begin
+  Board.ArrangeTiles;
+  FitBoard;
+  ShowEditHint;
+end;
+
+procedure TForm1.ShowEditHint;
+begin
+  if Board.ActiveBreakpoint = nil then
+    SetText(HintText, CHintEdit)
+  else
+    SetText(HintText, CHintBreakpoint);
+end;
+
 procedure TForm1.EditButtonClick(Sender: TObject);
 begin
   Board.EditMode := not Board.EditMode;
   HintBar.Visible := Board.EditMode;
+  FitBars;
   if Board.EditMode then
     SetButtonText(EditButton, CDone)
   else
@@ -598,11 +712,26 @@ begin
   PaintSwitch(LightButton, t.Mode <> tmDark, t);
   PaintSwitch(DarkButton, t.Mode = tmDark, t);
   {$IFNDEF FMX}
+  PaintBars([HeaderTools], t[ttSurface]);
+  PaintBars([HintTools], t[ttSelection]);
   BoardScroll.Color := t[ttWindowBackground];
   {$ENDIF}
   {$IFDEF VCL}
   PaintButtons([EditButton, ResetButton, AddWidgetButton], t.Mode = tmDark);
   {$ENDIF}
+end;
+
+{ the window }
+
+procedure TForm1.FormResize(Sender: TObject);
+begin
+  FitBars;
+end;
+
+procedure TForm1.FitBars;
+begin
+  FitBar(Header, HeaderTools, TitleLabel, UpdatedLabel);
+  FitBar(HintBar, HintTools, HintTitle, HintText);
 end;
 
 {$IFNDEF WEBLIB}

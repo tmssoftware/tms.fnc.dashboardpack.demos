@@ -464,7 +464,8 @@ begin
   PauseButton.Enabled := CurrentStage >= 0;
 end;
 
-{ the step bar: a done step is filled with the accent and checked, the running step is marked in the accent }
+{ the step bar: a done step is filled with the accent and checked, the running step is selected and named in the
+  accent }
 procedure TForm1.ShowSteps(ATheme: TTMSFNCResolvedTheme);
 var
   I: Integer;
@@ -487,7 +488,7 @@ begin
       ssRunning:
       begin
         badgeColor := ATheme[ttSelection];
-        markColor := ATheme[ttAccent];
+        markColor := ATheme[ttSelectionText];
         nameColor := ATheme[ttAccent];
       end;
     else
@@ -566,12 +567,13 @@ begin
   IndexMarquee.CenterText := Format(CSymbolsText, [FSymbols / 1000]);
 end;
 
-{ the header of a tile names the widget in it, at the right }
+{ the header of a tile names the widget in it, at the right, where it fits next to the title }
 procedure TForm1.BoardAfterDrawTile(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF;
   AItem: TTMSFNCDashboardBoardTile);
 var
   p: Integer;
   r: TRectF;
+  title: Single;
 begin
   if not Assigned(AItem.Control) or (AItem.Control.Hint = '') then
     Exit;
@@ -579,8 +581,12 @@ begin
   r := RectF(ARect.Left + p, ARect.Top + p, ARect.Right - p,
     ARect.Top + p + Board.ScalePaintValue(Board.Appearance.HeaderHeight));
   AGraphics.Font.Assign(Board.Appearance.HeaderFont);
+  title := AGraphics.CalculateTextWidth(AItem.Title);
   AGraphics.Font.Size := AGraphics.Font.Size - 1;
   AGraphics.Font.Style := [];
+  // the note keeps the padding of the tile from the title, or it is left out
+  if title + p + AGraphics.CalculateTextWidth(AItem.Control.Hint) > r.Right - r.Left then
+    Exit;
   AGraphics.Font.Color := FNoteColor;
   AGraphics.DrawText(r, AItem.Control.Hint, False, gtaTrailing, gtaCenter);
 end;

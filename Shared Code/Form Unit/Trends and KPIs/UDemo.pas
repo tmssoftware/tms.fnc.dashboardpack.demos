@@ -178,7 +178,8 @@ type
     FPreviousConversion: Double;
     FGoodColor: TTMSFNCGraphicsColor;
     FBadColor: TTMSFNCGraphicsColor;
-    FBodyHeight: Integer;
+    FPanelHeight: Single;
+    FProductWidth: Single;
     procedure StartDay;
     procedure AddHours;
     procedure FillToday;
@@ -199,6 +200,9 @@ type
     procedure ShowConversion;
     procedure ThemeChanged(Sender: TObject);
     procedure FormResize(Sender: TObject);
+    function ScaledSize(ASize: Single): Single;
+    procedure FitHeader;
+    procedure ArrangeBody;
     {$IFNDEF WEBLIB}
     procedure FitToScreen;
     {$ENDIF}
@@ -234,6 +238,12 @@ const
   CConversion = '%.1f %%';
   { the KPI cards show this many periods in their sparkline }
   CHistoryCount = 12;
+  { the least width of a side tile, in pixels at 100 %: in a narrower body the side tiles go under the product table }
+  CTileMinWidth = 180;
+  {$IFNDEF WEBLIB}
+  { the least width of the window, in pixels at 100 % }
+  CMinWidth = 720;
+  {$ENDIF}
   { an order is worth between these amounts; an average day of the shop has this many orders, and this percentage
     of the orders comes back }
   COrderLow = 40;
@@ -352,6 +362,30 @@ begin
   {$ENDIF}
 end;
 
+{ the cards share their row, AColumns to a line, as wide as the row allows; the row is as high as its lines }
+procedure ArrangeCards(ARow: TDemoBar; const ACards: array of TTMSFNCWidgetKPICard; AColumns: Integer; AGap: Single);
+var
+  I: Integer;
+  w, h: Single;
+begin
+  h := ACards[0].Height;
+  w := (ARow.Width - (AColumns - 1) * AGap) / AColumns;
+  for I := 0 to High(ACards) do
+    {$IFDEF FMX}
+    ACards[I].SetBounds((I mod AColumns) * (w + AGap), (I div AColumns) * (h + AGap), w, h);
+    {$ELSE}
+    ACards[I].SetBounds(Round((I mod AColumns) * (w + AGap)), Round((I div AColumns) * (h + AGap)), Round(w),
+      Round(h));
+    {$ENDIF}
+  ARow.Height := Round((High(ACards) div AColumns + 1) * (h + AGap) - AGap);
+end;
+
+{ the note of a tile shows at the right of its title while it fits }
+procedure FitNote(AHead: TDemoBar; ATitle, ANote: TLabel; AGap: Single);
+begin
+  ANote.Visible := ATitle.Width + AGap + ANote.Width <= AHead.Width;
+end;
+
 { a card gets the totals of the last periods: its sparkline, the change against the period before and the value
   of the current period }
 procedure FillCard(ACard: TTMSFNCWidgetKPICard; const AValues: array of Double);
@@ -417,16 +451,20 @@ begin
   ShowPeriod;
   TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
   ThemeChanged(nil);
-  // the body keeps the height of its design as its least height; VCL keeps it at 96 DPI, FormResize scales it to
-  // the DPI of the monitor the window is on (Delphi 10.4 and later)
+  // the panels keep the height and the product table the width of their design; VCL keeps them at 96 DPI,
+  // ScaledSize scales them to the DPI of the monitor the window is on (Delphi 10.4 and later)
+  FPanelHeight := ProductPanel.Height;
+  FProductWidth := ProductPanel.Width;
   {$IFDEF VCL}{$IF CompilerVersion >= 34}
-  FBodyHeight := Round(Body.Height / ScaleFactor);
+  FPanelHeight := FPanelHeight / ScaleFactor;
+  FProductWidth := FProductWidth / ScaleFactor;
+  Constraints.MinWidth := ScaleValue(CMinWidth);
   {$ELSE}
-  FBodyHeight := Round(Body.Height);
-  {$IFEND}
-  {$ELSE}
-  FBodyHeight := Round(Body.Height);
-  {$ENDIF}
+  Constraints.MinWidth := CMinWidth;
+  {$IFEND}{$ENDIF}
+  {$IFDEF FMX}{$IF CompilerVersion >= 35}
+  Constraints.MinWidth := CMinWidth;
+  {$IFEND}{$ENDIF}
   OnResize := {$IFDEF WEBLIB}@{$ENDIF}FormResize;
   FormResize(Self);
   {$IFNDEF WEBLIB}
@@ -547,6 +585,8 @@ begin
   FillProducts;
   FillFunnel;
   ShowSales;
+  // the range text of another period has another width
+  FitHeader;
 end;
 
 { the cards: the periods as orders and revenue per day (ShowSales counts them up to now), the average order and the
@@ -790,16 +830,96 @@ end;
 
 { the window }
 
-{ the body fills the window, but keeps the height of its design: on a small screen the scroll box scrolls it }
 procedure TForm1.FormResize(Sender: TObject);
-var
-  least: Integer;
 begin
-  least := FBodyHeight;
+  FitHeader;
+  ArrangeBody;
+end;
+
+function TForm1.ScaledSize(ASize: Single): Single;
+begin
   {$IFDEF VCL}{$IF CompilerVersion >= 34}
-  least := ScaleValue(least);
-  {$IFEND}{$ENDIF}
+  Result := ASize * ScaleFactor;
+  {$ELSE}
+  Result := ASize;
+  {$IFEND}{$ELSE}
+  Result := ASize;
+  {$ENDIF}
+end;
+
+{ the date range shows while the header has room for it }
+procedure TForm1.FitHeader;
+begin
+  RangeLabel.Visible := TitleLabel.Margins.Left + TitleLabel.Width + DayButton.Margins.Left + DayButton.Width +
+    WeekButton.Width + MonthButton.Width + QuarterButton.Width + RangeLabel.Margins.Left + RangeLabel.Width +
+    LightButton.Width + DarkButton.Width + DarkButton.Margins.Right <= Header.Width;
+end;
+
+{ the KPI cards in a row and the side tiles beside the product table, or in a narrow body the cards in two rows and
+  the side tiles under the table; the body fills the window, but keeps the height its parts need: on a small screen
+  the scroll box scrolls it }
+procedure TForm1.ArrangeBody;
+var
+  gap, panel, cardRow: Single;
+  narrow: Boolean;
+  least, columns: Integer;
+begin
+  gap := KpiRow.Margins.Bottom;
+  panel := ScaledSize(FPanelHeight);
+  narrow := Body.Width - Body.Padding.Left - Body.Padding.Right < ScaledSize(FProductWidth + 2 * CTileMinWidth) +
+    2 * gap;
+  columns := 4;
+  if narrow then
+    columns := 2;
+  cardRow := KpiRow.Width;
+  ArrangeCards(KpiRow, [RevenueCard, OrdersCard, AverageCard, ReturnsCard], columns, gap);
+  {$IFDEF FMX}
+  if narrow then
+  begin
+    ProductPanel.Align := TAlignLayout.Top;
+    ProductPanel.Height := panel;
+    SidePanel.Position.Y := ProductPanel.Position.Y + panel;
+    SidePanel.Align := TAlignLayout.Top;
+    SidePanel.Height := panel;
+    SidePanel.Margins.Rect := RectF(0, gap, 0, 0);
+  end
+  else
+  begin
+    ProductPanel.Align := TAlignLayout.Left;
+    ProductPanel.Width := ScaledSize(FProductWidth);
+    SidePanel.Align := TAlignLayout.Client;
+    SidePanel.Margins.Rect := RectF(gap, 0, 0, 0);
+  end;
+  {$ELSE}
+  if narrow then
+  begin
+    ProductPanel.Align := alTop;
+    ProductPanel.Height := Round(panel);
+    SidePanel.Top := ProductPanel.Top + ProductPanel.Height;
+    SidePanel.Align := alTop;
+    SidePanel.Height := Round(panel);
+    SidePanel.Margins.Left := 0;
+    SidePanel.Margins.Top := Round(gap);
+  end
+  else
+  begin
+    ProductPanel.Align := alLeft;
+    ProductPanel.Width := Round(ScaledSize(FProductWidth));
+    SidePanel.Align := alClient;
+    SidePanel.Margins.Left := Round(gap);
+    SidePanel.Margins.Top := 0;
+  end;
+  {$ENDIF}
+  least := Round(Body.Padding.Top + KpiRow.Height + gap + panel + Body.Padding.Bottom);
+  if narrow then
+    least := least + Round(gap + panel);
   Body.Height := Max(least, Round(BodyScroll.Height));
+  // the new height can show or hide the scroll bar, which changes the width of the card row
+  if KpiRow.Width <> cardRow then
+    ArrangeCards(KpiRow, [RevenueCard, OrdersCard, AverageCard, ReturnsCard], columns, gap);
+  FitNote(OrdersHead, OrdersTitle, OrdersNote, gap);
+  FitNote(ConversionHead, ConversionTitle, ConversionNote, gap);
+  FitNote(FunnelHead, FunnelTitle, FunnelNote, gap);
 end;
 
 {$IFNDEF WEBLIB}

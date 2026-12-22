@@ -35,6 +35,7 @@ object Form1: TForm1
       Top = 0
       Width = 160
       Height = 20
+      AutoSize = False
       Caption = 'Operations '#183' Plant 4'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
@@ -55,6 +56,7 @@ object Form1: TForm1
       Top = 0
       Width = 120
       Height = 20
+      AutoSize = False
       Caption = 'Updated 14:02 '#183' live'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
@@ -64,70 +66,80 @@ object Form1: TForm1
       ParentFont = False
       Layout = tlCenter
     end
-    object EditButton: TButton
+    object HeaderTools: TPanel
       Align = alRight
-      AlignWithMargins = True
-      Margins.Left = 16
-      Margins.Top = 12
-      Margins.Right = 24
-      Margins.Bottom = 12
-      Left = 1136
-      Top = 0
-      Width = 120
-      Height = 32
-      Caption = 'Edit layout'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
-      TabOrder = 2
-      OnClick = EditButtonClick
-    end
-    object DarkButton: TPanel
-      Align = alRight
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 0
-      Margins.Bottom = 12
-      Left = 1060
-      Top = 0
-      Width = 60
-      Height = 32
-      BorderStyle = bsNone
-      Caption = 'Dark'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
-      TabOrder = 1
-      OnClick = ThemeButtonClick
-    end
-    object LightButton: TPanel
-      Align = alRight
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 0
-      Margins.Bottom = 12
       Left = 1000
       Top = 0
-      Width = 60
-      Height = 32
+      Width = 280
+      Height = 56
       BorderStyle = bsNone
-      Caption = 'Light'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
+      ShowCaption = False
       TabOrder = 0
-      OnClick = ThemeButtonClick
+      object EditButton: TButton
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 16
+        Margins.Top = 12
+        Margins.Right = 24
+        Margins.Bottom = 12
+        Left = 136
+        Top = 0
+        Width = 120
+        Height = 32
+        Caption = 'Edit layout'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 2
+        OnClick = EditButtonClick
+      end
+      object DarkButton: TPanel
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 12
+        Margins.Right = 0
+        Margins.Bottom = 12
+        Left = 60
+        Top = 0
+        Width = 60
+        Height = 32
+        BorderStyle = bsNone
+        Caption = 'Dark'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 1
+        OnClick = ThemeButtonClick
+      end
+      object LightButton: TPanel
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 12
+        Margins.Right = 0
+        Margins.Bottom = 12
+        Left = 0
+        Top = 0
+        Width = 60
+        Height = 32
+        BorderStyle = bsNone
+        Caption = 'Light'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 0
+        OnClick = ThemeButtonClick
+      end
     end
   end
   object HeaderLine: TPanel
@@ -161,6 +173,7 @@ object Form1: TForm1
       Top = 0
       Width = 110
       Height = 20
+      AutoSize = False
       Caption = 'Editing the layout'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
@@ -181,6 +194,7 @@ object Form1: TForm1
       Top = 0
       Width = 460
       Height = 20
+      AutoSize = False
       Caption = 'Drag a tile to move it, drag its corner to resize, or hide it with its close button.'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
@@ -190,47 +204,57 @@ object Form1: TForm1
       ParentFont = False
       Layout = tlCenter
     end
-    object ResetButton: TButton
+    object HintTools: TPanel
       Align = alRight
-      AlignWithMargins = True
-      Margins.Left = 8
-      Margins.Top = 4
-      Margins.Right = 24
-      Margins.Bottom = 4
-      Left = 1136
+      Left = 1000
       Top = 0
-      Width = 120
-      Height = 32
-      Caption = 'Reset layout'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
-      TabOrder = 1
-      OnClick = ResetButtonClick
-    end
-    object AddWidgetButton: TButton
-      Align = alRight
-      AlignWithMargins = True
-      Margins.Left = 8
-      Margins.Top = 4
-      Margins.Right = 0
-      Margins.Bottom = 4
-      Left = 1008
-      Top = 0
-      Width = 120
-      Height = 32
-      Caption = 'Add widget'#8230
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
+      Width = 280
+      Height = 40
+      BorderStyle = bsNone
+      ShowCaption = False
       TabOrder = 0
-      OnClick = AddWidgetButtonClick
+      object ResetButton: TButton
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 8
+        Margins.Top = 4
+        Margins.Right = 24
+        Margins.Bottom = 4
+        Left = 136
+        Top = 0
+        Width = 120
+        Height = 32
+        Caption = 'Reset layout'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 1
+        OnClick = ResetButtonClick
+      end
+      object AddWidgetButton: TButton
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 8
+        Margins.Top = 4
+        Margins.Right = 0
+        Margins.Bottom = 4
+        Left = 8
+        Top = 0
+        Width = 120
+        Height = 32
+        Caption = 'Add widget'#8230
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 0
+        OnClick = AddWidgetButtonClick
+      end
     end
   end
   object BoardScroll: TScrollBox
@@ -379,6 +403,14 @@ object Form1: TForm1
         end>
       OnLayoutChanged = BoardLayoutChanged
       TabOrder = 0
+      Breakpoints = <
+        item
+          Columns = 2
+        end
+        item
+          MaxWidth = 1000
+          Columns = 6
+        end>
       object RevenueCard: TTMSFNCWidgetKPICard
         Left = 24
         Top = 24

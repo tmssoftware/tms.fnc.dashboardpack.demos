@@ -245,12 +245,6 @@ object Form1: TForm1
         ShowCaption = False
         TabOrder = 0
         object RevenueCard: TTMSFNCWidgetKPICard
-          Align = alLeft
-          AlignWithMargins = True
-          Margins.Left = 0
-          Margins.Top = 0
-          Margins.Right = 16
-          Margins.Bottom = 0
           Left = 0
           Top = 0
           Width = 296
@@ -264,12 +258,6 @@ object Form1: TForm1
           TabOrder = 0
         end
         object OrdersCard: TTMSFNCWidgetKPICard
-          Align = alLeft
-          AlignWithMargins = True
-          Margins.Left = 0
-          Margins.Top = 0
-          Margins.Right = 16
-          Margins.Bottom = 0
           Left = 312
           Top = 0
           Width = 296
@@ -282,12 +270,6 @@ object Form1: TForm1
           TabOrder = 1
         end
         object AverageCard: TTMSFNCWidgetKPICard
-          Align = alLeft
-          AlignWithMargins = True
-          Margins.Left = 0
-          Margins.Top = 0
-          Margins.Right = 16
-          Margins.Bottom = 0
           Left = 624
           Top = 0
           Width = 296
@@ -300,7 +282,6 @@ object Form1: TForm1
           TabOrder = 2
         end
         object ReturnsCard: TTMSFNCWidgetKPICard
-          Align = alClient
           Left = 936
           Top = 0
           Width = 296

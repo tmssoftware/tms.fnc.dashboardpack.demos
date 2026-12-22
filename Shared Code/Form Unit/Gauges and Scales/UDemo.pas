@@ -20,8 +20,8 @@ interface
 
 uses
   {$IFDEF VCL}
-  System.SysUtils, System.Types, System.Classes, System.Math, Vcl.Controls, Vcl.Forms, Vcl.Graphics,
-  Winapi.UxTheme, Vcl.StdCtrls, Vcl.ExtCtrls, Vcl.ComCtrls,
+  Winapi.Windows, Winapi.CommCtrl, System.SysUtils, System.Types, System.Classes, System.Math, Vcl.Controls,
+  Vcl.Forms, Vcl.Graphics, Winapi.UxTheme, Vcl.StdCtrls, Vcl.ExtCtrls, Vcl.ComCtrls,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCDashboardBoard, VCL.TMSFNCWidgetGraphicsTypes,
   VCL.TMSFNCWidgetGauge, VCL.TMSFNCWidgetProgress, VCL.TMSFNCWidgetSetPoint, VCL.TMSFNCWidgetBulletGraph,
@@ -54,6 +54,19 @@ type
   {$ELSE}
   TDemoBar = TPanel;
   TDemoText = TLabel;
+  {$ENDIF}
+
+  {$IFDEF VCL}
+  { a slider with its channel in the colors of the theme: Windows draws the channel light, also in a dark window }
+  TTrackBar = class(Vcl.ComCtrls.TTrackBar)
+  private
+    FTrackColor: TColor;
+    FFillColor: TColor;
+    procedure CNNotify(var AMessage: TWMNotifyTRB); message CN_NOTIFY;
+  public
+    constructor Create(AOwner: TComponent); override;
+    procedure PaintChannel(ATrackColor, AFillColor: TColor);
+  end;
   {$ENDIF}
 
   { what the bench measures; each reading has an instrument on the board }
@@ -276,6 +289,55 @@ begin
 end;
 
 {$IFDEF VCL}
+{ TTrackBar }
+
+constructor TTrackBar.Create(AOwner: TComponent);
+begin
+  inherited;
+  FTrackColor := clBtnShadow;
+  FFillColor := clHighlight;
+end;
+
+{ the trackbar keeps the channel it drew: a new window draws it in the new colors }
+procedure TTrackBar.PaintChannel(ATrackColor, AFillColor: TColor);
+begin
+  if (FTrackColor = ATrackColor) and (FFillColor = AFillColor) then
+    Exit;
+  FTrackColor := ATrackColor;
+  FFillColor := AFillColor;
+  RecreateWnd;
+end;
+
+procedure FillColor(ADC: HDC; const ARect: TRect; AColor: TColor);
+var
+  brush: HBRUSH;
+begin
+  brush := CreateSolidBrush(ColorToRGB(AColor));
+  FillRect(ADC, ARect, brush);
+  DeleteObject(brush);
+end;
+
+{ the channel: the track, filled up to the thumb; the thumb and the background stay as Windows draws them }
+procedure TTrackBar.CNNotify(var AMessage: TWMNotifyTRB);
+var
+  info: PNMCustomDraw;
+  thumb, fill: TRect;
+begin
+  info := AMessage.NMCustomDraw;
+  if (AMessage.NMHdr.code <> NM_CUSTOMDRAW) or (info.dwDrawStage <> CDDS_ITEMPREPAINT) or
+    (info.dwItemSpec <> TBCD_CHANNEL) then
+  begin
+    inherited;
+    Exit;
+  end;
+  SendMessage(Handle, TBM_GETTHUMBRECT, 0, LPARAM(@thumb));
+  fill := info.rc;
+  fill.Right := (thumb.Left + thumb.Right) div 2;
+  FillColor(info.hdc, info.rc, FTrackColor);
+  FillColor(info.hdc, fill, FFillColor);
+  AMessage.Result := CDRF_SKIPDEFAULT;
+end;
+
 { Windows draws a push button in dark colors with the dark Explorer theme }
 procedure PaintButtons(const AButtons: array of TButton; ADark: Boolean);
 var
@@ -286,6 +348,14 @@ begin
       SetWindowTheme(AButtons[I].Handle, 'DarkMode_Explorer', nil)
     else
       SetWindowTheme(AButtons[I].Handle, nil, nil);
+end;
+
+procedure PaintSliders(const ASliders: array of TTrackBar; ATheme: TTMSFNCResolvedTheme);
+var
+  I: Integer;
+begin
+  for I := 0 to High(ASliders) do
+    ASliders[I].PaintChannel(ATheme[ttTrack], ATheme[ttAccent]);
 end;
 {$ENDIF}
 
@@ -447,6 +517,9 @@ begin
   ThrottleBar.TickStyle := tsNone;
   BrakeBar.TickStyle := tsNone;
   CoolantBar.TickStyle := tsNone;
+  ThrottleBar.ShowSelRange := False;
+  BrakeBar.ShowSelRange := False;
+  CoolantBar.ShowSelRange := False;
   {$ENDIF}
   {$IFDEF WEBLIB}
   MetricRadio.GroupName := 'Units';
@@ -658,12 +731,13 @@ begin
 end;
 {$ENDIF}
 
-{ the header of a tile names the widget in it, at the right }
+{ the header of a tile names the widget in it, at the right, where it fits next to the title }
 procedure TForm1.BoardAfterDrawTile(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF;
   AItem: TTMSFNCDashboardBoardTile);
 var
   p: Integer;
   r: TRectF;
+  title: Single;
 begin
   if not Assigned(AItem.Control) or (AItem.Control.Hint = '') then
     Exit;
@@ -671,8 +745,12 @@ begin
   r := RectF(ARect.Left + p, ARect.Top + p, ARect.Right - p,
     ARect.Top + p + Board.ScalePaintValue(Board.Appearance.HeaderHeight));
   AGraphics.Font.Assign(Board.Appearance.HeaderFont);
+  title := AGraphics.CalculateTextWidth(AItem.Title);
   AGraphics.Font.Size := AGraphics.Font.Size - 1;
   AGraphics.Font.Style := [];
+  // the note keeps the padding of the tile from the title, or it is left out
+  if title + p + AGraphics.CalculateTextWidth(AItem.Control.Hint) > r.Right - r.Left then
+    Exit;
   AGraphics.Font.Color := FNoteColor;
   AGraphics.DrawText(r, AItem.Control.Hint, False, gtaTrailing, gtaCenter);
 end;
@@ -708,6 +786,7 @@ begin
   {$ENDIF}
   {$IFDEF VCL}
   PaintButtons([StopButton, NewRunButton], t.Mode = tmDark);
+  PaintSliders([ThrottleBar, BrakeBar, CoolantBar], t);
   {$ENDIF}
   PaintSwitch(LightButton, t.Mode <> tmDark, t);
   PaintSwitch(DarkButton, t.Mode = tmDark, t);

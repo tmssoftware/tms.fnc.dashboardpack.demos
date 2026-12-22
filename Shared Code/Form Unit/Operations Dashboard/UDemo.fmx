@@ -26,7 +26,6 @@ object Form1: TForm1
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 0
-      AutoSize = True
       TextSettings.Font.Size = 16.000000000000000000
       TextSettings.Font.StyleExt = {00060000000000000004000000}
       StyledSettings = [Family]
@@ -42,73 +41,80 @@ object Form1: TForm1
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 1
-      AutoSize = True
       TextSettings.Font.Size = 12.000000000000000000
       StyledSettings = [Family]
       Text = 'Updated 14:02 '#183' live'
       WordWrap = False
     end
-    object EditButton: TButton
+    object HeaderTools: TLayout
       Align = Right
-      Margins.Left = 16.000000000000000000
-      Margins.Top = 12.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 12.000000000000000000
-      Position.X = 1136.000000000000000000
-      Position.Y = 0.000000000000000000
-      Size.Width = 120.000000000000000000
-      Size.Height = 32.000000000000000000
+      Position.X = 1000.000000000000000000
+      Size.Width = 280.000000000000000000
+      Size.Height = 56.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 2
-      Text = 'Edit layout'
-      OnClick = EditButtonClick
-    end
-    object DarkButton: TRectangle
-      Align = Right
-      Margins.Top = 12.000000000000000000
-      Margins.Bottom = 12.000000000000000000
-      Position.X = 1060.000000000000000000
-      Position.Y = 0.000000000000000000
-      Size.Width = 60.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      Stroke.Kind = None
-      OnClick = ThemeButtonClick
-      object DarkText: TLabel
-        Align = Client
-        Size.Width = 60.000000000000000000
+      object EditButton: TButton
+        Align = Right
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 136.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 120.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 0
-        TextSettings.Font.Size = 12.000000000000000000
-        TextSettings.HorzAlign = Center
-        StyledSettings = [Family]
-        Text = 'Dark'
-        WordWrap = False
+        Text = 'Edit layout'
+        OnClick = EditButtonClick
       end
-    end
-    object LightButton: TRectangle
-      Align = Right
-      Margins.Top = 12.000000000000000000
-      Margins.Bottom = 12.000000000000000000
-      Position.X = 1000.000000000000000000
-      Position.Y = 0.000000000000000000
-      Size.Width = 60.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      Stroke.Kind = None
-      OnClick = ThemeButtonClick
-      object LightText: TLabel
-        Align = Client
+      object DarkButton: TRectangle
+        Align = Right
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 60.000000000000000000
+        Position.Y = 0.000000000000000000
         Size.Width = 60.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 0
-        TextSettings.Font.Size = 12.000000000000000000
-        TextSettings.HorzAlign = Center
-        StyledSettings = [Family]
-        Text = 'Light'
-        WordWrap = False
+        Stroke.Kind = None
+        OnClick = ThemeButtonClick
+        object DarkText: TLabel
+          Align = Client
+          Size.Width = 60.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Dark'
+          WordWrap = False
+        end
+      end
+      object LightButton: TRectangle
+        Align = Right
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        OnClick = ThemeButtonClick
+        object LightText: TLabel
+          Align = Client
+          Size.Width = 60.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Light'
+          WordWrap = False
+        end
       end
     end
   end
@@ -139,7 +145,6 @@ object Form1: TForm1
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 0
-      AutoSize = True
       TextSettings.Font.Size = 12.000000000000000000
       TextSettings.Font.StyleExt = {00060000000000000004000000}
       StyledSettings = [Family]
@@ -155,40 +160,47 @@ object Form1: TForm1
       Size.Height = 20.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 1
-      AutoSize = True
       TextSettings.Font.Size = 12.000000000000000000
       StyledSettings = [Family]
       Text = 'Drag a tile to move it, drag its corner to resize, or hide it with its close button.'
       WordWrap = False
     end
-    object ResetButton: TButton
+    object HintTools: TLayout
       Align = Right
-      Margins.Left = 8.000000000000000000
-      Margins.Top = 4.000000000000000000
-      Margins.Right = 24.000000000000000000
-      Margins.Bottom = 4.000000000000000000
-      Position.X = 1136.000000000000000000
-      Position.Y = 0.000000000000000000
-      Size.Width = 120.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 3
-      Text = 'Reset layout'
-      OnClick = ResetButtonClick
-    end
-    object AddWidgetButton: TButton
-      Align = Right
-      Margins.Left = 8.000000000000000000
-      Margins.Top = 4.000000000000000000
-      Margins.Bottom = 4.000000000000000000
-      Position.X = 1008.000000000000000000
-      Position.Y = 0.000000000000000000
-      Size.Width = 120.000000000000000000
-      Size.Height = 32.000000000000000000
+      Position.X = 1000.000000000000000000
+      Size.Width = 280.000000000000000000
+      Size.Height = 40.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 2
-      Text = 'Add widget'#8230
-      OnClick = AddWidgetButtonClick
+      object ResetButton: TButton
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 136.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Reset layout'
+        OnClick = ResetButtonClick
+      end
+      object AddWidgetButton: TButton
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 8.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Add widget'#8230
+        OnClick = AddWidgetButtonClick
+      end
     end
   end
   object BoardScroll: TVertScrollBox
@@ -335,6 +347,14 @@ object Form1: TForm1
           Title = 'Sensor feed'
         end>
       OnLayoutChanged = BoardLayoutChanged
+      Breakpoints = <
+        item
+          Columns = 2
+        end
+        item
+          MaxWidth = 1000
+          Columns = 6
+        end>
       object RevenueCard: TTMSFNCWidgetKPICard
         Position.X = 24.000000000000000000
         Position.Y = 24.000000000000000000

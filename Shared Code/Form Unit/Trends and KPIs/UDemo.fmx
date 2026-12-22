@@ -236,8 +236,6 @@ object Form1: TForm1
         Size.PlatformDefault = False
         Stroke.Kind = None
         object RevenueCard: TTMSFNCWidgetKPICard
-          Align = Left
-          Margins.Right = 16.000000000000000000
           Position.X = 0.000000000000000000
           Position.Y = 0.000000000000000000
           Size.Width = 296.000000000000000000
@@ -252,8 +250,6 @@ object Form1: TForm1
           Formatting.Prefix = #8364' '
         end
         object OrdersCard: TTMSFNCWidgetKPICard
-          Align = Left
-          Margins.Right = 16.000000000000000000
           Position.X = 312.000000000000000000
           Position.Y = 0.000000000000000000
           Size.Width = 296.000000000000000000
@@ -267,8 +263,6 @@ object Form1: TForm1
           Formatting.Abbreviate = True
         end
         object AverageCard: TTMSFNCWidgetKPICard
-          Align = Left
-          Margins.Right = 16.000000000000000000
           Position.X = 624.000000000000000000
           Position.Y = 0.000000000000000000
           Size.Width = 296.000000000000000000
@@ -282,7 +276,6 @@ object Form1: TForm1
           Formatting.Prefix = #8364' '
         end
         object ReturnsCard: TTMSFNCWidgetKPICard
-          Align = Client
           Position.X = 936.000000000000000000
           Position.Y = 0.000000000000000000
           Size.Width = 296.000000000000000000
