@@ -817,6 +817,7 @@ object Form1: TForm1
         Scroll.Interval = 150
       end
       object ErpMarquee: TTMSFNCWidgetMarqueeProgress
+        Value = 30.000000000000000000
         Position.X = 648.000000000000000000
         Position.Y = 1176.000000000000000000
         Size.Width = 296.000000000000000000

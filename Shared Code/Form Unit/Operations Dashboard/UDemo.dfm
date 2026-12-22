@@ -855,6 +855,7 @@ object Form1: TForm1
         TabOrder = 19
       end
       object ErpMarquee: TTMSFNCWidgetMarqueeProgress
+        Value = 30.000000000000000000
         Left = 648
         Top = 1176
         Width = 296
