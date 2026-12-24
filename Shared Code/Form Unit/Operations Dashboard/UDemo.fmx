@@ -469,7 +469,7 @@ object Form1: TForm1
         DivisionCount = 8
         SubDivisionCount = 4
         DialText = 'm/min'
-        ValueFormat = '000'
+        ValueFormat = '0'
         GaugeValuesFormat = '0'
         Digit.Visible = True
         Animation = True

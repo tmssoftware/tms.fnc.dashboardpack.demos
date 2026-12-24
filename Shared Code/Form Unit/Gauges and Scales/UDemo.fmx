@@ -513,7 +513,7 @@ object Form1: TForm1
         DivisionCount = 8
         SubDivisionCount = 3
         DialText = 'km/h'
-        ValueFormat = '000'
+        ValueFormat = '0'
         GaugeValuesFormat = '0'
         Animation = True
         Bands.Items = <
