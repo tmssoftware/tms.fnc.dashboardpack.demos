@@ -375,6 +375,21 @@ end;
 {$ENDIF}
 {$ENDIF}
 
+{$IFDEF WEBLIB}
+{ the browser draws a push button of its own, in a dark theme gray with the black text of the form file: the buttons
+  take the colors of the unselected Light / Dark switch; index.html makes them flat and fades a disabled one }
+procedure PaintButtons(const AButtons: array of TButton; ATheme: TTMSFNCResolvedTheme);
+var
+  I: Integer;
+begin
+  for I := 0 to High(AButtons) do
+  begin
+    AButtons[I].Color := ATheme[ttHover];
+    AButtons[I].Font.Color := ATheme[ttText];
+  end;
+end;
+{$ENDIF}
+
 { the width the buttons of a bar need: in a row of their own the panel stretches over the whole bar }
 function ToolsWidth(ATools: TDemoPanel): Single;
 var
@@ -790,6 +805,9 @@ begin
   {$ENDIF}
   {$IFDEF VCL}
   PaintButtons([EditButton, ResetButton, AddWidgetButton], t.Mode = tmDark);
+  {$ENDIF}
+  {$IFDEF WEBLIB}
+  PaintButtons([EditButton, ResetButton, AddWidgetButton], t);
   {$ENDIF}
   {$IFDEF FMX}
   {$IFNDEF MSWINDOWS}
