@@ -1,0 +1,819 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Dashboard Pack - Gauges and Scales'
+  ClientHeight = 845
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleLabel: TLabel
+      Align = Left
+      Margins.Left = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 190.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      AutoSize = True
+      TextSettings.Font.Size = 16.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Engine test bench '#183' Cell 2'
+      WordWrap = False
+    end
+    object RunLabel: TLabel
+      Align = Left
+      Margins.Left = 16.000000000000000000
+      Position.X = 230.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 150.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      AutoSize = True
+      TextSettings.Font.Size = 12.000000000000000000
+      StyledSettings = [Family]
+      Text = 'Run 18 '#183' 00:00 elapsed'
+      WordWrap = False
+    end
+    object HeaderTools: TLayout
+      Align = Right
+      Size.Width = 260.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      object LightButton: TRectangle
+        Align = Right
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        OnClick = ThemeButtonClick
+        object LightText: TLabel
+          Align = Client
+          Size.Width = 60.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Light'
+          WordWrap = False
+        end
+      end
+      object DarkButton: TRectangle
+        Align = Right
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 60.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        OnClick = ThemeButtonClick
+        object DarkText: TLabel
+          Align = Client
+          Size.Width = 60.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Dark'
+          WordWrap = False
+        end
+      end
+      object StopButton: TButton
+        Align = Right
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 136.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'Stop run'
+        OnClick = StopButtonClick
+      end
+    end
+  end
+  object HeaderLine: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+  end
+  object SidePanel: TRectangle
+    Align = Left
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 280.000000000000000000
+    Size.Height = 788.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object ProgramLabel: TLabel
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 24.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 24.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Test program'
+      WordWrap = False
+    end
+    object ThrottleLabel: TLabel
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 60.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      TextSettings.Font.Size = 12.000000000000000000
+      StyledSettings = [Family]
+      Text = 'Throttle '#183' 75 %'
+      WordWrap = False
+    end
+    object ThrottleBar: TTrackBar
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 84.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      CanParentFocus = True
+      Max = 100.000000000000000000
+      Min = 0.000000000000000000
+      Orientation = Horizontal
+      TabOrder = 2
+      Value = 75.000000000000000000
+      OnChange = ProgramChanged
+    end
+    object BrakeLabel: TLabel
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      TextSettings.Font.Size = 12.000000000000000000
+      StyledSettings = [Family]
+      Text = 'Brake load '#183' 40 %'
+      WordWrap = False
+    end
+    object BrakeBar: TTrackBar
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 144.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      CanParentFocus = True
+      Max = 100.000000000000000000
+      Min = 0.000000000000000000
+      Orientation = Horizontal
+      TabOrder = 4
+      Value = 40.000000000000000000
+      OnChange = ProgramChanged
+    end
+    object CoolantLabel: TLabel
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 180.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      TextSettings.Font.Size = 12.000000000000000000
+      StyledSettings = [Family]
+      Text = 'Coolant set point '#183' 23 '#176'C'
+      WordWrap = False
+    end
+    object CoolantBar: TTrackBar
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 204.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      CanParentFocus = True
+      Max = 40.000000000000000000
+      Min = 10.000000000000000000
+      Orientation = Horizontal
+      TabOrder = 6
+      Value = 23.000000000000000000
+      OnChange = ProgramChanged
+    end
+    object ProgramLine: TRectangle
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 244.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 1.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+    end
+    object DisplayLabel: TLabel
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 261.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Display'
+      WordWrap = False
+    end
+    object BandsCheck: TCheckBox
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 289.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      StyledSettings = [Family, Size, Style]
+      IsChecked = True
+      TabOrder = 8
+      Text = 'Show good / warning / bad bands'
+      OnChange = DisplayChanged
+    end
+    object AnimateCheck: TCheckBox
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 315.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      StyledSettings = [Family, Size, Style]
+      IsChecked = True
+      TabOrder = 9
+      Text = 'Animate value changes'
+      OnChange = DisplayChanged
+    end
+    object MetricRadio: TRadioButton
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 341.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      StyledSettings = [Family, Size, Style]
+      GroupName = 'Units'
+      IsChecked = True
+      TabOrder = 10
+      Text = 'Metric units'
+      OnChange = DisplayChanged
+    end
+    object ImperialRadio: TRadioButton
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 367.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      StyledSettings = [Family, Size, Style]
+      GroupName = 'Units'
+      TabOrder = 11
+      Text = 'Imperial units'
+      OnChange = DisplayChanged
+    end
+    object DisplayLine: TRectangle
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 405.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 1.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+    end
+    object InfoLabel: TLabel
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 422.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 12
+      TextSettings.Font.Size = 12.000000000000000000
+      StyledSettings = [Family]
+      Text = 'Values come from a simulated run: move the throttle and the instruments follow, the bands turn amber and red past their limits.'
+      WordWrap = True
+    end
+    object NewRunButton: TButton
+      Align = Top
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 502.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 13
+      Text = 'Start new run'
+      OnClick = NewRunButtonClick
+    end
+  end
+  object SideLine: TRectangle
+    Align = Left
+    Position.X = 280.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 1.000000000000000000
+    Size.Height = 788.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+  end
+  object BoardScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 999.000000000000000000
+    Size.Height = 788.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object Board: TTMSFNCDashboardBoard
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 999.000000000000000000
+      Size.Height = 788.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = RoadSpeedGauge
+          ColSpan = 1
+          RowSpan = 1
+          Title = 'Road speed'
+        end
+        item
+          Control = EngineSpeedGauge
+          Column = 1
+          ColSpan = 1
+          RowSpan = 1
+          Title = 'Engine speed'
+        end
+        item
+          Control = CoolantGauge
+          Column = 2
+          ColSpan = 1
+          RowSpan = 1
+          Title = 'Coolant'
+        end
+        item
+          Control = CruiseSetPoint
+          Row = 1
+          ColSpan = 1
+          RowSpan = 1
+          Title = 'Cruise control'
+        end
+        item
+          Control = TyreSetPoint
+          Column = 1
+          Row = 1
+          ColSpan = 1
+          RowSpan = 1
+          Title = 'Tyre pressure'
+        end
+        item
+          Control = IntakeGauge
+          Column = 2
+          Row = 1
+          ColSpan = 1
+          RowSpan = 1
+          Title = 'Intake air'
+        end
+        item
+          Control = PowerBullet
+          Row = 2
+          ColSpan = 1
+          RowSpan = 1
+          Title = 'Power vs target'
+        end
+        item
+          Control = TorqueBullet
+          Column = 1
+          Row = 2
+          ColSpan = 1
+          RowSpan = 1
+          Title = 'Torque vs target'
+        end
+        item
+          Control = BrakeGauge
+          Column = 2
+          Row = 2
+          ColSpan = 1
+          RowSpan = 1
+          Title = 'Brake pressure'
+        end>
+      Columns = 3
+      RowHeight = 236
+      OnAfterDrawTile = BoardAfterDrawTile
+      Breakpoints = <
+        item
+          Columns = 1
+        end
+        item
+          MaxWidth = 900
+          Columns = 2
+        end>
+      object RoadSpeedGauge: TTMSFNCWidgetGauge
+        Position.X = 36.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Hint = 'Gauge'
+        MaximumValue = 240.000000000000000000
+        DivisionCount = 8
+        SubDivisionCount = 3
+        DialText = 'km/h'
+        ValueFormat = '0'
+        GaugeValuesFormat = '0'
+        Animation = True
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 130.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 130.000000000000000000
+            EndValue = 180.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 180.000000000000000000
+            EndValue = 240.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object EngineSpeedGauge: TTMSFNCWidgetGauge
+        Position.X = 358.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Hint = 'Gauge'
+        MaximumValue = 8.000000000000000000
+        DivisionCount = 8
+        SubDivisionCount = 5
+        DialText = 'x1000 rpm'
+        ValueFormat = '0.0'
+        GaugeValuesFormat = '0'
+        Animation = True
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 5.500000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 5.500000000000000000
+            EndValue = 6.500000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 6.500000000000000000
+            EndValue = 8.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object CoolantGauge: TTMSFNCWidgetGauge
+        Position.X = 681.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Hint = 'Gauge'
+        MaximumValue = 50.000000000000000000
+        DivisionCount = 5
+        SubDivisionCount = 2
+        DialText = #176'C'
+        ValueFormat = '0'
+        GaugeValuesFormat = '0'
+        Animation = True
+        CircleStartValue = 180
+        Arc.StartAngle = 180
+        Arc.StopAngle = 360
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 10.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 10.000000000000000000
+            EndValue = 32.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 32.000000000000000000
+            EndValue = 40.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 40.000000000000000000
+            EndValue = 50.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object CruiseSetPoint: TTMSFNCWidgetSetPoint
+        Position.X = 36.000000000000000000
+        Position.Y = 324.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Hint = 'Set point'
+        ValueOptions.Max = 200.000000000000000000
+        ValueOptions.Step = 5.000000000000000000
+        SetPoint = 120.000000000000000000
+        Formatting.Decimals = 0
+        Formatting.Suffix = ' km/h'
+        CaptionOptions.Text = 'Road speed'
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 130.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 130.000000000000000000
+            EndValue = 160.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 160.000000000000000000
+            EndValue = 200.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object TyreSetPoint: TTMSFNCWidgetSetPoint
+        Position.X = 358.000000000000000000
+        Position.Y = 324.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Hint = 'Set point'
+        ValueOptions.Min = 1.500000000000000000
+        ValueOptions.Max = 3.500000000000000000
+        ValueOptions.Step = 0.100000000000000006
+        SetPoint = 2.399999999999999911
+        Formatting.Decimals = 1
+        Formatting.Suffix = ' bar'
+        CaptionOptions.Text = 'Front left'
+        Bands.Items = <
+          item
+            StartValue = 1.500000000000000000
+            EndValue = 2.000000000000000000
+            Kind = wbkBad
+          end
+          item
+            StartValue = 2.000000000000000000
+            EndValue = 2.200000000000000178
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 2.200000000000000178
+            EndValue = 2.700000000000000178
+            Kind = wbkGood
+          end
+          item
+            StartValue = 2.700000000000000178
+            EndValue = 3.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 3.000000000000000000
+            EndValue = 3.500000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object IntakeGauge: TTMSFNCWidgetLinearGauge
+        Position.X = 681.000000000000000000
+        Position.Y = 324.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Hint = 'Linear gauge'
+        Maximum = 60.000000000000000000
+        Caption = 'Intake air'
+        Formatting.Decimals = 0
+        Formatting.Suffix = ' '#176'C'
+        ValueAnimation.Active = True
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 40.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 40.000000000000000000
+            EndValue = 50.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 50.000000000000000000
+            EndValue = 60.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object PowerBullet: TTMSFNCWidgetBulletGraph
+        Position.X = 36.000000000000000000
+        Position.Y = 576.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 6
+        Hint = 'Bullet graph'
+        Maximum = 200.000000000000000000
+        Target = 150.000000000000000000
+        Title = 'Power'
+        Subtitle = 'target 150 kW'
+        Formatting.Decimals = 0
+        Formatting.Suffix = ' kW'
+        ValueAnimation.Active = True
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 100.000000000000000000
+            Kind = wbkBad
+          end
+          item
+            StartValue = 100.000000000000000000
+            EndValue = 140.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 140.000000000000000000
+            EndValue = 200.000000000000000000
+            Kind = wbkGood
+          end>
+      end
+      object TorqueBullet: TTMSFNCWidgetBulletGraph
+        Position.X = 358.000000000000000000
+        Position.Y = 576.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 7
+        Hint = 'Bullet graph'
+        Maximum = 400.000000000000000000
+        Target = 300.000000000000000000
+        Title = 'Torque'
+        Subtitle = 'target 300 Nm'
+        Formatting.Decimals = 0
+        Formatting.Suffix = ' Nm'
+        ValueAnimation.Active = True
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 200.000000000000000000
+            Kind = wbkBad
+          end
+          item
+            StartValue = 200.000000000000000000
+            EndValue = 270.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 270.000000000000000000
+            EndValue = 400.000000000000000000
+            Kind = wbkGood
+          end>
+      end
+      object BrakeGauge: TTMSFNCWidgetLinearGauge
+        Position.X = 681.000000000000000000
+        Position.Y = 576.000000000000000000
+        Size.Width = 282.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 8
+        Hint = 'Linear gauge'
+        Kind = lgkColumn
+        Orientation = wsoHorizontal
+        Maximum = 160.000000000000000000
+        Caption = 'Brake circuit'
+        Formatting.Decimals = 0
+        Formatting.Suffix = ' bar'
+        ValueAnimation.Active = True
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 100.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 100.000000000000000000
+            EndValue = 130.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 130.000000000000000000
+            EndValue = 160.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    Left = 1180
+    Top = 760
+  end
+  object BenchTimer: TTimer
+    OnTimer = BenchTimerTimer
+    Left = 1220
+    Top = 760
+  end
+end
