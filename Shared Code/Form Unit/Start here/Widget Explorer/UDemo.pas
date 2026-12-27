@@ -616,10 +616,11 @@ var
   g: TTMSFNCWidgetGauge;
 begin
   Result := SettingText(Widget, APath);
-  if not (Widget is TTMSFNCWidgetGauge) or (FChanges.IndexOfName(APath) < 0) then
+  if not (Widget is TTMSFNCWidgetGauge) then
     Exit;
   g := TTMSFNCWidgetGauge(Widget);
-  Result := FChanges.Values[APath];
+  if FChanges.IndexOfName(APath) >= 0 then
+    Result := FChanges.Values[APath];
   // the range of a logarithmic scale is in powers of ten
   if not g.Logarithmic then
     Result := NumberText(Max(g.MinimumValue, Min(g.MaximumValue, TextNumber(Result))));
@@ -692,6 +693,9 @@ begin
     Change(SettingPath(w, CStart), NumberText(start));
     Change(SettingPath(w, CStop), NumberText(start + Round(TrackValue(SweepBar))));
   end;
+  // the needle of a gauge does not follow a smaller range by itself
+  if (w is TTMSFNCWidgetGauge) and (SettingNumber(w, ValuePath) <> TextNumber(Current(ValuePath))) then
+    Change(ValuePath, Current(ValuePath));
   ShowSettings;
 end;
 
