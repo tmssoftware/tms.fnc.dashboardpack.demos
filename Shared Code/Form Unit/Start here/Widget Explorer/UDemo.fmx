@@ -348,10 +348,10 @@ object Form1: TForm1
       object ValueLabel: TLabel
         Align = Top
         Margins.Left = 18.000000000000000000
-        Margins.Top = 5.000000000000000000
+        Margins.Top = 2.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 39.000000000000000000
+        Position.Y = 36.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 18.000000000000000000
         Size.PlatformDefault = False
@@ -367,7 +367,7 @@ object Form1: TForm1
         Margins.Left = 18.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 57.000000000000000000
+        Position.Y = 54.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 28.000000000000000000
         Size.PlatformDefault = False
@@ -382,10 +382,10 @@ object Form1: TForm1
       object MinimumLabel: TLabel
         Align = Top
         Margins.Left = 18.000000000000000000
-        Margins.Top = 5.000000000000000000
+        Margins.Top = 2.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 90.000000000000000000
+        Position.Y = 84.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 18.000000000000000000
         Size.PlatformDefault = False
@@ -401,7 +401,7 @@ object Form1: TForm1
         Margins.Left = 18.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 108.000000000000000000
+        Position.Y = 102.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 28.000000000000000000
         Size.PlatformDefault = False
@@ -416,10 +416,10 @@ object Form1: TForm1
       object MaximumLabel: TLabel
         Align = Top
         Margins.Left = 18.000000000000000000
-        Margins.Top = 5.000000000000000000
+        Margins.Top = 2.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 141.000000000000000000
+        Position.Y = 132.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 18.000000000000000000
         Size.PlatformDefault = False
@@ -435,7 +435,7 @@ object Form1: TForm1
         Margins.Left = 18.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 159.000000000000000000
+        Position.Y = 150.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 28.000000000000000000
         Size.PlatformDefault = False
@@ -450,10 +450,10 @@ object Form1: TForm1
       object StartLabel: TLabel
         Align = Top
         Margins.Left = 18.000000000000000000
-        Margins.Top = 5.000000000000000000
+        Margins.Top = 2.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 192.000000000000000000
+        Position.Y = 180.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 18.000000000000000000
         Size.PlatformDefault = False
@@ -469,7 +469,7 @@ object Form1: TForm1
         Margins.Left = 18.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 210.000000000000000000
+        Position.Y = 198.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 28.000000000000000000
         Size.PlatformDefault = False
@@ -484,10 +484,10 @@ object Form1: TForm1
       object SweepLabel: TLabel
         Align = Top
         Margins.Left = 18.000000000000000000
-        Margins.Top = 5.000000000000000000
+        Margins.Top = 2.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 243.000000000000000000
+        Position.Y = 228.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 18.000000000000000000
         Size.PlatformDefault = False
@@ -503,7 +503,7 @@ object Form1: TForm1
         Margins.Left = 18.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 261.000000000000000000
+        Position.Y = 246.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 28.000000000000000000
         Size.PlatformDefault = False
@@ -521,7 +521,7 @@ object Form1: TForm1
         Margins.Top = 10.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 299.000000000000000000
+        Position.Y = 284.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 1.000000000000000000
         Size.PlatformDefault = False
@@ -534,7 +534,7 @@ object Form1: TForm1
         Margins.Top = 3.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 303.000000000000000000
+        Position.Y = 288.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 24.000000000000000000
         Size.PlatformDefault = False
@@ -551,7 +551,7 @@ object Form1: TForm1
         Margins.Top = 3.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 330.000000000000000000
+        Position.Y = 315.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 24.000000000000000000
         Size.PlatformDefault = False
@@ -568,7 +568,7 @@ object Form1: TForm1
         Margins.Top = 3.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 357.000000000000000000
+        Position.Y = 342.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 24.000000000000000000
         Size.PlatformDefault = False
@@ -585,7 +585,7 @@ object Form1: TForm1
         Margins.Top = 3.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 384.000000000000000000
+        Position.Y = 369.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 24.000000000000000000
         Size.PlatformDefault = False
@@ -602,7 +602,7 @@ object Form1: TForm1
         Margins.Top = 3.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 411.000000000000000000
+        Position.Y = 396.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 24.000000000000000000
         Size.PlatformDefault = False
@@ -619,7 +619,7 @@ object Form1: TForm1
         Margins.Top = 3.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 438.000000000000000000
+        Position.Y = 423.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 24.000000000000000000
         Size.PlatformDefault = False
@@ -636,7 +636,7 @@ object Form1: TForm1
         Margins.Top = 8.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 470.000000000000000000
+        Position.Y = 455.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 1.000000000000000000
         Size.PlatformDefault = False
@@ -649,7 +649,7 @@ object Form1: TForm1
         Margins.Top = 8.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 479.000000000000000000
+        Position.Y = 464.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 18.000000000000000000
         Size.PlatformDefault = False
@@ -666,7 +666,7 @@ object Form1: TForm1
         Margins.Top = 4.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 501.000000000000000000
+        Position.Y = 486.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 28.000000000000000000
         Size.PlatformDefault = False
@@ -680,7 +680,7 @@ object Form1: TForm1
         Margins.Top = 8.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 537.000000000000000000
+        Position.Y = 522.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
@@ -696,7 +696,7 @@ object Form1: TForm1
         Margins.Top = 10.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 579.000000000000000000
+        Position.Y = 564.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 1.000000000000000000
         Size.PlatformDefault = False
@@ -709,7 +709,7 @@ object Form1: TForm1
         Margins.Top = 8.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 588.000000000000000000
+        Position.Y = 573.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 18.000000000000000000
         Size.PlatformDefault = False
@@ -726,9 +726,9 @@ object Form1: TForm1
         Margins.Top = 6.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 612.000000000000000000
+        Position.Y = 597.000000000000000000
         Size.Width = 253.000000000000000000
-        Size.Height = 64.000000000000000000
+        Size.Height = 56.000000000000000000
         Size.PlatformDefault = False
         Tag = 5
         Stroke.Kind = None
@@ -741,7 +741,7 @@ object Form1: TForm1
           Position.X = 8.000000000000000000
           Position.Y = 6.000000000000000000
           Size.Width = 240.000000000000000000
-          Size.Height = 52.000000000000000000
+          Size.Height = 44.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
           TextSettings.Font.Size = 11.000000000000000000
@@ -756,7 +756,7 @@ object Form1: TForm1
         Margins.Top = 8.000000000000000000
         Margins.Right = 18.000000000000000000
         Position.X = 18.000000000000000000
-        Position.Y = 684.000000000000000000
+        Position.Y = 661.000000000000000000
         Size.Width = 253.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False

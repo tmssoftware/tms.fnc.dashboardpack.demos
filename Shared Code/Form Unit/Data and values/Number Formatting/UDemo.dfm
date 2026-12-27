@@ -405,6 +405,7 @@ object Form1: TForm1
         Height = 160
         TabOrder = 7
         Value = 1234567.889999999897554517
+        ValueFormat = '%.0n'
         Formatting.Decimals = 0
         DescriptionText = '+1.9 %'
         Values = <

@@ -382,11 +382,11 @@ object Form1: TForm1
         Align = alTop
         AlignWithMargins = True
         Margins.Left = 18
-        Margins.Top = 5
+        Margins.Top = 2
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 39
+        Top = 36
         Width = 253
         Height = 18
         Tag = 1
@@ -408,7 +408,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 57
+        Top = 54
         Width = 253
         Height = 28
         TabOrder = 0
@@ -421,11 +421,11 @@ object Form1: TForm1
         Align = alTop
         AlignWithMargins = True
         Margins.Left = 18
-        Margins.Top = 5
+        Margins.Top = 2
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 90
+        Top = 84
         Width = 253
         Height = 18
         Tag = 1
@@ -447,7 +447,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 108
+        Top = 102
         Width = 253
         Height = 28
         TabOrder = 1
@@ -460,11 +460,11 @@ object Form1: TForm1
         Align = alTop
         AlignWithMargins = True
         Margins.Left = 18
-        Margins.Top = 5
+        Margins.Top = 2
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 141
+        Top = 132
         Width = 253
         Height = 18
         Tag = 1
@@ -486,7 +486,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 159
+        Top = 150
         Width = 253
         Height = 28
         TabOrder = 2
@@ -499,11 +499,11 @@ object Form1: TForm1
         Align = alTop
         AlignWithMargins = True
         Margins.Left = 18
-        Margins.Top = 5
+        Margins.Top = 2
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 192
+        Top = 180
         Width = 253
         Height = 18
         Tag = 1
@@ -525,7 +525,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 210
+        Top = 198
         Width = 253
         Height = 28
         TabOrder = 3
@@ -538,11 +538,11 @@ object Form1: TForm1
         Align = alTop
         AlignWithMargins = True
         Margins.Left = 18
-        Margins.Top = 5
+        Margins.Top = 2
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 243
+        Top = 228
         Width = 253
         Height = 18
         Tag = 1
@@ -564,7 +564,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 261
+        Top = 246
         Width = 253
         Height = 28
         TabOrder = 4
@@ -581,7 +581,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 299
+        Top = 284
         Width = 253
         Height = 1
         Tag = 1
@@ -597,7 +597,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 303
+        Top = 288
         Width = 253
         Height = 24
         TabOrder = 6
@@ -620,7 +620,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 330
+        Top = 315
         Width = 253
         Height = 24
         TabOrder = 7
@@ -643,7 +643,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 357
+        Top = 342
         Width = 253
         Height = 24
         TabOrder = 8
@@ -666,7 +666,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 384
+        Top = 369
         Width = 253
         Height = 24
         TabOrder = 9
@@ -689,7 +689,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 411
+        Top = 396
         Width = 253
         Height = 24
         TabOrder = 10
@@ -712,7 +712,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 438
+        Top = 423
         Width = 253
         Height = 24
         TabOrder = 11
@@ -735,7 +735,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 470
+        Top = 455
         Width = 253
         Height = 1
         Tag = 1
@@ -751,7 +751,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 479
+        Top = 464
         Width = 253
         Height = 18
         Tag = 1
@@ -773,7 +773,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 501
+        Top = 486
         Width = 253
         Height = 28
         TabOrder = 13
@@ -794,7 +794,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 537
+        Top = 522
         Width = 253
         Height = 32
         TabOrder = 14
@@ -815,7 +815,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 579
+        Top = 564
         Width = 253
         Height = 1
         Tag = 1
@@ -831,7 +831,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 588
+        Top = 573
         Width = 253
         Height = 18
         Caption = 'What you changed'
@@ -852,9 +852,9 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 612
+        Top = 597
         Width = 253
-        Height = 64
+        Height = 56
         Tag = 5
         BorderStyle = bsNone
         ShowCaption = False
@@ -869,7 +869,7 @@ object Form1: TForm1
           Left = 8
           Top = 6
           Width = 240
-          Height = 52
+          Height = 44
           Caption = ''
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -890,7 +890,7 @@ object Form1: TForm1
         Margins.Right = 18
         Margins.Bottom = 0
         Left = 18
-        Top = 684
+        Top = 661
         Width = 253
         Height = 32
         BorderStyle = bsNone
