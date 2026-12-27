@@ -1,0 +1,359 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Dashboard Pack - Custom Drawing'
+  ClientHeight = 540
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleLabel: TLabel
+      Align = Left
+      Margins.Left = 20.000000000000000000
+      Position.X = 20.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 140.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      TextSettings.Font.Size = 17.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Custom drawing'
+      WordWrap = False
+    end
+    object HeaderTools: TLayout
+      Align = Right
+      Position.X = 1152.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 128.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object ThemeButton: TButton
+        Align = Right
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 20.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 96.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family, Style, FontColor]
+        Text = 'Light / dark'
+        OnClick = ThemeButtonClick
+      end
+    end
+  end
+  object HeaderLine: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Kind = None
+  end
+  object Side: TRectangle
+    Align = Right
+    Position.X = 1010.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 270.000000000000000000
+    Size.Height = 563.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object SideLine: TRectangle
+      Align = Left
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1.000000000000000000
+      Size.Height = 563.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      Stroke.Kind = None
+    end
+    object SidePanel: TLayout
+      Align = Client
+      Position.X = 1.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 269.000000000000000000
+      Size.Height = 563.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object StepsLabel: TLabel
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 18.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 18.000000000000000000
+        Size.Width = 233.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        Text = 'Drawing steps'
+        WordWrap = False
+      end
+      object FaceCheck: TCheckBox
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 10.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 48.000000000000000000
+        Size.Width = 233.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family, Style, FontColor]
+        Text = 'Own face'
+        IsChecked = True
+        OnChange = StepChanged
+      end
+      object RimCheck: TCheckBox
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 78.000000000000000000
+        Size.Width = 233.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family, Style, FontColor]
+        Text = 'Own rim'
+        IsChecked = True
+        OnChange = StepChanged
+      end
+      object NumbersCheck: TCheckBox
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 108.000000000000000000
+        Size.Width = 233.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family, Style, FontColor]
+        Text = 'Own numbers'
+        IsChecked = True
+        OnChange = StepChanged
+      end
+      object NeedleCheck: TCheckBox
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 138.000000000000000000
+        Size.Width = 233.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family, Style, FontColor]
+        Text = 'Own needle'
+        IsChecked = True
+        OnChange = StepChanged
+      end
+      object StepsLine: TRectangle
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 176.000000000000000000
+        Size.Width = 233.000000000000000000
+        Size.Height = 1.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        Stroke.Kind = None
+      end
+      object ValueLabel: TLabel
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 191.000000000000000000
+        Size.Width = 233.000000000000000000
+        Size.Height = 18.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TabOrder = 6
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family]
+        Text = 'Value '#183' 62'
+        WordWrap = False
+      end
+      object ValueBar: TTrackBar
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 2.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 211.000000000000000000
+        Size.Width = 233.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 7
+        CanParentFocus = True
+        Orientation = Horizontal
+        Min = 0.000000000000000000
+        Max = 100.000000000000000000
+        Value = 62.000000000000000000
+        OnChange = ValueBarChange
+      end
+      object ValueLine: TRectangle
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 253.000000000000000000
+        Size.Width = 233.000000000000000000
+        Size.Height = 1.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        Stroke.Kind = None
+      end
+      object CodeBox: TRectangle
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 268.000000000000000000
+        Size.Width = 233.000000000000000000
+        Size.Height = 120.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 5
+        Stroke.Kind = None
+        XRadius = 4.000000000000000000
+        YRadius = 4.000000000000000000
+        object CodeLabel: TLabel
+          Align = Client
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 208.000000000000000000
+          Size.Height = 104.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          StyledSettings = [Family]
+          Text = 'OnBeforeDraw sets ADefaultDraw to False and draws the face, the rim, the numbers and the needle. Without a step the gauge draws itself.'
+          WordWrap = True
+        end
+      end
+    end
+  end
+  object BoardScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 1010.000000000000000000
+    Size.Height = 480.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    object Board: TTMSFNCDashboardBoard
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1010.000000000000000000
+      Size.Height = 480.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = PlainGauge
+          ColSpan = 1
+          RowSpan = 1
+          Title = 'As it comes'
+        end
+        item
+          Control = OwnGauge
+          Column = 1
+          ColSpan = 1
+          RowSpan = 1
+          Title = 'Drawn by the demo'
+        end>
+      Columns = 2
+      RowHeight = 440
+      Margin = 20
+      Breakpoints = <
+        item
+          MaxWidth = 620
+          Columns = 1
+        end>
+      object PlainGauge: TTMSFNCWidgetGauge
+        Position.X = 40.000000000000000000
+        Position.Y = 80.000000000000000000
+        Size.Width = 430.000000000000000000
+        Size.Height = 380.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Value = 62.000000000000000000
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 60.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 60.000000000000000000
+            EndValue = 80.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 80.000000000000000000
+            EndValue = 100.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+      object OwnGauge: TTMSFNCWidgetGauge
+        Position.X = 530.000000000000000000
+        Position.Y = 80.000000000000000000
+        Size.Width = 430.000000000000000000
+        Size.Height = 380.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Value = 62.000000000000000000
+        OnBeforeDraw = OwnGaugeBeforeDraw
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    Left = 40
+    Top = 480
+  end
+end

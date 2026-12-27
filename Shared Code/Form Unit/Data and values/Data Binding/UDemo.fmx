@@ -1,0 +1,383 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Dashboard Pack - Data Binding'
+  ClientHeight = 697
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleLabel: TLabel
+      Align = Left
+      Margins.Left = 20.000000000000000000
+      Position.X = 20.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      TextSettings.Font.Size = 17.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Data binding'
+      WordWrap = False
+    end
+    object HeaderTools: TLayout
+      Align = Right
+      Position.X = 1152.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 128.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object ThemeButton: TButton
+        Align = Right
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 20.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 96.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family, Style, FontColor]
+        Text = 'Light / dark'
+        OnClick = ThemeButtonClick
+      end
+    end
+  end
+  object HeaderLine: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Kind = None
+  end
+  object Side: TRectangle
+    Align = Left
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 380.000000000000000000
+    Size.Height = 640.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object SideLine: TRectangle
+      Align = Right
+      Position.X = 379.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1.000000000000000000
+      Size.Height = 640.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      Stroke.Kind = None
+    end
+    object SidePanel: TLayout
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 379.000000000000000000
+      Size.Height = 640.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object DataLabel: TLabel
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 18.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 18.000000000000000000
+        Size.Width = 343.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        Text = 'Data set'
+        WordWrap = False
+      end
+      object DataBox: TPaintBox
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 46.000000000000000000
+        Size.Width = 343.000000000000000000
+        Size.Height = 364.000000000000000000
+        Size.PlatformDefault = False
+        OnPaint = DataBoxPaint
+        OnMouseDown = DataBoxMouseDown
+      end
+      object EditRow: TLayout
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 424.000000000000000000
+        Size.Width = 343.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        object ValueLabel: TLabel
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 44.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Tag = 1
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          StyledSettings = [Family]
+          Text = 'Value'
+          WordWrap = False
+        end
+        object ValueEdit: TEdit
+          Align = Left
+          Margins.Left = 8.000000000000000000
+          Position.X = 52.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 92.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = ''
+          OnChange = NumberEditChange
+        end
+        object TargetLabel: TLabel
+          Align = Left
+          Margins.Left = 8.000000000000000000
+          Position.X = 152.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 48.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          Tag = 1
+          TabOrder = 2
+          TextSettings.Font.Size = 12.000000000000000000
+          StyledSettings = [Family]
+          Text = 'Target'
+          WordWrap = False
+        end
+        object TargetEdit: TEdit
+          Align = Left
+          Margins.Left = 8.000000000000000000
+          Position.X = 208.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 92.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = ''
+          OnChange = NumberEditChange
+        end
+      end
+      object ButtonRow: TLayout
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 466.000000000000000000
+        Size.Width = 343.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        object PreviousButton: TButton
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 90.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          StyledSettings = [Family, Style, FontColor]
+          Text = 'Previous'
+          OnClick = PreviousButtonClick
+        end
+        object NextButton: TButton
+          Align = Left
+          Margins.Left = 8.000000000000000000
+          Position.X = 98.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 70.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          TextSettings.Font.Size = 12.000000000000000000
+          StyledSettings = [Family, Style, FontColor]
+          Text = 'Next'
+          OnClick = NextButtonClick
+        end
+        object AddButton: TButton
+          Align = Left
+          Margins.Left = 8.000000000000000000
+          Position.X = 176.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 96.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Tag = 1
+          TabOrder = 2
+          TextSettings.Font.Size = 12.000000000000000000
+          StyledSettings = [Family, Style, FontColor]
+          Text = 'Add a row'
+          OnClick = AddButtonClick
+        end
+      end
+    end
+  end
+  object HintBar: TRectangle
+    Align = Top
+    Position.X = 380.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 900.000000000000000000
+    Size.Height = 36.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 2
+    Stroke.Kind = None
+    object HintLabel: TLabel
+      Align = Client
+      Margins.Left = 20.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 20.000000000000000000
+      Position.X = 20.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 860.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      TabOrder = 0
+      TextSettings.Font.Size = 13.000000000000000000
+      StyledSettings = [Family]
+      Text = 'Every widget reads the same data set and follows the current row.'
+      WordWrap = False
+    end
+  end
+  object BoardScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 900.000000000000000000
+    Size.Height = 600.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 4
+    object Board: TTMSFNCDashboardBoard
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 900.000000000000000000
+      Size.Height = 600.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = Dial
+          ColSpan = 1
+          RowSpan = 1
+          Title = 'Gauge'
+        end
+        item
+          Control = Bullet
+          Column = 1
+          ColSpan = 1
+          RowSpan = 1
+          Title = 'Bullet graph'
+        end
+        item
+          Control = Spark
+          Row = 1
+          ColSpan = 2
+          RowSpan = 1
+          Title = 'Sparkline'
+        end>
+      Columns = 2
+      RowHeight = 270
+      Margin = 20
+      Breakpoints = <
+        item
+          MaxWidth = 520
+          Columns = 1
+        end>
+      object Dial: TTMSFNCWidgetGauge
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'current row, Value'
+        TabOrder = 0
+        MaximumValue = 700.000000000000000000
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 400.000000000000000000
+            Kind = wbkBad
+          end
+          item
+            StartValue = 400.000000000000000000
+            EndValue = 480.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 480.000000000000000000
+            EndValue = 700.000000000000000000
+            Kind = wbkGood
+          end>
+      end
+      object Bullet: TTMSFNCWidgetBulletGraph
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'current row, Value and Target'
+        TabOrder = 1
+        Title = 'Value and target'
+        Maximum = 700.000000000000000000
+        Border.Kind = gskNone
+        ValueAnimation.Active = True
+      end
+      object Spark: TTMSFNCWidgetSparkline
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'all rows, Value'
+        TabOrder = 2
+        Appearance.Kind = spkBars
+        Border.Kind = gskNone
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    Left = 40
+    Top = 637
+  end
+  object Binder: TTMSFNCDataBinder
+    Left = 130
+    Top = 637
+  end
+end

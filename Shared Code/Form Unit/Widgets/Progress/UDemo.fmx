@@ -1,0 +1,502 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Dashboard Pack - Progress'
+  ClientHeight = 700
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleLabel: TLabel
+      Align = Left
+      Margins.Left = 20.000000000000000000
+      Position.X = 20.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      TextSettings.Font.Size = 17.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Progress'
+      WordWrap = False
+    end
+    object HeaderTools: TLayout
+      Align = Right
+      Position.X = 1152.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 128.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object ThemeButton: TButton
+        Align = Right
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 20.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 96.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family, Style, FontColor]
+        Text = 'Light / dark'
+        OnClick = ThemeButtonClick
+      end
+    end
+  end
+  object HeaderLine: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Kind = None
+  end
+  object BoardScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 640.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object Board: TTMSFNCDashboardBoard
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1280.000000000000000000
+      Size.Height = 640.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = Ring
+          ColSpan = 4
+          RowSpan = 1
+          Title = 'Progress'
+        end
+        item
+          Control = Rings
+          Column = 4
+          ColSpan = 4
+          RowSpan = 1
+          Title = 'Multi progress'
+        end
+        item
+          Control = Marquee
+          Column = 8
+          ColSpan = 4
+          RowSpan = 1
+          Title = 'Marquee'
+        end
+        item
+          Control = Continuous
+          Row = 1
+          ColSpan = 4
+          RowSpan = 1
+          Title = 'Continuous marquee'
+        end
+        item
+          Control = TryIt
+          Column = 4
+          Row = 1
+          ColSpan = 8
+          RowSpan = 1
+          Title = 'Try it'
+        end>
+      Columns = 12
+      RowHeight = 290
+      Margin = 20
+      Breakpoints = <
+        item
+          MaxWidth = 760
+          Columns = 4
+        end>
+      object Ring: TTMSFNCWidgetProgress
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'one value'
+        TabOrder = 0
+        Value = 62.000000000000000000
+        ValueFormat = '%.0f %%'
+        CaptionOptions.Text = 'complete'
+        Border.Kind = gskNone
+        ValueAnimation.Active = True
+      end
+      object Rings: TTMSFNCWidgetMultiProgress
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'several values'
+        TabOrder = 1
+        CircleItems = <
+          item
+            Value = 80.000000000000000000
+            Caption = 'Part A'
+          end
+          item
+            Value = 62.000000000000000000
+            Caption = 'Part B'
+          end
+          item
+            Value = 35.000000000000000000
+            Caption = 'Part C'
+          end>
+        Legend.Position = lpBottomRight
+        CaptionOptions.Position = cpNone
+        Border.Kind = gskNone
+      end
+      object Marquee: TTMSFNCWidgetMarqueeProgress
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'length unknown'
+        TabOrder = 2
+        Value = 30.000000000000000000
+        MarqueeAnimation.Active = True
+        CaptionOptions.Position = cpNone
+        Border.Kind = gskNone
+        OnGetCenterPositionText = MarqueeGetCenterPositionText
+      end
+      object Continuous: TTMSFNCWidgetMarqueeContinuousProgress
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'steps'
+        TabOrder = 3
+        MarqueeAnimation.Active = True
+        CenterText = 'Busy'
+        CaptionOptions.Position = cpNone
+        Border.Kind = gskNone
+      end
+      object TryIt: TRectangle
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 800.000000000000000000
+        Size.Height = 260.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object ProgressLabel: TLabel
+          Align = Top
+          Margins.Top = 2.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 2.000000000000000000
+          Size.Width = 800.000000000000000000
+          Size.Height = 18.000000000000000000
+          Size.PlatformDefault = False
+          Tag = 1
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          StyledSettings = [Family]
+          Text = 'Progress '#183' 62 %'
+          WordWrap = False
+        end
+        object ProgressBar: TTrackBar
+          Align = Top
+          Margins.Top = 2.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 22.000000000000000000
+          Size.Width = 800.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          CanParentFocus = True
+          Orientation = Horizontal
+          Min = 0.000000000000000000
+          Max = 100.000000000000000000
+          Value = 62.000000000000000000
+          OnChange = ProgressBarChange
+        end
+        object PartsBoard: TTMSFNCDashboardBoard
+          Align = Top
+          Margins.Top = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 58.000000000000000000
+          Size.Width = 800.000000000000000000
+          Size.Height = 50.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Tiles = <
+            item
+              Control = PartAPanel
+              ColSpan = 1
+              RowSpan = 1
+            end
+            item
+              Control = PartBPanel
+              Column = 1
+              ColSpan = 1
+              RowSpan = 1
+            end
+            item
+              Control = PartCPanel
+              Column = 2
+              ColSpan = 1
+              RowSpan = 1
+            end>
+          Columns = 3
+          RowHeight = 50
+          Gap = 12
+          Margin = 0
+          Fill.Kind = gfkNone
+          Stroke.Kind = gskNone
+          Appearance.TileFill.Kind = gfkNone
+          Appearance.TileStroke.Kind = gskNone
+          Appearance.TilePadding = 0
+          Appearance.HeaderHeight = 20
+          object PartAPanel: TLayout
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 230.000000000000000000
+            Size.Height = 50.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            object PartALabel: TLabel
+              Align = Top
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 230.000000000000000000
+              Size.Height = 18.000000000000000000
+              Size.PlatformDefault = False
+              Tag = 1
+              TabOrder = 0
+              TextSettings.Font.Size = 12.000000000000000000
+              StyledSettings = [Family]
+              Text = 'Part A '#183' 80 %'
+              WordWrap = False
+            end
+            object PartABar: TTrackBar
+              Align = Top
+              Margins.Top = 2.000000000000000000
+              Position.X = 0.000000000000000000
+              Position.Y = 20.000000000000000000
+              Size.Width = 230.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              CanParentFocus = True
+              Orientation = Horizontal
+              Min = 0.000000000000000000
+              Max = 100.000000000000000000
+              Value = 80.000000000000000000
+              OnChange = PartBarChange
+            end
+          end
+          object PartBPanel: TLayout
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 230.000000000000000000
+            Size.Height = 50.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            object PartBLabel: TLabel
+              Align = Top
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 230.000000000000000000
+              Size.Height = 18.000000000000000000
+              Size.PlatformDefault = False
+              Tag = 1
+              TabOrder = 0
+              TextSettings.Font.Size = 12.000000000000000000
+              StyledSettings = [Family]
+              Text = 'Part B '#183' 62 %'
+              WordWrap = False
+            end
+            object PartBBar: TTrackBar
+              Align = Top
+              Margins.Top = 2.000000000000000000
+              Position.X = 0.000000000000000000
+              Position.Y = 20.000000000000000000
+              Size.Width = 230.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              CanParentFocus = True
+              Orientation = Horizontal
+              Min = 0.000000000000000000
+              Max = 100.000000000000000000
+              Value = 62.000000000000000000
+              OnChange = PartBarChange
+            end
+          end
+          object PartCPanel: TLayout
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 230.000000000000000000
+            Size.Height = 50.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            object PartCLabel: TLabel
+              Align = Top
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 230.000000000000000000
+              Size.Height = 18.000000000000000000
+              Size.PlatformDefault = False
+              Tag = 1
+              TabOrder = 0
+              TextSettings.Font.Size = 12.000000000000000000
+              StyledSettings = [Family]
+              Text = 'Part C '#183' 35 %'
+              WordWrap = False
+            end
+            object PartCBar: TTrackBar
+              Align = Top
+              Margins.Top = 2.000000000000000000
+              Position.X = 0.000000000000000000
+              Position.Y = 20.000000000000000000
+              Size.Width = 230.000000000000000000
+              Size.Height = 28.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              CanParentFocus = True
+              Orientation = Horizontal
+              Min = 0.000000000000000000
+              Max = 100.000000000000000000
+              Value = 35.000000000000000000
+              OnChange = PartBarChange
+            end
+          end
+        end
+        object ThicknessLabel: TLabel
+          Align = Top
+          Margins.Top = 10.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 118.000000000000000000
+          Size.Width = 800.000000000000000000
+          Size.Height = 18.000000000000000000
+          Size.PlatformDefault = False
+          Tag = 1
+          TabOrder = 3
+          TextSettings.Font.Size = 12.000000000000000000
+          StyledSettings = [Family]
+          Text = 'Ring thickness'
+          WordWrap = False
+        end
+        object ThicknessBar: TTrackBar
+          Align = Top
+          Margins.Top = 2.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 138.000000000000000000
+          Size.Width = 800.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 4
+          CanParentFocus = True
+          Orientation = Horizontal
+          Min = 4.000000000000000000
+          Max = 40.000000000000000000
+          Value = 18.000000000000000000
+          OnChange = ThicknessBarChange
+        end
+        object ButtonRow: TLayout
+          Align = Top
+          Margins.Top = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 178.000000000000000000
+          Size.Width = 800.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 5
+          object StartButton: TButton
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 80.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            Tag = 1
+            TabOrder = 0
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family, Style, FontColor]
+            Text = 'Start'
+            OnClick = StartButtonClick
+          end
+          object PauseButton: TButton
+            Align = Left
+            Margins.Left = 8.000000000000000000
+            Position.X = 88.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 80.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family, Style, FontColor]
+            Text = 'Pause'
+            OnClick = PauseButtonClick
+          end
+          object ResetButton: TButton
+            Align = Left
+            Margins.Left = 8.000000000000000000
+            Position.X = 176.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 80.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family, Style, FontColor]
+            Text = 'Reset'
+            OnClick = ResetButtonClick
+          end
+          object AnimateCheck: TCheckBox
+            Align = Left
+            Margins.Left = 8.000000000000000000
+            Position.X = 264.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 160.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 3
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family, Style, FontColor]
+            Text = 'Animate changes'
+            IsChecked = True
+            OnChange = AnimateCheckChange
+          end
+        end
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    Left = 40
+    Top = 640
+  end
+  object Timer: TTimer
+    Enabled = False
+    Interval = 200
+    OnTimer = TimerTimer
+    Left = 130
+    Top = 640
+  end
+end
