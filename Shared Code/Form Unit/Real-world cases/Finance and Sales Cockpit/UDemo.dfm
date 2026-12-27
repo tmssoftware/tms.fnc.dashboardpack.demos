@@ -608,7 +608,7 @@ object Form1: TForm1
         Formatting.Decimals = 2
         Formatting.Prefix = #8364' '
         Formatting.Suffix = 'M'
-        DeltaCaption = 'vs last year'
+        DeltaCaption = 'vs 2025'
         AddToHistory = False
         Stroke.Kind = gskNone
       end
@@ -623,7 +623,7 @@ object Form1: TForm1
         PreviousValue = 0.000000000000000000
         Formatting.Decimals = 1
         Formatting.Suffix = ' %'
-        DeltaCaption = 'vs last year'
+        DeltaCaption = 'vs 2025'
         AddToHistory = False
         Stroke.Kind = gskNone
       end
@@ -640,7 +640,7 @@ object Form1: TForm1
         Formatting.Prefix = #8364' '
         Formatting.Suffix = 'M'
         HigherIsBetter = False
-        DeltaCaption = 'vs last year'
+        DeltaCaption = 'vs 2025'
         AddToHistory = False
         Stroke.Kind = gskNone
       end
@@ -654,7 +654,7 @@ object Form1: TForm1
         Value = 0.000000000000000000
         PreviousValue = 0.000000000000000000
         Formatting.Decimals = 0
-        DeltaCaption = 'vs last year'
+        DeltaCaption = 'vs 2025'
         AddToHistory = False
         Stroke.Kind = gskNone
       end
@@ -671,7 +671,7 @@ object Form1: TForm1
         Formatting.Prefix = #8364' '
         Formatting.Suffix = 'k'
         HigherIsBetter = False
-        DeltaCaption = 'vs last year'
+        DeltaCaption = 'vs 2025'
         AddToHistory = False
         Stroke.Kind = gskNone
       end
@@ -1281,7 +1281,7 @@ object Form1: TForm1
         Formatting.Decimals = 2
         Formatting.Prefix = #8364' '
         Formatting.Suffix = 'M'
-        DeltaCaption = 'vs last year'
+        DeltaCaption = 'vs 2025'
         AddToHistory = False
         Stroke.Kind = gskNone
       end
@@ -1295,7 +1295,7 @@ object Form1: TForm1
         Value = 0.000000000000000000
         PreviousValue = 0.000000000000000000
         Formatting.Decimals = 0
-        DeltaCaption = 'vs last year'
+        DeltaCaption = 'vs 2025'
         AddToHistory = False
         Stroke.Kind = gskNone
       end
@@ -1310,7 +1310,7 @@ object Form1: TForm1
         PreviousValue = 0.000000000000000000
         Formatting.Decimals = 0
         Formatting.Prefix = #8364' '
-        DeltaCaption = 'vs last year'
+        DeltaCaption = 'vs 2025'
         AddToHistory = False
         Stroke.Kind = gskNone
       end

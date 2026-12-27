@@ -28,12 +28,12 @@ type
 const
   CWidgets: array[0..18] of TWidgetEntry = (
     (Group: 'Scales'; Control: 'Gauge'; Title: 'Gauge';
-     About: 'A dial for one value on a scale, with colored bands and as many needles as you need.';
+     About: 'A dial for one value on a scale, with colored bands and extra needles.';
      Examples: 'Half circle:Arc.StartAngle=180;Arc.StopAngle=360|Three quarters:Arc.StartAngle=135;Arc.StopAngle=405|' +
        'Quarter:Arc.StartAngle=180;Arc.StopAngle=270|Fine scale:DivisionCount=5;SubDivisionCount=9|' +
        'With a unit:DialText=km/h'),
     (Group: ''; Control: 'LinearGauge'; Title: 'Linear gauge';
-     About: 'A value on a straight scale: a thermometer, a tank or a column, upright or lying down.';
+     About: 'A value on a straight scale: a thermometer, a tank or a column.';
      Examples: 'Thermometer:Look=lkClassic;Kind=lgkThermometer|Tank:Look=lkClassic;Kind=lgkTank|' +
        'Column:Look=lkClassic;Kind=lgkColumn|Lying down:Orientation=wsoHorizontal|Fine scale:TickCount=10'),
     (Group: ''; Control: 'BulletGraph'; Title: 'Bullet graph';
@@ -45,7 +45,7 @@ const
      Examples: 'Set to 50:SetPoint=50|Set to 80:SetPoint=80|Whole ring:CircleOptions.StartAngle=0;' +
        'CircleOptions.EndAngle=360|Thick ring:CircleOptions.Thickness=24|Degrees:Formatting.Suffix= °'),
     (Group: ''; Control: 'Arrow'; Title: 'Arrow';
-     About: 'An arrow that turns with the value: straight up at zero, to the right above it and to the left below it.';
+     About: 'An arrow that turns with the value: up at zero, right above it, left below it.';
      Examples: 'Right:Value=90|Straight up:Value=0|Left:Value=-90|Wide:ArrowOptions.Width=60|Degrees:Formatting.Suffix= °'),
     (Group: 'Progress'; Control: 'Progress'; Title: 'Progress';
      About: 'A ring that fills up to the value, with a text in the middle.';

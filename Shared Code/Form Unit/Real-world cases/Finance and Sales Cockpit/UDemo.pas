@@ -281,7 +281,7 @@ procedure TForm1.ShowCard(ACard: TTMSFNCWidgetKPICard; AValue, ABefore: Double);
 begin
   ACard.Value := AValue;
   ACard.PreviousValue := ABefore * Growth;
-  ACard.DeltaCaption := 'vs last year';
+  ACard.DeltaCaption := 'vs 2025';
   if CompareCombo.ItemIndex = 1 then
     ACard.DeltaCaption := 'vs plan';
 end;
