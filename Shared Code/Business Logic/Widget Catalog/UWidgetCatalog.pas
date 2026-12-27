@@ -31,7 +31,7 @@ const
      About: 'A dial for one value on a scale, with colored bands and extra needles.';
      Examples: 'Half circle:Arc.StartAngle=180;Arc.StopAngle=360|Three quarters:Arc.StartAngle=135;Arc.StopAngle=405|' +
        'Quarter:Arc.StartAngle=180;Arc.StopAngle=270|Fine scale:DivisionCount=5;SubDivisionCount=9|' +
-       'With a unit:DialText=km/h'),
+       'Arrow needle:Needle.Shape=gnsArrow'),
     (Group: ''; Control: 'LinearGauge'; Title: 'Linear gauge';
      About: 'A value on a straight scale: a thermometer, a tank or a column.';
      Examples: 'Thermometer:Look=lkClassic;Kind=lgkThermometer|Tank:Look=lkClassic;Kind=lgkTank|' +
@@ -42,7 +42,7 @@ const
        'Fine scale:TickCount=10|In percent:Formatting.Suffix= %'),
     (Group: ''; Control: 'SetPointRing'; Title: 'Set point';
      About: 'A value on its way to the value you ask for, such as a thermostat.';
-     Examples: 'Set to 50:SetPoint=50|Set to 80:SetPoint=80|Whole ring:CircleOptions.StartAngle=0;' +
+     Examples: 'Drag it:SetPointDragging=True|Set to 80:SetPoint=80|Whole ring:CircleOptions.StartAngle=0;' +
        'CircleOptions.EndAngle=360|Thick ring:CircleOptions.Thickness=24|Degrees:Formatting.Suffix= °'),
     (Group: ''; Control: 'Arrow'; Title: 'Arrow';
      About: 'An arrow that turns with the value: up at zero, right above it, left below it.';
@@ -66,20 +66,20 @@ const
        'Loading:CenterText=Loading'),
     (Group: 'Figures'; Control: 'KPICard'; Title: 'KPI card';
      About: 'One figure with its change and its history, for the top row of a dashboard.';
-     Examples: 'Without history:ShowSparkline=False|Without change:ShowDelta=False|' +
+     Examples: 'With a target:ShowTarget=True;Target=75|Without change:ShowDelta=False|' +
        'Change in numbers:DeltaKind=kdkAbsolute|Lower is better:HigherIsBetter=False|In euro:Formatting.Prefix=€ '),
     (Group: ''; Control: 'Sparkline'; Title: 'Sparkline';
      About: 'A small chart of the last values, without axes.';
-     Examples: 'Line:Appearance.Kind=spkLine|Area:Appearance.Kind=spkArea|Bars:Appearance.Kind=spkBars|' +
+     Examples: 'Value on hover:ShowHoverValue=True|Area:Appearance.Kind=spkArea|Bars:Appearance.Kind=spkBars|' +
        'Win and loss:Appearance.Kind=spkWinLoss|Highest and lowest:Appearance.ShowMinimum=True;' +
        'Appearance.ShowMaximum=True'),
     (Group: ''; Control: 'Trend'; Title: 'Trend indicator';
      About: 'A figure, a short text and the way it went, next to each other.';
      Examples: 'Line:GraphType=gtLine|Bars:GraphType=gtBar|Highest and lowest:ShowMinimum=True;ShowMaximum=True|' +
-       'With a text:DescriptionText=Visitors'),
+       'Value on hover:ShowHoverValue=True'),
     (Group: ''; Control: 'Distribution'; Title: 'Distribution';
      About: 'The parts of a whole: a donut, a pie, a funnel or one bar.';
-     Examples: 'Donut:DistributionType=dtDonut|Pie:DistributionType=dtPie|Funnel:DistributionType=dtFunnel|' +
+     Examples: 'Value on hover:DistributionType=dtDonut;ShowHoverValue=True|Pie:DistributionType=dtPie|Funnel:DistributionType=dtFunnel|' +
        'One bar:DistributionType=dtHorizontalBar|Upright bar:DistributionType=dtVerticalBar'),
     (Group: 'Status and displays'; Control: 'StatusLight'; Title: 'Status light';
      About: 'Good, warning or bad at a glance: a dot, a traffic light or a row of lamps.';

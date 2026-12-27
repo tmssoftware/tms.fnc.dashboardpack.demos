@@ -62,11 +62,9 @@ type
     procedure FormCreate(Sender: TObject);
     procedure ThemeButtonClick(Sender: TObject);
     procedure ValueBarChange(Sender: TObject);
-    procedure SetPointRingMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: TDemoPixel);
-    procedure SetPointRingMouseMove(Sender: TObject; Shift: TShiftState; X, Y: TDemoPixel);
+    procedure SetPointRingSetPointChange(Sender: TObject; ASetPoint: Single);
   private
     FPage: TDemoPage;
-    procedure SetTarget(X, Y: Single);
   end;
 
 var
@@ -110,39 +108,10 @@ begin
   Arrow.Value := Round(v);
 end;
 
-procedure TForm1.SetPointRingMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: TDemoPixel);
+{ the user dragged the set point: the bullet graph takes it as its target }
+procedure TForm1.SetPointRingSetPointChange(Sender: TObject; ASetPoint: Single);
 begin
-  SetTarget(X, Y);
-end;
-
-procedure TForm1.SetPointRingMouseMove(Sender: TObject; Shift: TShiftState; X, Y: TDemoPixel);
-begin
-  if ssLeft in Shift then
-    SetTarget(X, Y);
-end;
-
-{ the set point the mouse points at: its angle around the ring, from the start of the ring to its end }
-procedure TForm1.SetTarget(X, Y: Single);
-var
-  a, sweep: Double;
-begin
-  a := RadToDeg(ArcTan2(Y - SetPointRing.Height / 2, X - SetPointRing.Width / 2)) + 90 -
-    SetPointRing.CircleOptions.StartAngle;
-  while a < 0 do
-    a := a + 360;
-  sweep := SetPointRing.CircleOptions.EndAngle - SetPointRing.CircleOptions.StartAngle;
-  if sweep < 0 then
-    sweep := sweep + 360;
-  // in the opening at the bottom the nearest end counts
-  if a > sweep then
-  begin
-    if a < (sweep + 360) / 2 then
-      a := sweep
-    else
-      a := 0;
-  end;
-  SetPointRing.SetPoint := Round(100 * a / sweep);
-  Bullet.Target := SetPointRing.SetPoint;
+  Bullet.Target := ASetPoint;
 end;
 
 procedure TForm1.ThemeButtonClick(Sender: TObject);

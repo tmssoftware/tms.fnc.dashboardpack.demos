@@ -3,7 +3,7 @@
 { TMS FNC Dashboard Pack - Dashboard Board
 
   A board of widgets your users arrange themselves: move, resize, hide and show tiles, then save the layout and load
-  it again.
+  it again. The gauge is locked: it keeps its place. A narrow window has a layout of its own.
 
   The page is designed in UDemo.fmx (FMX) and UDemo.dfm (VCL, WEB); UDemoPage gives it the colors of the theme. }
 
@@ -61,17 +61,6 @@ type
     HeaderLine: TDemoBar;
     HintBar: TDemoBar;
     HintLabel: TLabel;
-    HiddenBar: TDemoBar;
-    HiddenLabel: TLabel;
-    ShowTrendButton: TButton;
-    ShowSparkButton: TButton;
-    ShowDialButton: TButton;
-    ShowFunnelButton: TButton;
-    ShowStripButton: TButton;
-    ShowRingButton: TButton;
-    ShowLedsButton: TButton;
-    ShowCardButton: TButton;
-    BoardScroll: TDemoScroll;
     Board: TTMSFNCDashboardBoard;
     Trend: TTMSFNCWidgetTrendIndicator;
     Spark: TTMSFNCWidgetSparkline;
@@ -87,14 +76,9 @@ type
     procedure SaveButtonClick(Sender: TObject);
     procedure LoadButtonClick(Sender: TObject);
     procedure ResetButtonClick(Sender: TObject);
-    procedure ShowButtonClick(Sender: TObject);
-    procedure BoardLayoutChanged(Sender: TObject);
-    procedure BoardTileVisibleChanged(Sender: TObject; AItem: TTMSFNCDashboardBoardTile);
   private
     FPage: TDemoPage;
     FFirstLayout: string;
-    function ShowButton(AIndex: Integer): TButton;
-    procedure ShowHiddenTiles;
   end;
 
 var
@@ -110,7 +94,7 @@ implementation
 
 const
   CAccent = $0F6CBD;
-  CEditText = 'Drag a tile to move it, pull its corner to resize it, or hide it.';
+  CEditText = 'Drag a tile to move it, pull its corner to resize it, or hide it. The gauge is locked.';
   CUseText = 'The board as your users see it. Choose Edit to change the layout.';
   CLayoutName = 'TMSDashboardBoardLayout';
 
@@ -118,7 +102,6 @@ procedure TForm1.FormCreate(Sender: TObject);
 begin
   FPage := TDemoPage.Create(Self, ThemeManager, CAccent);
   FFirstLayout := Board.SaveLayoutToJSON;
-  ShowHiddenTiles;
 end;
 
 { Edit and Use }
@@ -130,7 +113,6 @@ begin
     SetText(HintLabel, CEditText)
   else
     SetText(HintLabel, CUseText);
-  FPage.FitBoards;
 end;
 
 { the layout is a JSON text: a file on the desktop, the storage of the browser on the web }
@@ -157,55 +139,11 @@ begin
   if TFile.Exists(name) then
     Board.LoadLayoutFromFile(name);
 {$ENDIF}
-  ShowHiddenTiles;
 end;
 
 procedure TForm1.ResetButtonClick(Sender: TObject);
 begin
   Board.LoadLayoutFromJSON(FFirstLayout);
-  ShowHiddenTiles;
-end;
-
-{ the button that shows a hidden tile again is named after its widget }
-function TForm1.ShowButton(AIndex: Integer): TButton;
-begin
-  Result := FindComponent('Show' + Board.Tiles[AIndex].Control.Name + 'Button') as TButton;
-end;
-
-procedure TForm1.ShowHiddenTiles;
-var
-  I: Integer;
-  hidden: Boolean;
-begin
-  hidden := False;
-  for I := 0 to Board.Tiles.Count - 1 do
-  begin
-    ShowButton(I).Visible := not Board.Tiles[I].Visible;
-    hidden := hidden or not Board.Tiles[I].Visible;
-  end;
-  HiddenLabel.Visible := hidden;
-  FPage.FitBoards;
-end;
-
-procedure TForm1.ShowButtonClick(Sender: TObject);
-var
-  I: Integer;
-begin
-  for I := 0 to Board.Tiles.Count - 1 do
-    if ShowButton(I) = Sender then
-      Board.ShowTile(Board.Tiles[I]);
-end;
-
-procedure TForm1.BoardTileVisibleChanged(Sender: TObject; AItem: TTMSFNCDashboardBoardTile);
-begin
-  if Assigned(FPage) then
-    ShowHiddenTiles;
-end;
-
-procedure TForm1.BoardLayoutChanged(Sender: TObject);
-begin
-  if Assigned(FPage) then
-    FPage.FitBoards;
 end;
 
 procedure TForm1.ThemeButtonClick(Sender: TObject);

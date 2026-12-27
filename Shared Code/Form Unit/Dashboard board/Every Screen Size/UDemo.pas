@@ -3,7 +3,8 @@
 { TMS FNC Dashboard Pack - Every Screen Size
 
   The same board at three widths: it goes from four columns to two and to one at the widths you choose. Make the
-  window narrower and see the wide board follow.
+  window narrower and see the wide board follow. Edit changes the layout of the width you see: every width keeps its
+  own.
 
   The page is designed in UDemo.fmx (FMX) and UDemo.dfm (VCL, WEB); UDemoPage gives it the colors of the theme. }
 
@@ -42,6 +43,7 @@ type
     Header: TDemoBar;
     TitleLabel: TLabel;
     HeaderTools: TDemoPanel;
+    EditButton: TButton;
     ThemeButton: TButton;
     HeaderLine: TDemoBar;
     HintBar: TDemoBar;
@@ -83,6 +85,7 @@ type
     WideStrip: TTMSFNCWidgetStatusStrip;
     procedure FormCreate(Sender: TObject);
     procedure ThemeButtonClick(Sender: TObject);
+    procedure EditButtonClick(Sender: TObject);
     procedure BoardResize(Sender: TObject);
     procedure WidthEditChange(Sender: TObject);
   private
@@ -131,6 +134,19 @@ begin
   ShowBoard(WideBoard, WideLabel, 'Wide');
   ShowBoard(MediumBoard, MediumLabel, 'Medium');
   ShowBoard(SmallBoard, SmallLabel, 'Small');
+end;
+
+{ in edit mode a tile that is moved or resized changes the layout of the width its board has now }
+procedure TForm1.EditButtonClick(Sender: TObject);
+begin
+  WideBoard.EditMode := not WideBoard.EditMode;
+  MediumBoard.EditMode := WideBoard.EditMode;
+  SmallBoard.EditMode := WideBoard.EditMode;
+  if WideBoard.EditMode then
+    SetText(EditButton, 'Done')
+  else
+    SetText(EditButton, 'Edit');
+  BoardResize(Self);
 end;
 
 { a breakpoint is for every width below its MaxWidth }

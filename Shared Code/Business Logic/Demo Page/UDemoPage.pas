@@ -211,22 +211,9 @@ begin
 end;
 
 procedure FitHeight(ABoard: TTMSFNCDashboardBoard);
-var
-  I: Integer;
-  r: TRectF;
-  top, bottom: Single;
 begin
-  top := ABoard.Height;
-  bottom := 0;
-  for I := 0 to ABoard.Tiles.Count - 1 do
-    if ABoard.Tiles[I].Visible then
-    begin
-      r := ABoard.TileRect(ABoard.Tiles[I]);
-      top := Min(top, r.Top);
-      bottom := Max(bottom, r.Bottom);
-    end;
-  if bottom > 0 then
-    ABoard.Height := Round(bottom + top);
+  if ABoard.Tiles.Count > 0 then
+    ABoard.Height := Round(ABoard.ContentHeight);
 end;
 
 procedure SetText(ALabel: TLabel; const AValue: string);

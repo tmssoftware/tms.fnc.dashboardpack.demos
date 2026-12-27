@@ -172,6 +172,8 @@ object Form1: TForm1
         Width = 293
         Height = 196
         TabOrder = 0
+        ShowTarget = True
+        Target = 1400.000000000000000000
         Title = 'Higher is better'
         DeltaCaption = 'vs last month'
         HistoryMaxCount = 12
@@ -325,6 +327,7 @@ object Form1: TForm1
           Width = 240
           Height = 160
           TabOrder = 0
+          ShowHoverValue = True
           Appearance.Kind = spkLine
           Border.Kind = gskNone
           Appearance.ShowMinimum = True
@@ -337,6 +340,7 @@ object Form1: TForm1
           Width = 240
           Height = 160
           TabOrder = 1
+          ShowHoverValue = True
           Appearance.Kind = spkArea
           Border.Kind = gskNone
           Appearance.ShowLast = True
@@ -347,6 +351,7 @@ object Form1: TForm1
           Width = 240
           Height = 160
           TabOrder = 2
+          ShowHoverValue = True
           Appearance.Kind = spkBars
           Border.Kind = gskNone
         end
@@ -366,6 +371,7 @@ object Form1: TForm1
         Width = 240
         Height = 160
         TabOrder = 1
+        ShowHoverValue = True
         ValueFormat = '%.0n'
         ShowMaximum = True
         Border.Kind = gskNone
@@ -378,6 +384,7 @@ object Form1: TForm1
         Height = 160
         Hint = 'funnel'
         TabOrder = 2
+        ShowHoverValue = True
         DistributionType = dtFunnel
         Header.Visible = False
         Footer.Visible = False
@@ -408,6 +415,7 @@ object Form1: TForm1
         Height = 160
         Hint = 'one bar'
         TabOrder = 3
+        ShowHoverValue = True
         DistributionType = dtHorizontalBar
         ValueType = vtPercentage
         Header.Visible = False
