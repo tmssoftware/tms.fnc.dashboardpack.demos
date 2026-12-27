@@ -793,7 +793,6 @@ object Form1: TForm1
         Width = 240
         Height = 160
         TabOrder = 6
-        Value = 65
         Spacing = 3
         Leds = <
           item
@@ -844,6 +843,7 @@ object Form1: TForm1
           end
           item
           end>
+        Value = 16
         Bands.Items = <
           item
             StartValue = 0.000000000000000000

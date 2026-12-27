@@ -215,8 +215,8 @@ object Form1: TForm1
         DeltaCaption = 'vs last month'
         HistoryMaxCount = 12
         ValueAnimation.Active = True
-        DeltaGoodColor = gcGray
-        DeltaBadColor = gcGray
+        DeltaGoodColor = clGray
+        DeltaBadColor = clGray
       end
     end
   end

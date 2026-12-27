@@ -472,7 +472,6 @@ object Form1: TForm1
             Width = 280
             Height = 60
             TabOrder = 0
-            Value = 65
             Spacing = 3
             Leds = <
               item
@@ -515,6 +514,7 @@ object Form1: TForm1
               end
               item
               end>
+            Value = 13
             Bands.Items = <
               item
                 StartValue = 0.000000000000000000
@@ -635,7 +635,7 @@ object Form1: TForm1
             TabOrder = 0
             Text = 'HELLO'
             Leds = 6
-            Appearance.LedStyle = mls9x13
+            Appearance.LedStyle = mls14x20
             Scroll.Interval = 200
           end
           object MatrixTextLabel: TLabel

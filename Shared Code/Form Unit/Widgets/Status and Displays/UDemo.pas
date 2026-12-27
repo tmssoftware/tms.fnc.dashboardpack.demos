@@ -174,8 +174,9 @@ end;
 
 procedure TForm1.BarBarChange(Sender: TObject);
 begin
-  Bar.Value := Round(TrackValue(BarBar));
-  SetText(BarLabel, Format('Value · %.0f %%', [Bar.Value]));
+  // the value of a LED bar is a number of LEDs
+  Bar.Value := Round(TrackValue(BarBar) * Bar.Leds.Count / 100);
+  SetText(BarLabel, Format('Value · %.0f %%', [TrackValue(BarBar)]));
 end;
 
 procedure TForm1.MatrixEditChange(Sender: TObject);

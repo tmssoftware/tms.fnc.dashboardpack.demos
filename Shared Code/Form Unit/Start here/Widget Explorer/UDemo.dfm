@@ -1687,7 +1687,6 @@ object Form1: TForm1
         Width = 240
         Height = 160
         TabOrder = 16
-        Value = 62
         Spacing = 3
         Leds = <
           item
@@ -1730,6 +1729,7 @@ object Form1: TForm1
           end
           item
           end>
+        Value = 13
         Bands.Items = <
           item
             StartValue = 0.000000000000000000
@@ -1780,7 +1780,7 @@ object Form1: TForm1
         TabOrder = 18
         Text = 'HELLO'
         Leds = 6
-        Appearance.LedStyle = mls9x13
+        Appearance.LedStyle = mls14x20
       end
     end
   end

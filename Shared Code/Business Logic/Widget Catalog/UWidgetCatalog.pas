@@ -93,7 +93,7 @@ const
      Examples: 'Number:Caption.ValueType=vtNormal|Time:Caption.ValueType=vtDateTime'),
     (Group: ''; Control: 'LEDBar'; Title: 'LED bar';
      About: 'A row of lamps that lights up to the value.';
-     Examples: 'Close together:Spacing=1|More room:Spacing=8|Full:Value=100'),
+     Examples: 'Close together:Spacing=1|More room:Spacing=8|All lamps:Value=20|Half:Value=10'),
     (Group: ''; Control: 'LEDScope'; Title: 'LED scope';
      About: 'Columns of lamps, as on a sound system.';
      Examples: 'Few columns:Count=6|Many columns:Count=24'),
