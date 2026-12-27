@@ -1,0 +1,1872 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Dashboard Pack - Themes and Look'
+  ClientHeight = 740
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleLabel: TLabel
+      Align = Left
+      Margins.Left = 20.000000000000000000
+      Position.X = 20.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 150.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      TextSettings.Font.Size = 17.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Themes and look'
+      WordWrap = False
+    end
+    object LookSwitch: TLayout
+      Align = Left
+      Margins.Left = 16.000000000000000000
+      Position.X = 200.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 220.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object LookClassicLookButton: TRectangle
+        Align = Left
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 110.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 3
+        Stroke.Kind = None
+        OnClick = LookButtonClick
+        object LookClassicLookButtonText: TLabel
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 110.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Classic look'
+          WordWrap = False
+        end
+      end
+      object LookModernLookButton: TRectangle
+        Align = Left
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 110.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 110.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 4
+        Stroke.Kind = None
+        OnClick = LookButtonClick
+        object LookModernLookButtonText: TLabel
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 110.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Modern look'
+          WordWrap = False
+        end
+      end
+    end
+    object HeaderTools: TLayout
+      Align = Right
+      Position.X = 990.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 290.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      object ValuePanel: TLayout
+        Align = Right
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 44.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        object ValueLabel: TLabel
+          Align = Top
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 150.000000000000000000
+          Size.Height = 16.000000000000000000
+          Size.PlatformDefault = False
+          Tag = 1
+          TabOrder = 0
+          TextSettings.Font.Size = 11.000000000000000000
+          StyledSettings = [Family]
+          Text = 'Value '#183' 45 %'
+          WordWrap = False
+        end
+        object ValueBar: TTrackBar
+          Align = Top
+          Position.X = 0.000000000000000000
+          Position.Y = 16.000000000000000000
+          Size.Width = 150.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          CanParentFocus = True
+          Orientation = Horizontal
+          Min = 0.000000000000000000
+          Max = 100.000000000000000000
+          Value = 45.000000000000000000
+          OnChange = ValueBarChange
+        end
+      end
+      object ThemeButton: TButton
+        Align = Right
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 20.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 174.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 96.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family, Style, FontColor]
+        Text = 'Light / dark'
+        OnClick = ThemeButtonClick
+      end
+    end
+  end
+  object HeaderLine: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Kind = None
+  end
+  object BoardScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 660.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object Board: TTMSFNCDashboardBoard
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1280.000000000000000000
+      Size.Height = 660.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = Theme1Board
+          ColSpan = 4
+          RowSpan = 1
+        end
+        item
+          Control = Theme2Board
+          Column = 4
+          ColSpan = 4
+          RowSpan = 1
+        end
+        item
+          Control = Theme3Board
+          Column = 8
+          ColSpan = 4
+          RowSpan = 1
+        end
+        item
+          Control = Theme4Board
+          Row = 1
+          ColSpan = 4
+          RowSpan = 1
+        end
+        item
+          Control = Theme5Board
+          Column = 4
+          Row = 1
+          ColSpan = 4
+          RowSpan = 1
+        end
+        item
+          Control = Theme6Board
+          Column = 8
+          Row = 1
+          ColSpan = 4
+          RowSpan = 1
+        end>
+      Columns = 12
+      RowHeight = 300
+      Margin = 20
+      Breakpoints = <
+        item
+          MaxWidth = 620
+          Columns = 4
+        end
+        item
+          MaxWidth = 980
+          Columns = 8
+        end>
+      Appearance.TilePadding = 1
+      object Theme1Board: TTMSFNCDashboardBoard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Columns = 3
+        RowHeight = 124
+        Gap = 10
+        Margin = 12
+        Appearance.TileStroke.Kind = gskNone
+        Appearance.TilePadding = 4
+        Tiles = <
+          item
+            Control = Theme1Gauge
+            ColSpan = 1
+            RowSpan = 1
+            Title = 'Fluent Light'
+          end
+          item
+            Control = Theme1Card
+            Column = 1
+            ColSpan = 1
+            RowSpan = 1
+            Title = ' '
+          end
+          item
+            Control = Theme1Ring
+            Column = 2
+            ColSpan = 1
+            RowSpan = 1
+            Title = ' '
+          end
+          item
+            Control = Theme1Bullet
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end
+          item
+            Control = Theme1Spark
+            Column = 1
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end
+          item
+            Control = Theme1Strip
+            Column = 2
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end>
+        ThemeName = 'Fluent Light'
+        object Theme1Gauge: TTMSFNCWidgetGauge
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Value = 45.000000000000000000
+          DialText = '%'
+          Bands.Items = <
+            item
+              StartValue = 0.000000000000000000
+              EndValue = 60.000000000000000000
+              Kind = wbkGood
+            end
+            item
+              StartValue = 60.000000000000000000
+              EndValue = 80.000000000000000000
+              Kind = wbkWarning
+            end
+            item
+              StartValue = 80.000000000000000000
+              EndValue = 100.000000000000000000
+              Kind = wbkBad
+            end>
+          ThemeName = 'Fluent Light'
+        end
+        object Theme1Card: TTMSFNCWidgetKPICard
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Title = 'Revenue'
+          Value = 48200.000000000000000000
+          PreviousValue = 43000.000000000000000000
+          Formatting.Abbreviate = True
+          Formatting.Decimals = 1
+          Formatting.Prefix = #8364' '
+          AddToHistory = False
+          History = <
+            item
+              Value = 36.000000000000000000
+            end
+            item
+              Value = 38.000000000000000000
+            end
+            item
+              Value = 37.000000000000000000
+            end
+            item
+              Value = 41.000000000000000000
+            end
+            item
+              Value = 40.000000000000000000
+            end
+            item
+              Value = 43.000000000000000000
+            end
+            item
+              Value = 48.000000000000000000
+            end>
+          ThemeName = 'Fluent Light'
+        end
+        object Theme1Ring: TTMSFNCWidgetProgress
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Value = 45.000000000000000000
+          ValueFormat = '%.0f %%'
+          CaptionOptions.Position = cpNone
+          Border.Kind = gskNone
+          ThemeName = 'Fluent Light'
+        end
+        object Theme1Bullet: TTMSFNCWidgetBulletGraph
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Title = 'Target'
+          Value = 45.000000000000000000
+          Target = 70.000000000000000000
+          Bands.Items = <
+            item
+              StartValue = 0.000000000000000000
+              EndValue = 50.000000000000000000
+              Kind = wbkBad
+            end
+            item
+              StartValue = 50.000000000000000000
+              EndValue = 75.000000000000000000
+              Kind = wbkWarning
+            end
+            item
+              StartValue = 75.000000000000000000
+              EndValue = 100.000000000000000000
+              Kind = wbkGood
+            end>
+          Border.Kind = gskNone
+          ThemeName = 'Fluent Light'
+        end
+        object Theme1Spark: TTMSFNCWidgetSparkline
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Appearance.Kind = spkArea
+          Values = <
+            item
+              Value = 20.000000000000000000
+            end
+            item
+              Value = 34.000000000000000000
+            end
+            item
+              Value = 62.000000000000000000
+            end
+            item
+              Value = 48.000000000000000000
+            end
+            item
+              Value = 30.000000000000000000
+            end
+            item
+              Value = 38.000000000000000000
+            end
+            item
+              Value = 55.000000000000000000
+            end
+            item
+              Value = 46.000000000000000000
+            end
+            item
+              Value = 28.000000000000000000
+            end
+            item
+              Value = 24.000000000000000000
+            end
+            item
+              Value = 33.000000000000000000
+            end>
+          Border.Kind = gskNone
+          ThemeName = 'Fluent Light'
+        end
+        object Theme1Strip: TTMSFNCWidgetStatusStrip
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 5
+          Caption = 'Up'
+          Summary = 99.799999999999997158
+          SummaryFormat = '%.1f %%'
+          Items = <
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssWarning
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end>
+          Stroke.Kind = gskNone
+          ThemeName = 'Fluent Light'
+        end
+      end
+      object Theme2Board: TTMSFNCDashboardBoard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Columns = 3
+        RowHeight = 124
+        Gap = 10
+        Margin = 12
+        Appearance.TileStroke.Kind = gskNone
+        Appearance.TilePadding = 4
+        Tiles = <
+          item
+            Control = Theme2Gauge
+            ColSpan = 1
+            RowSpan = 1
+            Title = 'Fluent Dark'
+          end
+          item
+            Control = Theme2Card
+            Column = 1
+            ColSpan = 1
+            RowSpan = 1
+            Title = ' '
+          end
+          item
+            Control = Theme2Ring
+            Column = 2
+            ColSpan = 1
+            RowSpan = 1
+            Title = ' '
+          end
+          item
+            Control = Theme2Bullet
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end
+          item
+            Control = Theme2Spark
+            Column = 1
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end
+          item
+            Control = Theme2Strip
+            Column = 2
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end>
+        ThemeName = 'Fluent Dark'
+        object Theme2Gauge: TTMSFNCWidgetGauge
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Value = 45.000000000000000000
+          DialText = '%'
+          Bands.Items = <
+            item
+              StartValue = 0.000000000000000000
+              EndValue = 60.000000000000000000
+              Kind = wbkGood
+            end
+            item
+              StartValue = 60.000000000000000000
+              EndValue = 80.000000000000000000
+              Kind = wbkWarning
+            end
+            item
+              StartValue = 80.000000000000000000
+              EndValue = 100.000000000000000000
+              Kind = wbkBad
+            end>
+          ThemeName = 'Fluent Dark'
+        end
+        object Theme2Card: TTMSFNCWidgetKPICard
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Title = 'Revenue'
+          Value = 48200.000000000000000000
+          PreviousValue = 43000.000000000000000000
+          Formatting.Abbreviate = True
+          Formatting.Decimals = 1
+          Formatting.Prefix = #8364' '
+          AddToHistory = False
+          History = <
+            item
+              Value = 36.000000000000000000
+            end
+            item
+              Value = 38.000000000000000000
+            end
+            item
+              Value = 37.000000000000000000
+            end
+            item
+              Value = 41.000000000000000000
+            end
+            item
+              Value = 40.000000000000000000
+            end
+            item
+              Value = 43.000000000000000000
+            end
+            item
+              Value = 48.000000000000000000
+            end>
+          ThemeName = 'Fluent Dark'
+        end
+        object Theme2Ring: TTMSFNCWidgetProgress
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Value = 45.000000000000000000
+          ValueFormat = '%.0f %%'
+          CaptionOptions.Position = cpNone
+          Border.Kind = gskNone
+          ThemeName = 'Fluent Dark'
+        end
+        object Theme2Bullet: TTMSFNCWidgetBulletGraph
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Title = 'Target'
+          Value = 45.000000000000000000
+          Target = 70.000000000000000000
+          Bands.Items = <
+            item
+              StartValue = 0.000000000000000000
+              EndValue = 50.000000000000000000
+              Kind = wbkBad
+            end
+            item
+              StartValue = 50.000000000000000000
+              EndValue = 75.000000000000000000
+              Kind = wbkWarning
+            end
+            item
+              StartValue = 75.000000000000000000
+              EndValue = 100.000000000000000000
+              Kind = wbkGood
+            end>
+          Border.Kind = gskNone
+          ThemeName = 'Fluent Dark'
+        end
+        object Theme2Spark: TTMSFNCWidgetSparkline
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Appearance.Kind = spkArea
+          Values = <
+            item
+              Value = 20.000000000000000000
+            end
+            item
+              Value = 34.000000000000000000
+            end
+            item
+              Value = 62.000000000000000000
+            end
+            item
+              Value = 48.000000000000000000
+            end
+            item
+              Value = 30.000000000000000000
+            end
+            item
+              Value = 38.000000000000000000
+            end
+            item
+              Value = 55.000000000000000000
+            end
+            item
+              Value = 46.000000000000000000
+            end
+            item
+              Value = 28.000000000000000000
+            end
+            item
+              Value = 24.000000000000000000
+            end
+            item
+              Value = 33.000000000000000000
+            end>
+          Border.Kind = gskNone
+          ThemeName = 'Fluent Dark'
+        end
+        object Theme2Strip: TTMSFNCWidgetStatusStrip
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 5
+          Caption = 'Up'
+          Summary = 99.799999999999997158
+          SummaryFormat = '%.1f %%'
+          Items = <
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssWarning
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end>
+          Stroke.Kind = gskNone
+          ThemeName = 'Fluent Dark'
+        end
+      end
+      object Theme3Board: TTMSFNCDashboardBoard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Columns = 3
+        RowHeight = 124
+        Gap = 10
+        Margin = 12
+        Appearance.TileStroke.Kind = gskNone
+        Appearance.TilePadding = 4
+        Tiles = <
+          item
+            Control = Theme3Gauge
+            ColSpan = 1
+            RowSpan = 1
+            Title = 'Microsoft 365'
+          end
+          item
+            Control = Theme3Card
+            Column = 1
+            ColSpan = 1
+            RowSpan = 1
+            Title = ' '
+          end
+          item
+            Control = Theme3Ring
+            Column = 2
+            ColSpan = 1
+            RowSpan = 1
+            Title = ' '
+          end
+          item
+            Control = Theme3Bullet
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end
+          item
+            Control = Theme3Spark
+            Column = 1
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end
+          item
+            Control = Theme3Strip
+            Column = 2
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end>
+        ThemeName = 'Microsoft 365 Light'
+        object Theme3Gauge: TTMSFNCWidgetGauge
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Value = 45.000000000000000000
+          DialText = '%'
+          Bands.Items = <
+            item
+              StartValue = 0.000000000000000000
+              EndValue = 60.000000000000000000
+              Kind = wbkGood
+            end
+            item
+              StartValue = 60.000000000000000000
+              EndValue = 80.000000000000000000
+              Kind = wbkWarning
+            end
+            item
+              StartValue = 80.000000000000000000
+              EndValue = 100.000000000000000000
+              Kind = wbkBad
+            end>
+          ThemeName = 'Microsoft 365 Light'
+        end
+        object Theme3Card: TTMSFNCWidgetKPICard
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Title = 'Revenue'
+          Value = 48200.000000000000000000
+          PreviousValue = 43000.000000000000000000
+          Formatting.Abbreviate = True
+          Formatting.Decimals = 1
+          Formatting.Prefix = #8364' '
+          AddToHistory = False
+          History = <
+            item
+              Value = 36.000000000000000000
+            end
+            item
+              Value = 38.000000000000000000
+            end
+            item
+              Value = 37.000000000000000000
+            end
+            item
+              Value = 41.000000000000000000
+            end
+            item
+              Value = 40.000000000000000000
+            end
+            item
+              Value = 43.000000000000000000
+            end
+            item
+              Value = 48.000000000000000000
+            end>
+          ThemeName = 'Microsoft 365 Light'
+        end
+        object Theme3Ring: TTMSFNCWidgetProgress
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Value = 45.000000000000000000
+          ValueFormat = '%.0f %%'
+          CaptionOptions.Position = cpNone
+          Border.Kind = gskNone
+          ThemeName = 'Microsoft 365 Light'
+        end
+        object Theme3Bullet: TTMSFNCWidgetBulletGraph
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Title = 'Target'
+          Value = 45.000000000000000000
+          Target = 70.000000000000000000
+          Bands.Items = <
+            item
+              StartValue = 0.000000000000000000
+              EndValue = 50.000000000000000000
+              Kind = wbkBad
+            end
+            item
+              StartValue = 50.000000000000000000
+              EndValue = 75.000000000000000000
+              Kind = wbkWarning
+            end
+            item
+              StartValue = 75.000000000000000000
+              EndValue = 100.000000000000000000
+              Kind = wbkGood
+            end>
+          Border.Kind = gskNone
+          ThemeName = 'Microsoft 365 Light'
+        end
+        object Theme3Spark: TTMSFNCWidgetSparkline
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Appearance.Kind = spkArea
+          Values = <
+            item
+              Value = 20.000000000000000000
+            end
+            item
+              Value = 34.000000000000000000
+            end
+            item
+              Value = 62.000000000000000000
+            end
+            item
+              Value = 48.000000000000000000
+            end
+            item
+              Value = 30.000000000000000000
+            end
+            item
+              Value = 38.000000000000000000
+            end
+            item
+              Value = 55.000000000000000000
+            end
+            item
+              Value = 46.000000000000000000
+            end
+            item
+              Value = 28.000000000000000000
+            end
+            item
+              Value = 24.000000000000000000
+            end
+            item
+              Value = 33.000000000000000000
+            end>
+          Border.Kind = gskNone
+          ThemeName = 'Microsoft 365 Light'
+        end
+        object Theme3Strip: TTMSFNCWidgetStatusStrip
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 5
+          Caption = 'Up'
+          Summary = 99.799999999999997158
+          SummaryFormat = '%.1f %%'
+          Items = <
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssWarning
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end>
+          Stroke.Kind = gskNone
+          ThemeName = 'Microsoft 365 Light'
+        end
+      end
+      object Theme4Board: TTMSFNCDashboardBoard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Columns = 3
+        RowHeight = 124
+        Gap = 10
+        Margin = 12
+        Appearance.TileStroke.Kind = gskNone
+        Appearance.TilePadding = 4
+        Tiles = <
+          item
+            Control = Theme4Gauge
+            ColSpan = 1
+            RowSpan = 1
+            Title = 'Material 3'
+          end
+          item
+            Control = Theme4Card
+            Column = 1
+            ColSpan = 1
+            RowSpan = 1
+            Title = ' '
+          end
+          item
+            Control = Theme4Ring
+            Column = 2
+            ColSpan = 1
+            RowSpan = 1
+            Title = ' '
+          end
+          item
+            Control = Theme4Bullet
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end
+          item
+            Control = Theme4Spark
+            Column = 1
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end
+          item
+            Control = Theme4Strip
+            Column = 2
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end>
+        ThemeName = 'Material 3 Light'
+        object Theme4Gauge: TTMSFNCWidgetGauge
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Value = 45.000000000000000000
+          DialText = '%'
+          Bands.Items = <
+            item
+              StartValue = 0.000000000000000000
+              EndValue = 60.000000000000000000
+              Kind = wbkGood
+            end
+            item
+              StartValue = 60.000000000000000000
+              EndValue = 80.000000000000000000
+              Kind = wbkWarning
+            end
+            item
+              StartValue = 80.000000000000000000
+              EndValue = 100.000000000000000000
+              Kind = wbkBad
+            end>
+          ThemeName = 'Material 3 Light'
+        end
+        object Theme4Card: TTMSFNCWidgetKPICard
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Title = 'Revenue'
+          Value = 48200.000000000000000000
+          PreviousValue = 43000.000000000000000000
+          Formatting.Abbreviate = True
+          Formatting.Decimals = 1
+          Formatting.Prefix = #8364' '
+          AddToHistory = False
+          History = <
+            item
+              Value = 36.000000000000000000
+            end
+            item
+              Value = 38.000000000000000000
+            end
+            item
+              Value = 37.000000000000000000
+            end
+            item
+              Value = 41.000000000000000000
+            end
+            item
+              Value = 40.000000000000000000
+            end
+            item
+              Value = 43.000000000000000000
+            end
+            item
+              Value = 48.000000000000000000
+            end>
+          ThemeName = 'Material 3 Light'
+        end
+        object Theme4Ring: TTMSFNCWidgetProgress
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Value = 45.000000000000000000
+          ValueFormat = '%.0f %%'
+          CaptionOptions.Position = cpNone
+          Border.Kind = gskNone
+          ThemeName = 'Material 3 Light'
+        end
+        object Theme4Bullet: TTMSFNCWidgetBulletGraph
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Title = 'Target'
+          Value = 45.000000000000000000
+          Target = 70.000000000000000000
+          Bands.Items = <
+            item
+              StartValue = 0.000000000000000000
+              EndValue = 50.000000000000000000
+              Kind = wbkBad
+            end
+            item
+              StartValue = 50.000000000000000000
+              EndValue = 75.000000000000000000
+              Kind = wbkWarning
+            end
+            item
+              StartValue = 75.000000000000000000
+              EndValue = 100.000000000000000000
+              Kind = wbkGood
+            end>
+          Border.Kind = gskNone
+          ThemeName = 'Material 3 Light'
+        end
+        object Theme4Spark: TTMSFNCWidgetSparkline
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Appearance.Kind = spkArea
+          Values = <
+            item
+              Value = 20.000000000000000000
+            end
+            item
+              Value = 34.000000000000000000
+            end
+            item
+              Value = 62.000000000000000000
+            end
+            item
+              Value = 48.000000000000000000
+            end
+            item
+              Value = 30.000000000000000000
+            end
+            item
+              Value = 38.000000000000000000
+            end
+            item
+              Value = 55.000000000000000000
+            end
+            item
+              Value = 46.000000000000000000
+            end
+            item
+              Value = 28.000000000000000000
+            end
+            item
+              Value = 24.000000000000000000
+            end
+            item
+              Value = 33.000000000000000000
+            end>
+          Border.Kind = gskNone
+          ThemeName = 'Material 3 Light'
+        end
+        object Theme4Strip: TTMSFNCWidgetStatusStrip
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 5
+          Caption = 'Up'
+          Summary = 99.799999999999997158
+          SummaryFormat = '%.1f %%'
+          Items = <
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssWarning
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end>
+          Stroke.Kind = gskNone
+          ThemeName = 'Material 3 Light'
+        end
+      end
+      object Theme5Board: TTMSFNCDashboardBoard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Columns = 3
+        RowHeight = 124
+        Gap = 10
+        Margin = 12
+        Appearance.TileStroke.Kind = gskNone
+        Appearance.TilePadding = 4
+        Tiles = <
+          item
+            Control = Theme5Gauge
+            ColSpan = 1
+            RowSpan = 1
+            Title = 'Office 2019'
+          end
+          item
+            Control = Theme5Card
+            Column = 1
+            ColSpan = 1
+            RowSpan = 1
+            Title = ' '
+          end
+          item
+            Control = Theme5Ring
+            Column = 2
+            ColSpan = 1
+            RowSpan = 1
+            Title = ' '
+          end
+          item
+            Control = Theme5Bullet
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end
+          item
+            Control = Theme5Spark
+            Column = 1
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end
+          item
+            Control = Theme5Strip
+            Column = 2
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end>
+        ThemeName = 'Office 2019 White'
+        object Theme5Gauge: TTMSFNCWidgetGauge
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Value = 45.000000000000000000
+          DialText = '%'
+          Bands.Items = <
+            item
+              StartValue = 0.000000000000000000
+              EndValue = 60.000000000000000000
+              Kind = wbkGood
+            end
+            item
+              StartValue = 60.000000000000000000
+              EndValue = 80.000000000000000000
+              Kind = wbkWarning
+            end
+            item
+              StartValue = 80.000000000000000000
+              EndValue = 100.000000000000000000
+              Kind = wbkBad
+            end>
+          ThemeName = 'Office 2019 White'
+        end
+        object Theme5Card: TTMSFNCWidgetKPICard
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Title = 'Revenue'
+          Value = 48200.000000000000000000
+          PreviousValue = 43000.000000000000000000
+          Formatting.Abbreviate = True
+          Formatting.Decimals = 1
+          Formatting.Prefix = #8364' '
+          AddToHistory = False
+          History = <
+            item
+              Value = 36.000000000000000000
+            end
+            item
+              Value = 38.000000000000000000
+            end
+            item
+              Value = 37.000000000000000000
+            end
+            item
+              Value = 41.000000000000000000
+            end
+            item
+              Value = 40.000000000000000000
+            end
+            item
+              Value = 43.000000000000000000
+            end
+            item
+              Value = 48.000000000000000000
+            end>
+          ThemeName = 'Office 2019 White'
+        end
+        object Theme5Ring: TTMSFNCWidgetProgress
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Value = 45.000000000000000000
+          ValueFormat = '%.0f %%'
+          CaptionOptions.Position = cpNone
+          Border.Kind = gskNone
+          ThemeName = 'Office 2019 White'
+        end
+        object Theme5Bullet: TTMSFNCWidgetBulletGraph
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Title = 'Target'
+          Value = 45.000000000000000000
+          Target = 70.000000000000000000
+          Bands.Items = <
+            item
+              StartValue = 0.000000000000000000
+              EndValue = 50.000000000000000000
+              Kind = wbkBad
+            end
+            item
+              StartValue = 50.000000000000000000
+              EndValue = 75.000000000000000000
+              Kind = wbkWarning
+            end
+            item
+              StartValue = 75.000000000000000000
+              EndValue = 100.000000000000000000
+              Kind = wbkGood
+            end>
+          Border.Kind = gskNone
+          ThemeName = 'Office 2019 White'
+        end
+        object Theme5Spark: TTMSFNCWidgetSparkline
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Appearance.Kind = spkArea
+          Values = <
+            item
+              Value = 20.000000000000000000
+            end
+            item
+              Value = 34.000000000000000000
+            end
+            item
+              Value = 62.000000000000000000
+            end
+            item
+              Value = 48.000000000000000000
+            end
+            item
+              Value = 30.000000000000000000
+            end
+            item
+              Value = 38.000000000000000000
+            end
+            item
+              Value = 55.000000000000000000
+            end
+            item
+              Value = 46.000000000000000000
+            end
+            item
+              Value = 28.000000000000000000
+            end
+            item
+              Value = 24.000000000000000000
+            end
+            item
+              Value = 33.000000000000000000
+            end>
+          Border.Kind = gskNone
+          ThemeName = 'Office 2019 White'
+        end
+        object Theme5Strip: TTMSFNCWidgetStatusStrip
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 5
+          Caption = 'Up'
+          Summary = 99.799999999999997158
+          SummaryFormat = '%.1f %%'
+          Items = <
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssWarning
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end>
+          Stroke.Kind = gskNone
+          ThemeName = 'Office 2019 White'
+        end
+      end
+      object Theme6Board: TTMSFNCDashboardBoard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Columns = 3
+        RowHeight = 124
+        Gap = 10
+        Margin = 12
+        Appearance.TileStroke.Kind = gskNone
+        Appearance.TilePadding = 4
+        Tiles = <
+          item
+            Control = Theme6Gauge
+            ColSpan = 1
+            RowSpan = 1
+            Title = 'High contrast'
+          end
+          item
+            Control = Theme6Card
+            Column = 1
+            ColSpan = 1
+            RowSpan = 1
+            Title = ' '
+          end
+          item
+            Control = Theme6Ring
+            Column = 2
+            ColSpan = 1
+            RowSpan = 1
+            Title = ' '
+          end
+          item
+            Control = Theme6Bullet
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end
+          item
+            Control = Theme6Spark
+            Column = 1
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end
+          item
+            Control = Theme6Strip
+            Column = 2
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+          end>
+        ThemeName = 'High Contrast'
+        object Theme6Gauge: TTMSFNCWidgetGauge
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Value = 45.000000000000000000
+          DialText = '%'
+          Bands.Items = <
+            item
+              StartValue = 0.000000000000000000
+              EndValue = 60.000000000000000000
+              Kind = wbkGood
+            end
+            item
+              StartValue = 60.000000000000000000
+              EndValue = 80.000000000000000000
+              Kind = wbkWarning
+            end
+            item
+              StartValue = 80.000000000000000000
+              EndValue = 100.000000000000000000
+              Kind = wbkBad
+            end>
+          ThemeName = 'High Contrast'
+        end
+        object Theme6Card: TTMSFNCWidgetKPICard
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Title = 'Revenue'
+          Value = 48200.000000000000000000
+          PreviousValue = 43000.000000000000000000
+          Formatting.Abbreviate = True
+          Formatting.Decimals = 1
+          Formatting.Prefix = #8364' '
+          AddToHistory = False
+          History = <
+            item
+              Value = 36.000000000000000000
+            end
+            item
+              Value = 38.000000000000000000
+            end
+            item
+              Value = 37.000000000000000000
+            end
+            item
+              Value = 41.000000000000000000
+            end
+            item
+              Value = 40.000000000000000000
+            end
+            item
+              Value = 43.000000000000000000
+            end
+            item
+              Value = 48.000000000000000000
+            end>
+          ThemeName = 'High Contrast'
+        end
+        object Theme6Ring: TTMSFNCWidgetProgress
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Value = 45.000000000000000000
+          ValueFormat = '%.0f %%'
+          CaptionOptions.Position = cpNone
+          Border.Kind = gskNone
+          ThemeName = 'High Contrast'
+        end
+        object Theme6Bullet: TTMSFNCWidgetBulletGraph
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Title = 'Target'
+          Value = 45.000000000000000000
+          Target = 70.000000000000000000
+          Bands.Items = <
+            item
+              StartValue = 0.000000000000000000
+              EndValue = 50.000000000000000000
+              Kind = wbkBad
+            end
+            item
+              StartValue = 50.000000000000000000
+              EndValue = 75.000000000000000000
+              Kind = wbkWarning
+            end
+            item
+              StartValue = 75.000000000000000000
+              EndValue = 100.000000000000000000
+              Kind = wbkGood
+            end>
+          Border.Kind = gskNone
+          ThemeName = 'High Contrast'
+        end
+        object Theme6Spark: TTMSFNCWidgetSparkline
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Appearance.Kind = spkArea
+          Values = <
+            item
+              Value = 20.000000000000000000
+            end
+            item
+              Value = 34.000000000000000000
+            end
+            item
+              Value = 62.000000000000000000
+            end
+            item
+              Value = 48.000000000000000000
+            end
+            item
+              Value = 30.000000000000000000
+            end
+            item
+              Value = 38.000000000000000000
+            end
+            item
+              Value = 55.000000000000000000
+            end
+            item
+              Value = 46.000000000000000000
+            end
+            item
+              Value = 28.000000000000000000
+            end
+            item
+              Value = 24.000000000000000000
+            end
+            item
+              Value = 33.000000000000000000
+            end>
+          Border.Kind = gskNone
+          ThemeName = 'High Contrast'
+        end
+        object Theme6Strip: TTMSFNCWidgetStatusStrip
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 5
+          Caption = 'Up'
+          Summary = 99.799999999999997158
+          SummaryFormat = '%.1f %%'
+          Items = <
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssWarning
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end
+            item
+              State = wssGood
+            end>
+          Stroke.Kind = gskNone
+          ThemeName = 'High Contrast'
+        end
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    Left = 40
+    Top = 680
+  end
+end

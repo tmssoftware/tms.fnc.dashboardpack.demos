@@ -1,0 +1,324 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Dashboard Pack - Ranges and Bands'
+  ClientHeight = 690
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleLabel: TLabel
+      Align = Left
+      Margins.Left = 20.000000000000000000
+      Position.X = 20.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 160.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      TextSettings.Font.Size = 17.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Ranges and bands'
+      WordWrap = False
+    end
+    object HeaderTools: TLayout
+      Align = Right
+      Position.X = 1152.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 128.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object ThemeButton: TButton
+        Align = Right
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 20.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 96.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family, Style, FontColor]
+        Text = 'Light / dark'
+        OnClick = ThemeButtonClick
+      end
+    end
+  end
+  object HeaderLine: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Kind = None
+  end
+  object BoardScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 640.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object Board: TTMSFNCDashboardBoard
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1280.000000000000000000
+      Size.Height = 640.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = BandsPanel
+          ColSpan = 6
+          RowSpan = 1
+          Title = 'Bands'
+        end
+        item
+          Control = ValuePanel
+          Column = 6
+          ColSpan = 6
+          RowSpan = 1
+          Title = 'Value'
+        end
+        item
+          Control = Dial
+          Row = 1
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Gauge'
+        end
+        item
+          Control = Linear
+          Column = 3
+          Row = 1
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Linear gauge'
+        end
+        item
+          Control = Bullet
+          Column = 6
+          Row = 1
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Bullet graph'
+        end
+        item
+          Control = Light
+          Column = 9
+          Row = 1
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Status light'
+        end>
+      Columns = 12
+      RowHeight = 280
+      Margin = 20
+      Breakpoints = <
+        item
+          MaxWidth = 760
+          Columns = 6
+        end>
+      object BandsPanel: TRectangle
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 580.000000000000000000
+        Size.Height = 230.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'one list, used by every widget below'
+        Stroke.Kind = None
+        object BandsBox: TPaintBox
+          Align = Top
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 580.000000000000000000
+          Size.Height = 170.000000000000000000
+          Size.PlatformDefault = False
+          OnPaint = BandsBoxPaint
+        end
+        object BandsRow: TLayout
+          Align = Top
+          Margins.Top = 10.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 180.000000000000000000
+          Size.Width = 580.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          object EditButton: TButton
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            Tag = 1
+            TabOrder = 0
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family, Style, FontColor]
+            Text = 'Edit bands...'
+            OnClick = EditButtonClick
+          end
+          object ResetButton: TButton
+            Align = Left
+            Margins.Left = 8.000000000000000000
+            Position.X = 118.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 80.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family, Style, FontColor]
+            Text = 'Reset'
+            OnClick = ResetButtonClick
+          end
+        end
+      end
+      object ValuePanel: TRectangle
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 580.000000000000000000
+        Size.Height = 230.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object ValueLabel: TLabel
+          Align = Top
+          Margins.Top = 30.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 30.000000000000000000
+          Size.Width = 580.000000000000000000
+          Size.Height = 18.000000000000000000
+          Size.PlatformDefault = False
+          Tag = 1
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          StyledSettings = [Family]
+          Text = '72, in the band High'
+          WordWrap = False
+        end
+        object ValueBar: TTrackBar
+          Align = Top
+          Margins.Top = 6.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 54.000000000000000000
+          Size.Width = 580.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          CanParentFocus = True
+          Orientation = Horizontal
+          Min = 0.000000000000000000
+          Max = 100.000000000000000000
+          Value = 72.000000000000000000
+          OnChange = ValueBarChange
+        end
+        object BandLabel: TLabel
+          Align = Top
+          Margins.Top = 24.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 106.000000000000000000
+          Size.Width = 580.000000000000000000
+          Size.Height = 48.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          TextSettings.Font.Size = 30.000000000000000000
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+          StyledSettings = [Family]
+          Text = '72 High'
+          WordWrap = False
+        end
+      end
+      object Dial: TTMSFNCWidgetGauge
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Value = 72.000000000000000000
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 60.000000000000000000
+            Kind = wbkGood
+            Text = 'Normal'
+          end
+          item
+            StartValue = 60.000000000000000000
+            EndValue = 80.000000000000000000
+            Kind = wbkWarning
+            Text = 'High'
+          end
+          item
+            StartValue = 80.000000000000000000
+            EndValue = 100.000000000000000000
+            Kind = wbkBad
+            Text = 'Too high'
+          end>
+      end
+      object Linear: TTMSFNCWidgetLinearGauge
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Kind = lgkColumn
+        Orientation = wsoHorizontal
+        Value = 72.000000000000000000
+        Border.Kind = gskNone
+      end
+      object Bullet: TTMSFNCWidgetBulletGraph
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Title = 'Value'
+        Value = 72.000000000000000000
+        Target = 80.000000000000000000
+        Border.Kind = gskNone
+      end
+      object Light: TTMSFNCWidgetStatusLight
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Stroke.Kind = gskNone
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    Left = 40
+    Top = 630
+  end
+  object BandsEditor: TTMSFNCWidgetBandsEditor
+    Left = 130
+    Top = 630
+  end
+end
