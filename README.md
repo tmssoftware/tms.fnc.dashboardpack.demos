@@ -48,6 +48,19 @@ Every demo exists for FMX, VCL and WEB, in the same folder of each: `FMX\<group>
 | Energy Control Room | The control room of a power company on four pages: overview, sites, alarms and limits. |
 | Finance and Sales Cockpit | The results of a company on four pages: company, budget, region and orders. |
 
+## Demos of earlier versions
+
+These five folders, directly under `FMX`, `VCL` and `WEB`, are the demos from before the groups. They still work; for a
+new start, use the demo next to them.
+
+| Earlier demo | Now |
+|---|---|
+| Gauges and Scales | `Widgets\Gauges and Scales` |
+| Operations Dashboard | `Dashboard board\Dashboard Board` |
+| Progress | `Widgets\Progress` |
+| Status and Devices | `Widgets\Status and Displays` |
+| Trends and KPIs | `Widgets\Trends and KPIs` |
+
 ## How they are built
 
 - `Shared Code\Form Unit\<group>\<demo>` holds the form (`UDemo.fmx` for FMX, `UDemo.dfm` for VCL and WEB) and its code.
