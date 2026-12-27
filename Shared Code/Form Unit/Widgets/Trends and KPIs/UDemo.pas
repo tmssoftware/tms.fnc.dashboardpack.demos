@@ -147,8 +147,8 @@ begin
     Trend.Values.Add.Value := 800 + I * 35 + Random(60);
   end;
   Trend.Value := HigherCard.Value;
-  Trend.DescriptionText := Format('%+.1f %% vs last month',
-    [100 * (HigherCard.Value / HigherCard.PreviousValue - 1)]);
+  Trend.DescriptionText := FormatFloat('+0.0;-0.0', 100 * (HigherCard.Value / HigherCard.PreviousValue - 1)) +
+    ' % vs last month';
 
   for I := 0 to Funnel.Values.Count - 1 do
     Funnel.Values[I].Value := 100 - I * 24 + Random(12);

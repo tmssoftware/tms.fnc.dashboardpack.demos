@@ -108,6 +108,12 @@ begin
     // orders grow over the year
     o.Amount := (400 + NextNumber(seed, 1500)) * (0.9 + o.Month * 0.03);
     o.Cost := o.Amount * (0.55 + NextNumber(seed, 100) / 1000);
+    // last year: smaller orders and a lower margin
+    if o.LastYear then
+    begin
+      o.Amount := o.Amount * 0.97;
+      o.Cost := o.Cost * 0.99;
+    end;
     o.NewCustomer := NextNumber(seed, 100) < 6;
     o.Status := osPaid;
     if I < 700 then

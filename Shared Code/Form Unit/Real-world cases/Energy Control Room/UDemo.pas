@@ -256,6 +256,8 @@ begin
     FSaved[I].Assign(Signal(I).Bands);
   end;
   FPage := TDemoPage.Create(Self, ThemeManager, CAccent);
+  // the theme gives the third value almost the accent of this page
+  Origin.Values[2].Fill.Color := MakeGraphicsColor(200, 150, 30);
   ShowSite(1);
   ShowSignal(2);
   ShowAlarms;
@@ -445,7 +447,7 @@ begin
   for I := 0 to High(site.Units) do
   begin
     light := FindComponent(Format('Unit%dLight', [I + 1])) as TTMSFNCWidgetStatusLight;
-    light.Text := Format('%d: %.1f MW', [I + 1, site.Units[I]]);
+    light.Text := Format('%.1f', [site.Units[I]]);
     light.State := wssGood;
     if site.Units[I] = 0 then
       light.State := wssBad

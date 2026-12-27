@@ -382,7 +382,7 @@ object Form1: TForm1
             TabOrder = 0
             Value = 1284.000000000000000000
             ValueFormat = '%.0n'
-            DescriptionText = '+4.2 % vs last week'
+            DescriptionText = '+4.2 %'
             Values = <
               item
                 Value = 900.000000000000000000
@@ -466,7 +466,7 @@ object Form1: TForm1
             Width = 240
             Height = 160
             TabOrder = 3
-            Caption = 'Last day'
+            Caption = '24 h'
             Summary = 99.799999999999997158
             SummaryFormat = '%.1f %%'
             Items = <
@@ -660,7 +660,7 @@ object Form1: TForm1
             TabOrder = 0
             Value = 1284.000000000000000000
             ValueFormat = '%.0n'
-            DescriptionText = '+4.2 % vs last week'
+            DescriptionText = '+4.2 %'
             Values = <
               item
                 Value = 900.000000000000000000
@@ -744,7 +744,7 @@ object Form1: TForm1
             Width = 240
             Height = 160
             TabOrder = 3
-            Caption = 'Last day'
+            Caption = '24 h'
             Summary = 99.799999999999997158
             SummaryFormat = '%.1f %%'
             Items = <
@@ -938,7 +938,7 @@ object Form1: TForm1
             TabOrder = 0
             Value = 1284.000000000000000000
             ValueFormat = '%.0n'
-            DescriptionText = '+4.2 % vs last week'
+            DescriptionText = '+4.2 %'
             Values = <
               item
                 Value = 900.000000000000000000
@@ -1022,7 +1022,7 @@ object Form1: TForm1
             Width = 240
             Height = 160
             TabOrder = 3
-            Caption = 'Last day'
+            Caption = '24 h'
             Summary = 99.799999999999997158
             SummaryFormat = '%.1f %%'
             Items = <

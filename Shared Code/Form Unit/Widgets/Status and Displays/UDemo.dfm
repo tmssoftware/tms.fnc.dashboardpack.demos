@@ -537,11 +537,11 @@ object Form1: TForm1
             Align = alTop
             AlignWithMargins = True
             Margins.Left = 0
-            Margins.Top = 70
+            Margins.Top = 40
             Margins.Right = 0
             Margins.Bottom = 0
             Left = 0
-            Top = 134
+            Top = 104
             Width = 280
             Height = 18
             Tag = 1
@@ -563,7 +563,7 @@ object Form1: TForm1
             Margins.Right = 0
             Margins.Bottom = 0
             Left = 0
-            Top = 156
+            Top = 126
             Width = 280
             Height = 28
             TabOrder = 1
@@ -642,11 +642,11 @@ object Form1: TForm1
             Align = alTop
             AlignWithMargins = True
             Margins.Left = 0
-            Margins.Top = 70
+            Margins.Top = 40
             Margins.Right = 0
             Margins.Bottom = 0
             Left = 0
-            Top = 134
+            Top = 104
             Width = 280
             Height = 18
             Tag = 1
@@ -668,7 +668,7 @@ object Form1: TForm1
             Margins.Right = 0
             Margins.Bottom = 0
             Left = 0
-            Top = 156
+            Top = 126
             Width = 280
             Height = 28
             TabOrder = 1
@@ -689,7 +689,7 @@ object Form1: TForm1
             Margins.Right = 0
             Margins.Bottom = 0
             Left = 0
-            Top = 192
+            Top = 162
             Width = 280
             Height = 24
             TabOrder = 2

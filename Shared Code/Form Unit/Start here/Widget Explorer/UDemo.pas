@@ -121,6 +121,7 @@ type
     CodeRow: TDemoPanel;
     CopyButton: TButton;
     ResetButton: TButton;
+    CenterBar: TDemoBar;
     AboutBar: TDemoBar;
     NameLabel: TLabel;
     AboutLabel: TLabel;
@@ -195,6 +196,8 @@ type
     procedure ShowCheck(ACheck: TCheckBox; const ASwitches: string);
     procedure ShowCode;
     function MakeCopy(ATile: TTMSFNCDashboardBoardTile): TTMSFNCCustomControl;
+    function ThemeBoard(AIndex: Integer): TTMSFNCDashboardBoard;
+    procedure FreeCopies;
     procedure MakeCopies;
     procedure Load(AWidget: TObject; const AExample: string; AKeep: Boolean);
     procedure ExampleClick(Sender: TObject);
@@ -219,8 +222,8 @@ implementation
 const
   CAccent = $38577A;
   CRowCount = 23;
-  CThemes: array[0..5] of string = ('Fluent Light', 'Fluent Dark', 'Windows11 Modern Light', 'Material 3 Light',
-    'Office 2019 White', 'High Contrast Black');
+  CThemes: array[0..5] of string = ('Fluent Light', 'Fluent Dark', 'Microsoft 365 Light', 'Material 3 Light',
+    'Office 2019 White', 'High Contrast');
   // the property behind each setting: every widget has its own, the first one that exists is used
   CValue = 'Value|Caption.Value';
   CMinimum = 'MinimumValue|Minimum|ValueOptions.Min';
@@ -396,6 +399,7 @@ begin
   ThemesScroll.Visible := AButton = ViewThemesSideBySideButton;
   ExamplePanel.Visible := AButton = ViewOneWidgetButton;
   BoardResize(Self);
+  FPage.FitBoards;
 end;
 
 procedure TForm1.ViewButtonClick(Sender: TObject);
@@ -448,33 +452,49 @@ end;
 procedure TForm1.ThemeComboChange(Sender: TObject);
 begin
   if Assigned(FPage) and (ThemeCombo.ItemIndex >= 0) then
-    ThemeManager.Theme := CThemes[ThemeCombo.ItemIndex];
+    FPage.ShowTheme(CThemes[ThemeCombo.ItemIndex]);
 end;
 
 { the copies: one per example, one per theme }
 
+function TForm1.ThemeBoard(AIndex: Integer): TTMSFNCDashboardBoard;
+begin
+  Result := FindComponent(Format('Theme%dBoard', [AIndex + 1])) as TTMSFNCDashboardBoard;
+end;
+
 function TForm1.MakeCopy(ATile: TTMSFNCDashboardBoardTile): TTMSFNCCustomControl;
 begin
   Result := TTMSFNCCustomControlClass(Widget.ClassType).Create(Self);
-  Result.Parent := ATile.Board;
-  Result.Assign(Widget);
-  SetOrdProp(Result, 'Look', GetOrdProp(Widget, 'Look'));
-  FCopies.Add(Result);
   ATile.Control := Result;
+  Result.Assign(Widget);
+  // the colors come from the theme of the copy, not from the widget
+  TTMSFNCTheme.ResetToTheme(Result, []);
+  SetOrdProp(Result, 'Look', GetOrdProp(Widget, 'Look'));
+  if SettingPath(Result, CValue) <> '' then
+    ChangeSetting(Result, SettingPath(Result, CValue), SettingText(Widget, SettingPath(Widget, CValue)));
+  FCopies.Add(Result);
+end;
+
+{ a copy that is freed on its tile takes the tile with it: it is taken off first }
+procedure TForm1.FreeCopies;
+var
+  I: Integer;
+begin
+  for I := 0 to High(CThemes) do
+    ThemeBoard(I).Tiles[0].Control := nil;
+  for I := 0 to ExampleBoard.Tiles.Count - 1 do
+    ExampleBoard.Tiles[I].Control := nil;
+  FCopies.Clear;
 end;
 
 procedure TForm1.MakeCopies;
 var
   I: Integer;
-  copies: TTMSFNCDashboardBoard;
   c: TTMSFNCCustomControl;
 begin
-  FCopies.Clear;
+  FreeCopies;
   for I := 0 to High(CThemes) do
-  begin
-    copies := FindComponent(Format('Theme%dBoard', [I + 1])) as TTMSFNCDashboardBoard;
-    MakeCopy(copies.Tiles[0]).ThemeName := CThemes[I];
-  end;
+    MakeCopy(ThemeBoard(I).Tiles[0]).ThemeName := CThemes[I];
   FExamples.Text := StringReplace(CWidgets[FWidget].Examples, '|', sLineBreak, [rfReplaceAll]);
   for I := 0 to ExampleBoard.Tiles.Count - 1 do
   begin

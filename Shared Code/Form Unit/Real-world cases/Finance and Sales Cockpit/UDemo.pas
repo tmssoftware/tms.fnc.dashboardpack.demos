@@ -269,7 +269,7 @@ var
 begin
   now := CountOrders(Filter, False);
   before := CountOrders(Filter, True);
-  SetText(CountLabel, Format('%d sample orders', [now.Orders]));
+  SetText(CountLabel, FormatFloat('#,##0', now.Orders) + ' sample orders');
   ShowCompany(now, before);
   ShowBudget;
   ShowRegions(now, before);
@@ -315,7 +315,7 @@ begin
     Revenue.History.Add.Value := ANow.PerMonth[I];
     Costs.History.Add.Value := ANow.CostPerMonth[I];
     Margin.History.Add.Value := Share(ANow.PerMonth[I] - ANow.CostPerMonth[I], ANow.PerMonth[I]);
-    Months.AddValue(ANow.PerMonth[I] / 1000);
+    Months.AddValue(Round(ANow.PerMonth[I] / 1000));
   end;
   for I := 0 to High(CChannels) do
     Channels.Values[I].Value := ANow.PerChannel[I];
@@ -363,7 +363,7 @@ begin
   Spent.Values.Clear;
   monthly := CActual[FDepartment] / (CLastMonth + 1);
   for I := Filter.FirstMonth to Filter.LastMonth do
-    Spent.AddValue(monthly * (0.8 + 0.05 * I + 0.08 * Sin(I * 2 + FDepartment)));
+    Spent.AddValue(Round(monthly * (0.8 + 0.05 * I + 0.08 * Sin(I * 2 + FDepartment))));
   RedrawBox(DepartmentsBox);
 end;
 
@@ -385,15 +385,15 @@ begin
     for I := 0 to High(CDepartments) do
     begin
       difference := (CActual[I] - CBudget[I]) * PeriodShare;
-      text := Format('â‚¬ %.0fk under', [-difference]);
+      text := Format('€ %.0nk under', [-difference]);
       token := ttSuccess;
       if difference > 0 then
       begin
-        text := Format('â‚¬ %.0fk over', [difference]);
+        text := Format('€ %.0nk over', [difference]);
         token := ttError;
       end;
-      DrawTableRow(g, DepartmentsBox.Width, h, I + 1, [CDepartments[I], Format('â‚¬ %.0fk', [CBudget[I] * PeriodShare]),
-        Format('â‚¬ %.0fk', [CActual[I] * PeriodShare]), text], CColumns, I = FDepartment, DemoColor(token));
+      DrawTableRow(g, DepartmentsBox.Width, h, I + 1, [CDepartments[I], Format('€ %.0nk', [CBudget[I] * PeriodShare]),
+        Format('€ %.0nk', [CActual[I] * PeriodShare]), text], CColumns, I = FDepartment, DemoColor(token));
     end;
   finally
     g.Free;
@@ -473,7 +473,7 @@ begin
       token := ttSuccess;
       if change < 0 then
         token := ttError;
-      DrawTableRow(g, RegionsBox.Width, h, I + 1, [CRegions[I], Format('â‚¬ %.2f M', [now / CMillion]),
+      DrawTableRow(g, RegionsBox.Width, h, I + 1, [CRegions[I], Format('€ %.2f M', [now / CMillion]),
         Format('%.0f %%', [change])], CColumns, I = Filter.Region, DemoColor(token));
     end;
   finally
@@ -525,7 +525,7 @@ begin
         Continue;
       Inc(row);
       DrawTableRow(g, OrdersBox.Width, h, row, [IntToStr(o.Number), CCustomers[o.Customer], CRegions[o.Region],
-        CProducts[o.Product], OrderDate(o), Format('â‚¬ %.2n', [o.Amount]), CStatusTexts[o.Status]], CColumns, False,
+        CProducts[o.Product], OrderDate(o), Format('€ %.2n', [o.Amount]), CStatusTexts[o.Status]], CColumns, False,
         DemoColor(CStatusTokens[o.Status]));
     end;
   finally

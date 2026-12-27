@@ -268,7 +268,7 @@ object Form1: TForm1
         Gap = 10
         Margin = 12
         Appearance.TileStroke.Kind = gskNone
-        Appearance.TilePadding = 0
+        Appearance.TilePadding = 4
         Tiles = <
           item
             Control = Theme1Gauge
@@ -464,7 +464,7 @@ object Form1: TForm1
           Width = 240
           Height = 160
           TabOrder = 5
-          Caption = 'Uptime'
+          Caption = 'Up'
           Summary = 99.799999999999997158
           SummaryFormat = '%.1f %%'
           Items = <
@@ -531,7 +531,7 @@ object Form1: TForm1
         Gap = 10
         Margin = 12
         Appearance.TileStroke.Kind = gskNone
-        Appearance.TilePadding = 0
+        Appearance.TilePadding = 4
         Tiles = <
           item
             Control = Theme2Gauge
@@ -727,7 +727,7 @@ object Form1: TForm1
           Width = 240
           Height = 160
           TabOrder = 5
-          Caption = 'Uptime'
+          Caption = 'Up'
           Summary = 99.799999999999997158
           SummaryFormat = '%.1f %%'
           Items = <
@@ -794,13 +794,13 @@ object Form1: TForm1
         Gap = 10
         Margin = 12
         Appearance.TileStroke.Kind = gskNone
-        Appearance.TilePadding = 0
+        Appearance.TilePadding = 4
         Tiles = <
           item
             Control = Theme3Gauge
             ColSpan = 1
             RowSpan = 1
-            Title = 'Windows 11 Light'
+            Title = 'Microsoft 365'
           end
           item
             Control = Theme3Card
@@ -836,7 +836,7 @@ object Form1: TForm1
             ColSpan = 1
             RowSpan = 1
           end>
-        ThemeName = 'Windows11 Modern Light'
+        ThemeName = 'Microsoft 365 Light'
         object Theme3Gauge: TTMSFNCWidgetGauge
           Left = 0
           Top = 0
@@ -861,7 +861,7 @@ object Form1: TForm1
               EndValue = 100.000000000000000000
               Kind = wbkBad
             end>
-          ThemeName = 'Windows11 Modern Light'
+          ThemeName = 'Microsoft 365 Light'
         end
         object Theme3Card: TTMSFNCWidgetKPICard
           Left = 0
@@ -898,7 +898,7 @@ object Form1: TForm1
             item
               Value = 48.000000000000000000
             end>
-          ThemeName = 'Windows11 Modern Light'
+          ThemeName = 'Microsoft 365 Light'
         end
         object Theme3Ring: TTMSFNCWidgetProgress
           Left = 0
@@ -910,7 +910,7 @@ object Form1: TForm1
           ValueFormat = '%.0f %%'
           CaptionOptions.Position = cpNone
           Border.Kind = gskNone
-          ThemeName = 'Windows11 Modern Light'
+          ThemeName = 'Microsoft 365 Light'
         end
         object Theme3Bullet: TTMSFNCWidgetBulletGraph
           Left = 0
@@ -938,7 +938,7 @@ object Form1: TForm1
               Kind = wbkGood
             end>
           Border.Kind = gskNone
-          ThemeName = 'Windows11 Modern Light'
+          ThemeName = 'Microsoft 365 Light'
         end
         object Theme3Spark: TTMSFNCWidgetSparkline
           Left = 0
@@ -982,7 +982,7 @@ object Form1: TForm1
               Value = 33.000000000000000000
             end>
           Border.Kind = gskNone
-          ThemeName = 'Windows11 Modern Light'
+          ThemeName = 'Microsoft 365 Light'
         end
         object Theme3Strip: TTMSFNCWidgetStatusStrip
           Left = 0
@@ -990,7 +990,7 @@ object Form1: TForm1
           Width = 240
           Height = 160
           TabOrder = 5
-          Caption = 'Uptime'
+          Caption = 'Up'
           Summary = 99.799999999999997158
           SummaryFormat = '%.1f %%'
           Items = <
@@ -1043,7 +1043,7 @@ object Form1: TForm1
               State = wssGood
             end>
           Stroke.Kind = gskNone
-          ThemeName = 'Windows11 Modern Light'
+          ThemeName = 'Microsoft 365 Light'
         end
       end
       object Theme4Board: TTMSFNCDashboardBoard
@@ -1057,13 +1057,13 @@ object Form1: TForm1
         Gap = 10
         Margin = 12
         Appearance.TileStroke.Kind = gskNone
-        Appearance.TilePadding = 0
+        Appearance.TilePadding = 4
         Tiles = <
           item
             Control = Theme4Gauge
             ColSpan = 1
             RowSpan = 1
-            Title = 'Material 3 Light'
+            Title = 'Material 3'
           end
           item
             Control = Theme4Card
@@ -1253,7 +1253,7 @@ object Form1: TForm1
           Width = 240
           Height = 160
           TabOrder = 5
-          Caption = 'Uptime'
+          Caption = 'Up'
           Summary = 99.799999999999997158
           SummaryFormat = '%.1f %%'
           Items = <
@@ -1320,7 +1320,7 @@ object Form1: TForm1
         Gap = 10
         Margin = 12
         Appearance.TileStroke.Kind = gskNone
-        Appearance.TilePadding = 0
+        Appearance.TilePadding = 4
         Tiles = <
           item
             Control = Theme5Gauge
@@ -1516,7 +1516,7 @@ object Form1: TForm1
           Width = 240
           Height = 160
           TabOrder = 5
-          Caption = 'Uptime'
+          Caption = 'Up'
           Summary = 99.799999999999997158
           SummaryFormat = '%.1f %%'
           Items = <
@@ -1583,7 +1583,7 @@ object Form1: TForm1
         Gap = 10
         Margin = 12
         Appearance.TileStroke.Kind = gskNone
-        Appearance.TilePadding = 0
+        Appearance.TilePadding = 4
         Tiles = <
           item
             Control = Theme6Gauge
@@ -1625,7 +1625,7 @@ object Form1: TForm1
             ColSpan = 1
             RowSpan = 1
           end>
-        ThemeName = 'High Contrast Black'
+        ThemeName = 'High Contrast'
         object Theme6Gauge: TTMSFNCWidgetGauge
           Left = 0
           Top = 0
@@ -1650,7 +1650,7 @@ object Form1: TForm1
               EndValue = 100.000000000000000000
               Kind = wbkBad
             end>
-          ThemeName = 'High Contrast Black'
+          ThemeName = 'High Contrast'
         end
         object Theme6Card: TTMSFNCWidgetKPICard
           Left = 0
@@ -1687,7 +1687,7 @@ object Form1: TForm1
             item
               Value = 48.000000000000000000
             end>
-          ThemeName = 'High Contrast Black'
+          ThemeName = 'High Contrast'
         end
         object Theme6Ring: TTMSFNCWidgetProgress
           Left = 0
@@ -1699,7 +1699,7 @@ object Form1: TForm1
           ValueFormat = '%.0f %%'
           CaptionOptions.Position = cpNone
           Border.Kind = gskNone
-          ThemeName = 'High Contrast Black'
+          ThemeName = 'High Contrast'
         end
         object Theme6Bullet: TTMSFNCWidgetBulletGraph
           Left = 0
@@ -1727,7 +1727,7 @@ object Form1: TForm1
               Kind = wbkGood
             end>
           Border.Kind = gskNone
-          ThemeName = 'High Contrast Black'
+          ThemeName = 'High Contrast'
         end
         object Theme6Spark: TTMSFNCWidgetSparkline
           Left = 0
@@ -1771,7 +1771,7 @@ object Form1: TForm1
               Value = 33.000000000000000000
             end>
           Border.Kind = gskNone
-          ThemeName = 'High Contrast Black'
+          ThemeName = 'High Contrast'
         end
         object Theme6Strip: TTMSFNCWidgetStatusStrip
           Left = 0
@@ -1779,7 +1779,7 @@ object Form1: TForm1
           Width = 240
           Height = 160
           TabOrder = 5
-          Caption = 'Uptime'
+          Caption = 'Up'
           Summary = 99.799999999999997158
           SummaryFormat = '%.1f %%'
           Items = <
@@ -1832,7 +1832,7 @@ object Form1: TForm1
               State = wssGood
             end>
           Stroke.Kind = gskNone
-          ThemeName = 'High Contrast Black'
+          ThemeName = 'High Contrast'
         end
       end
     end

@@ -330,8 +330,8 @@ object Form1: TForm1
         MinimumValue = 49.799999999999997158
         MaximumValue = 50.200000000000002842
         Value = 50.020000000000003126
-        ValueFormat = '%.2f'
-        GaugeValuesFormat = '%.1f'
+        ValueFormat = '0.00'
+        GaugeValuesFormat = '0.0'
         DivisionCount = 4
         DialText = 'Hz'
         Arc.StartAngle = 150
@@ -709,7 +709,7 @@ object Form1: TForm1
               Width = 240
               Height = 160
               TabOrder = 0
-              Appearance.ShowLast = True
+              Appearance.ShowLast = False
               Border.Kind = gskNone
             end
             object Site2Trend: TTMSFNCWidgetSparkline
@@ -718,7 +718,7 @@ object Form1: TForm1
               Width = 240
               Height = 160
               TabOrder = 1
-              Appearance.ShowLast = True
+              Appearance.ShowLast = False
               Border.Kind = gskNone
             end
             object Site3Trend: TTMSFNCWidgetSparkline
@@ -727,7 +727,7 @@ object Form1: TForm1
               Width = 240
               Height = 160
               TabOrder = 2
-              Appearance.ShowLast = True
+              Appearance.ShowLast = False
               Border.Kind = gskNone
             end
             object Site4Trend: TTMSFNCWidgetSparkline
@@ -736,7 +736,7 @@ object Form1: TForm1
               Width = 240
               Height = 160
               TabOrder = 3
-              Appearance.ShowLast = True
+              Appearance.ShowLast = False
               Border.Kind = gskNone
             end
             object Site5Trend: TTMSFNCWidgetSparkline
@@ -745,7 +745,7 @@ object Form1: TForm1
               Width = 240
               Height = 160
               TabOrder = 4
-              Appearance.ShowLast = True
+              Appearance.ShowLast = False
               Border.Kind = gskNone
             end
           end
@@ -1022,7 +1022,7 @@ object Form1: TForm1
           Top = 0
           Width = 100
           Height = 24
-          Hint = 'green runs, orange is reduced, red has stopped'
+          Hint = 'MW per unit, click one that is not green'
           TabOrder = 4
           Tiles = <
             item

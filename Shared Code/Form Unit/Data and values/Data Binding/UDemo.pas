@@ -77,12 +77,15 @@ type
     FPage: TDemoPage;
     FData: TDemoDataSet;
     FSource: TDataSource;
+    // the texts of the table, a row per record
+    FRows: array of array of string;
     // the edits are filled from the current row, not typed in
     FShowing: Boolean;
     procedure CreateData;
     procedure ConnectWidgets;
     procedure AddRow(const AMonth: string; AValue, ATarget: Double);
     procedure DataScrolled(DataSet: TDataSet);
+    procedure ReadRows;
     function RowHeight: Single;
     procedure SetNumber(const AField, AText: string);
   end;
@@ -112,7 +115,7 @@ begin
   FPage := TDemoPage.Create(Self, ThemeManager, CAccent);
   CreateData;
   ConnectWidgets;
-  DataScrolled(FData);
+  ReadRows;
 end;
 
 procedure TForm1.CreateData;
@@ -164,6 +167,32 @@ begin
   RedrawBox(DataBox);
 end;
 
+{ reads the rows once, after a change: a paint event must not move the data set }
+procedure TForm1.ReadRows;
+var
+  current, I: Integer;
+begin
+  current := FData.RecNo;
+  FData.AfterScroll := nil;
+  FData.DisableControls;
+  try
+    SetLength(FRows, FData.RecordCount);
+    for I := 0 to High(FRows) do
+    begin
+      FData.RecNo := I + 1;
+      SetLength(FRows[I], 3);
+      FRows[I][0] := FData.FieldByName('Month').AsString;
+      FRows[I][1] := FData.FieldByName('Value').AsString;
+      FRows[I][2] := FData.FieldByName('Target').AsString;
+    end;
+  finally
+    FData.RecNo := current;
+    FData.EnableControls;
+    FData.AfterScroll := {$IFDEF WEBLIB}@{$ENDIF}DataScrolled;
+  end;
+  DataScrolled(FData);
+end;
+
 function TForm1.RowHeight: Single;
 begin
   Result := DataBox.Height / CTableRows;
@@ -172,27 +201,14 @@ end;
 procedure TForm1.DataBoxPaint(Sender: TObject{$IFDEF FMX}; Canvas: TCanvas{$ENDIF});
 var
   g: TTMSFNCGraphics;
-  current, I: Integer;
+  I: Integer;
 begin
-  if not Assigned(FData) then
-    Exit;
   g := TTMSFNCGraphics.Create({$IFNDEF FMX}DataBox.{$ENDIF}Canvas);
-  // reading the rows moves the data set: the widgets and this table stay out of it
-  FData.DisableControls;
-  FData.AfterScroll := nil;
-  current := FData.RecNo;
   try
     DrawTableRow(g, DataBox.Width, RowHeight, 0, ['Month', 'Value', 'Target'], 'L2R1R1', False, gcNull);
-    for I := 1 to Min(FData.RecordCount, CTableRows - 1) do
-    begin
-      FData.RecNo := I;
-      DrawTableRow(g, DataBox.Width, RowHeight, I, [FData.FieldByName('Month').AsString,
-        FData.FieldByName('Value').AsString, FData.FieldByName('Target').AsString], 'L2R1R1', I = current, gcNull);
-    end;
+    for I := 0 to High(FRows) do
+      DrawTableRow(g, DataBox.Width, RowHeight, I + 1, FRows[I], 'L2R1R1', I + 1 = FData.RecNo, gcNull);
   finally
-    FData.RecNo := current;
-    FData.AfterScroll := {$IFDEF WEBLIB}@{$ENDIF}DataScrolled;
-    FData.EnableControls;
     g.Free;
   end;
 end;
@@ -215,7 +231,7 @@ begin
   FData.Edit;
   FData.FieldByName(AField).AsFloat := number;
   FData.Post;
-  RedrawBox(DataBox);
+  ReadRows;
 end;
 
 procedure TForm1.NumberEditChange(Sender: TObject);
@@ -245,7 +261,7 @@ procedure TForm1.AddButtonClick(Sender: TObject);
 begin
   if FData.RecordCount < Length(CMonths) then
     AddRow(CMonths[FData.RecordCount], 440 + Random(160), 400 + 20 * FData.RecordCount);
-  DataScrolled(FData);
+  ReadRows;
 end;
 
 procedure TForm1.ThemeButtonClick(Sender: TObject);

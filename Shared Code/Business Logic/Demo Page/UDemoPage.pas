@@ -75,9 +75,11 @@ type
   private
     FForm: TForm;
     FManager: TTMSFNCThemeManager;
+    FAccent: TTMSFNCGraphicsColor;
     FNoteColor: TTMSFNCGraphicsColor;
     FOnThemeChanged: TNotifyEvent;
     procedure ThemeChanged(Sender: TObject);
+    procedure RedrawPage;
     procedure BoardResize(Sender: TObject);
     procedure BoardAfterDrawTile(Sender: TObject; AGraphics: TTMSFNCGraphics; ARect: TRectF;
       ATile: TTMSFNCDashboardBoardTile);
@@ -94,6 +96,8 @@ type
     destructor Destroy; override;
     { gives every framework control on the form the colors of the theme again, after a Tag changed }
     procedure Paint;
+    procedure ShowTheme(const AName: string);
+    { from light to dark and back }
     procedure SwitchTheme;
     { makes the boards as high as their tiles, after tiles were moved, shown or hidden }
     procedure FitBoards;
@@ -139,7 +143,7 @@ const
 var
   I: Integer;
   row, cell: TRectF;
-  unit1, x, pad: Single;
+  unit1, x, pad, pill, middle: Single;
   align: TTMSFNCGraphicsTextAlign;
 begin
   row := RectF(0, ARow * ARowHeight, AWidth, (ARow + 1) * ARowHeight);
@@ -177,7 +181,9 @@ begin
       AGraphics.Stroke.Color := APillColor;
       AGraphics.Fill.Kind := gfkNone;
       cell.Right := cell.Left + AGraphics.CalculateTextWidth(ATexts[I]) + pad * 2;
-      AGraphics.DrawRoundRectangle(RectF(cell.Left, cell.Top + pad * 0.8, cell.Right, cell.Bottom - pad * 0.8), pad);
+      middle := (cell.Top + cell.Bottom) / 2;
+      pill := Min(ARowHeight * 0.6, AGraphics.CalculateTextHeight(ATexts[I]) * 1.4) / 2;
+      AGraphics.DrawRoundRectangle(RectF(cell.Left, middle - pill, cell.Right, middle + pill), pill);
       align := gtaCenter;
     end;
     AGraphics.DrawText(cell, ATexts[I], False, align, gtaCenter);
@@ -524,7 +530,8 @@ begin
   inherited Create(AForm);
   FForm := AForm;
   FManager := AManager;
-  TTMSFNCTheme.SetThemeAccent(CLightTheme, MakeGraphicsColor(Byte(AAccent shr 16), Byte(AAccent shr 8), Byte(AAccent)));
+  FAccent := MakeGraphicsColor(Byte(AAccent shr 16), Byte(AAccent shr 8), Byte(AAccent));
+  TTMSFNCTheme.SetThemeAccent(CLightTheme, FAccent);
   for I := 0 to FForm.ComponentCount - 1 do
   begin
     if Assigned(BoardAt(I, False)) then
@@ -549,9 +556,27 @@ end;
 
 procedure TDemoPage.ThemeChanged(Sender: TObject);
 begin
+  // the theme manager also reports when it goes with the form
+  if csDestroying in FForm.ComponentState then
+    Exit;
   Paint;
   if Assigned(FOnThemeChanged) then
     FOnThemeChanged(Self);
+  RedrawPage;
+end;
+
+{ what is drawn by code, the tables and the notes of the tiles, takes the new colors too }
+procedure TDemoPage.RedrawPage;
+var
+  I: Integer;
+begin
+  for I := 0 to FForm.ComponentCount - 1 do
+  begin
+    if FForm.Components[I] is TPaintBox then
+      RedrawBox(TPaintBox(FForm.Components[I]));
+    if Assigned(BoardAt(I, False)) then
+      BoardAt(I, False).Invalidate;
+  end;
 end;
 
 procedure TDemoPage.Paint;
@@ -627,12 +652,22 @@ begin
       PaintBar(TDemoBar(FForm.Components[I]));
 end;
 
+procedure TDemoPage.ShowTheme(const AName: string);
+begin
+  FManager.Theme := AName;
+  // the two modes of a theme share one accent: a lighter one stands out on a dark page
+  if AName = CDarkTheme then
+    TTMSFNCTheme.SetThemeAccent(CLightTheme, TTMSFNCGraphics.MixColor(FAccent, gcWhite, 40))
+  else
+    TTMSFNCTheme.SetThemeAccent(CLightTheme, FAccent);
+end;
+
 procedure TDemoPage.SwitchTheme;
 begin
   if FManager.Theme = CDarkTheme then
-    FManager.Theme := CLightTheme
+    ShowTheme(CLightTheme)
   else
-    FManager.Theme := CDarkTheme;
+    ShowTheme(CDarkTheme);
 end;
 
 procedure TDemoPage.Select(const AButtons: array of TDemoBar; ASelected: TDemoBar);
@@ -663,8 +698,15 @@ var
   I: Integer;
 begin
   for I := 0 to FForm.ComponentCount - 1 do
+  begin
     if Assigned(BoardAt(I, True)) then
       FitHeight(BoardAt(I, True));
+    {$IFDEF WEBLIB}
+    // a board is as wide as its scroll box: only the height scrolls
+    if FForm.Components[I] is TDemoScroll then
+      TJSHTMLElement(TDemoScroll(FForm.Components[I]).ElementHandle).style.setProperty('overflow-x', 'hidden');
+    {$ENDIF}
+  end;
 end;
 
 { a new width can start or end a breakpoint: the board lays the tiles out for it before it is fitted }

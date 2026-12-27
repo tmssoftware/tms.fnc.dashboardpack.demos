@@ -93,6 +93,9 @@ uses
 
 function SitePower(ASite, AHour: Integer): Double;
 begin
+  // the last hour is the power of now
+  if AHour = 23 then
+    Exit(Round(CSites[ASite].Power));
   Result := CSites[ASite].Power * (0.8 + 0.2 * Sin((AHour + ASite * 5) / 3.6) + 0.06 * Sin(AHour * 1.9 + ASite));
 end;
 

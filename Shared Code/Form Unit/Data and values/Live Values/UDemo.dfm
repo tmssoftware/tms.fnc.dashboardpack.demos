@@ -188,6 +188,7 @@ object Form1: TForm1
         Height = 160
         Hint = 'animated'
         TabOrder = 1
+        ValueFormat = '0'
         Bands.Items = <
           item
             StartValue = 0.000000000000000000

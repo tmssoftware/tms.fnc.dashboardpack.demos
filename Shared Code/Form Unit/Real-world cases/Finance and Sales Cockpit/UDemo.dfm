@@ -607,6 +607,7 @@ object Form1: TForm1
         PreviousValue = 0.000000000000000000
         Formatting.Decimals = 2
         Formatting.Prefix = #8364' '
+        Formatting.Suffix = 'M'
         DeltaCaption = 'vs last year'
         AddToHistory = False
         Stroke.Kind = gskNone
@@ -637,6 +638,7 @@ object Form1: TForm1
         PreviousValue = 0.000000000000000000
         Formatting.Decimals = 2
         Formatting.Prefix = #8364' '
+        Formatting.Suffix = 'M'
         HigherIsBetter = False
         DeltaCaption = 'vs last year'
         AddToHistory = False
@@ -667,6 +669,7 @@ object Form1: TForm1
         PreviousValue = 0.000000000000000000
         Formatting.Decimals = 0
         Formatting.Prefix = #8364' '
+        Formatting.Suffix = 'k'
         HigherIsBetter = False
         DeltaCaption = 'vs last year'
         AddToHistory = False
@@ -973,7 +976,7 @@ object Form1: TForm1
         Width = 240
         Height = 160
         TabOrder = 2
-        ValueFormat = '%.0f'
+        ValueFormat = '0'
         DialText = '% used'
         Arc.StartAngle = 180
         Arc.StopAngle = 360
@@ -1277,6 +1280,7 @@ object Form1: TForm1
         PreviousValue = 0.000000000000000000
         Formatting.Decimals = 2
         Formatting.Prefix = #8364' '
+        Formatting.Suffix = 'M'
         DeltaCaption = 'vs last year'
         AddToHistory = False
         Stroke.Kind = gskNone
