@@ -214,6 +214,7 @@ object Form1: TForm1
       Top = 10
       Width = 180
       Height = 52
+      Tag = 2
       BorderStyle = bsNone
       ShowCaption = False
       TabOrder = 0
@@ -279,6 +280,7 @@ object Form1: TForm1
       Top = 10
       Width = 130
       Height = 52
+      Tag = 2
       BorderStyle = bsNone
       ShowCaption = False
       TabOrder = 1
@@ -347,6 +349,7 @@ object Form1: TForm1
       Top = 10
       Width = 130
       Height = 52
+      Tag = 2
       BorderStyle = bsNone
       ShowCaption = False
       TabOrder = 2
@@ -412,6 +415,7 @@ object Form1: TForm1
       Top = 10
       Width = 180
       Height = 52
+      Tag = 2
       BorderStyle = bsNone
       ShowCaption = False
       TabOrder = 3

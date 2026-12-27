@@ -371,6 +371,7 @@ object Form1: TForm1
         Hint = '5 h 10 min left'
         TabOrder = 2
         Kind = lgkTank
+        Look = lkClassic
         Orientation = wsoHorizontal
         Value = 64.000000000000000000
         Formatting.Suffix = ' %'
@@ -572,6 +573,7 @@ object Form1: TForm1
     Top = 57
     Width = 1280
     Height = 703
+    Tag = 2
     Visible = False
     BorderStyle = bsNone
     ShowCaption = False
@@ -809,6 +811,7 @@ object Form1: TForm1
         Top = 0
         Width = 270
         Height = 60
+        Tag = 2
         BorderStyle = bsNone
         ShowCaption = False
         TabOrder = 0
@@ -990,6 +993,7 @@ object Form1: TForm1
           Width = 240
           Height = 160
           TabOrder = 3
+          Look = lkClassic
           Value = 78.000000000000000000
           Formatting.Suffix = ' '#176'C'
           Formatting.Decimals = 0

@@ -13,7 +13,7 @@ uses
   {$IFDEF VCL}
   System.SysUtils, System.Types, System.Classes, System.Math, Vcl.Controls, Vcl.Forms, Vcl.Graphics, Vcl.StdCtrls,
   Vcl.ExtCtrls, Vcl.ComCtrls, VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes,
-  VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCDashboardBoard,
+  VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCDashboardBoard, VCL.TMSFNCLooks,
   VCL.TMSFNCWidgetArrow, VCL.TMSFNCWidgetBulletGraph, VCL.TMSFNCWidgetDistributionIndicator, VCL.TMSFNCWidgetGauge,
   VCL.TMSFNCWidgetGraphicsTypes, VCL.TMSFNCWidgetKPICard, VCL.TMSFNCWidgetLinearGauge, VCL.TMSFNCWidgetMatrixLabel,
   VCL.TMSFNCWidgetProgress, VCL.TMSFNCWidgetSparkline, VCL.TMSFNCWidgetStatusLight, VCL.TMSFNCWidgetStatusStrip,
@@ -24,7 +24,7 @@ uses
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Math, FMX.Types, FMX.Controls, FMX.Forms,
   FMX.Graphics, FMX.Objects, FMX.Layouts, FMX.StdCtrls, FMX.Controls.Presentation, FMX.Edit, FMX.TMSFNCTypes,
   FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCCustomComponent,
-  FMX.TMSFNCTheme, FMX.TMSFNCDashboardBoard, FMX.TMSFNCWidgetArrow, FMX.TMSFNCWidgetBulletGraph,
+  FMX.TMSFNCTheme, FMX.TMSFNCDashboardBoard, FMX.TMSFNCLooks, FMX.TMSFNCWidgetArrow, FMX.TMSFNCWidgetBulletGraph,
   FMX.TMSFNCWidgetDistributionIndicator, FMX.TMSFNCWidgetGauge, FMX.TMSFNCWidgetGraphicsTypes,
   FMX.TMSFNCWidgetKPICard, FMX.TMSFNCWidgetLinearGauge, FMX.TMSFNCWidgetMatrixLabel, FMX.TMSFNCWidgetProgress,
   FMX.TMSFNCWidgetSparkline, FMX.TMSFNCWidgetStatusLight, FMX.TMSFNCWidgetStatusStrip, FMX.TMSFNCWidgetBandsEditor,
@@ -34,11 +34,11 @@ uses
   SysUtils, Types, Classes, Math, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
   WEBLib.ComCtrls, WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
   WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCTheme, WEBLib.TMSFNCDashboardBoard,
-  WEBLib.TMSFNCWidgetArrow, WEBLib.TMSFNCWidgetBulletGraph, WEBLib.TMSFNCWidgetDistributionIndicator,
-  WEBLib.TMSFNCWidgetGauge, WEBLib.TMSFNCWidgetGraphicsTypes, WEBLib.TMSFNCWidgetKPICard,
-  WEBLib.TMSFNCWidgetLinearGauge, WEBLib.TMSFNCWidgetMatrixLabel, WEBLib.TMSFNCWidgetProgress,
-  WEBLib.TMSFNCWidgetSparkline, WEBLib.TMSFNCWidgetStatusLight, WEBLib.TMSFNCWidgetStatusStrip,
-  WEBLib.TMSFNCWidgetBandsEditor,
+  WEBLib.TMSFNCLooks, WEBLib.TMSFNCWidgetArrow, WEBLib.TMSFNCWidgetBulletGraph,
+  WEBLib.TMSFNCWidgetDistributionIndicator, WEBLib.TMSFNCWidgetGauge, WEBLib.TMSFNCWidgetGraphicsTypes,
+  WEBLib.TMSFNCWidgetKPICard, WEBLib.TMSFNCWidgetLinearGauge, WEBLib.TMSFNCWidgetMatrixLabel,
+  WEBLib.TMSFNCWidgetProgress, WEBLib.TMSFNCWidgetSparkline, WEBLib.TMSFNCWidgetStatusLight,
+  WEBLib.TMSFNCWidgetStatusStrip, WEBLib.TMSFNCWidgetBandsEditor,
   {$ENDIF}
   UDemoPage, UEnergyData;
 

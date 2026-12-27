@@ -13,7 +13,7 @@ uses
   {$IFDEF VCL}
   System.SysUtils, System.Types, System.Classes, System.Math, Vcl.Controls, Vcl.Forms, Vcl.Graphics, Vcl.StdCtrls,
   Vcl.ExtCtrls, Vcl.ComCtrls, VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes,
-  VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCDashboardBoard,
+  VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCDashboardBoard, VCL.TMSFNCLooks,
   VCL.TMSFNCWidgetArrow, VCL.TMSFNCWidgetBulletGraph, VCL.TMSFNCWidgetGauge, VCL.TMSFNCWidgetGraphicsTypes,
   VCL.TMSFNCWidgetLinearGauge, VCL.TMSFNCWidgetSetPoint, VCL.TMSFNCWidgetProgress,
   {$ENDIF}
@@ -22,15 +22,16 @@ uses
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Math, FMX.Types, FMX.Controls, FMX.Forms,
   FMX.Graphics, FMX.Objects, FMX.Layouts, FMX.StdCtrls, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCUtils,
   FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme,
-  FMX.TMSFNCDashboardBoard, FMX.TMSFNCWidgetArrow, FMX.TMSFNCWidgetBulletGraph, FMX.TMSFNCWidgetGauge,
-  FMX.TMSFNCWidgetGraphicsTypes, FMX.TMSFNCWidgetLinearGauge, FMX.TMSFNCWidgetSetPoint, FMX.TMSFNCWidgetProgress,
+  FMX.TMSFNCDashboardBoard, FMX.TMSFNCLooks, FMX.TMSFNCWidgetArrow, FMX.TMSFNCWidgetBulletGraph,
+  FMX.TMSFNCWidgetGauge, FMX.TMSFNCWidgetGraphicsTypes, FMX.TMSFNCWidgetLinearGauge, FMX.TMSFNCWidgetSetPoint,
+  FMX.TMSFNCWidgetProgress,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
   SysUtils, Types, Classes, Math, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
   WEBLib.ComCtrls, WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
   WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCTheme, WEBLib.TMSFNCDashboardBoard,
-  WEBLib.TMSFNCWidgetArrow, WEBLib.TMSFNCWidgetBulletGraph, WEBLib.TMSFNCWidgetGauge,
+  WEBLib.TMSFNCLooks, WEBLib.TMSFNCWidgetArrow, WEBLib.TMSFNCWidgetBulletGraph, WEBLib.TMSFNCWidgetGauge,
   WEBLib.TMSFNCWidgetGraphicsTypes, WEBLib.TMSFNCWidgetLinearGauge, WEBLib.TMSFNCWidgetSetPoint,
   WEBLib.TMSFNCWidgetProgress,
   {$ENDIF}

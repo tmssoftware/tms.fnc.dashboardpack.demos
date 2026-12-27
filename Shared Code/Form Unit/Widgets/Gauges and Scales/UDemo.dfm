@@ -351,6 +351,7 @@ object Form1: TForm1
         Height = 160
         Hint = 'thermometer'
         TabOrder = 4
+        Look = lkClassic
         Value = 62.000000000000000000
         Bands.Items = <
           item
@@ -379,6 +380,7 @@ object Form1: TForm1
         Hint = 'tank'
         TabOrder = 5
         Kind = lgkTank
+        Look = lkClassic
         Value = 62.000000000000000000
         Border.Kind = gskNone
         ValueAnimation.Active = True

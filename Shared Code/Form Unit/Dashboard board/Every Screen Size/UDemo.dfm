@@ -2,7 +2,7 @@ object Form1: TForm1
   Left = 0
   Top = 0
   Caption = 'TMS FNC Dashboard Pack - Every Screen Size'
-  ClientHeight = 790
+  ClientHeight = 800
   ClientWidth = 1280
   Color = clWindow
   Font.Charset = DEFAULT_CHARSET
@@ -140,6 +140,7 @@ object Form1: TForm1
       Top = 0
       Width = 120
       Height = 50
+      Tag = 2
       BorderStyle = bsNone
       ShowCaption = False
       TabOrder = 0
@@ -198,6 +199,7 @@ object Form1: TForm1
       Top = 0
       Width = 120
       Height = 50
+      Tag = 2
       BorderStyle = bsNone
       ShowCaption = False
       TabOrder = 1
@@ -279,6 +281,7 @@ object Form1: TForm1
     Top = 94
     Width = 234
     Height = 590
+    Tag = 2
     BorderStyle = bsNone
     ShowCaption = False
     TabOrder = 4
@@ -329,7 +332,7 @@ object Form1: TForm1
           Height = 540
           TabOrder = 0
           Columns = 4
-          RowHeight = 136
+          RowHeight = 170
           Margin = 10
           Gap = 10
           Breakpoints = <
@@ -454,7 +457,7 @@ object Form1: TForm1
             TabOrder = 2
             Value = 72.000000000000000000
             ValueFormat = '%.0f %%'
-            CaptionOptions.Text = 'of target'
+            CaptionOptions.Position = cpNone
             Border.Kind = gskNone
           end
           object SmallStrip: TTMSFNCWidgetStatusStrip
@@ -556,6 +559,7 @@ object Form1: TForm1
     Top = 94
     Width = 384
     Height = 590
+    Tag = 2
     BorderStyle = bsNone
     ShowCaption = False
     TabOrder = 5
@@ -606,7 +610,7 @@ object Form1: TForm1
           Height = 540
           TabOrder = 0
           Columns = 4
-          RowHeight = 136
+          RowHeight = 170
           Margin = 10
           Gap = 10
           Breakpoints = <
@@ -731,7 +735,7 @@ object Form1: TForm1
             TabOrder = 2
             Value = 72.000000000000000000
             ValueFormat = '%.0f %%'
-            CaptionOptions.Text = 'of target'
+            CaptionOptions.Position = cpNone
             Border.Kind = gskNone
           end
           object MediumStrip: TTMSFNCWidgetStatusStrip
@@ -833,6 +837,7 @@ object Form1: TForm1
     Top = 94
     Width = 594
     Height = 590
+    Tag = 2
     BorderStyle = bsNone
     ShowCaption = False
     TabOrder = 6
@@ -883,7 +888,7 @@ object Form1: TForm1
           Height = 540
           TabOrder = 0
           Columns = 4
-          RowHeight = 136
+          RowHeight = 170
           Margin = 10
           Gap = 10
           Breakpoints = <
@@ -1008,7 +1013,7 @@ object Form1: TForm1
             TabOrder = 2
             Value = 72.000000000000000000
             ValueFormat = '%.0f %%'
-            CaptionOptions.Text = 'of target'
+            CaptionOptions.Position = cpNone
             Border.Kind = gskNone
           end
           object WideStrip: TTMSFNCWidgetStatusStrip
@@ -1102,6 +1107,6 @@ object Form1: TForm1
   object ThemeManager: TTMSFNCThemeManager
     Theme = 'Fluent Light'
     Left = 40
-    Top = 730
+    Top = 740
   end
 end

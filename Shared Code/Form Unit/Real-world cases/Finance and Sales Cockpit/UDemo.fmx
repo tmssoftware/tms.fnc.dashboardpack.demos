@@ -207,6 +207,7 @@ object Form1: TForm1
       Size.Width = 180.000000000000000000
       Size.Height = 52.000000000000000000
       Size.PlatformDefault = False
+      Tag = 2
       TabOrder = 0
       object PeriodLabel: TLabel
         Align = Top
@@ -250,6 +251,7 @@ object Form1: TForm1
       Size.Width = 130.000000000000000000
       Size.Height = 52.000000000000000000
       Size.PlatformDefault = False
+      Tag = 2
       TabOrder = 1
       object RegionLabel: TLabel
         Align = Top
@@ -296,6 +298,7 @@ object Form1: TForm1
       Size.Width = 130.000000000000000000
       Size.Height = 52.000000000000000000
       Size.PlatformDefault = False
+      Tag = 2
       TabOrder = 2
       object ProductLabel: TLabel
         Align = Top
@@ -339,6 +342,7 @@ object Form1: TForm1
       Size.Width = 180.000000000000000000
       Size.Height = 52.000000000000000000
       Size.PlatformDefault = False
+      Tag = 2
       TabOrder = 3
       object CompareLabel: TLabel
         Align = Top

@@ -107,6 +107,7 @@ object Form1: TForm1
       Top = 14
       Width = 230
       Height = 56
+      Tag = 2
       BorderStyle = bsNone
       ShowCaption = False
       TabOrder = 0

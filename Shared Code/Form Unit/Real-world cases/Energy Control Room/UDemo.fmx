@@ -364,6 +364,7 @@ object Form1: TForm1
         Hint = '5 h 10 min left'
         TabOrder = 2
         Kind = lgkTank
+        Look = lkClassic
         Orientation = wsoHorizontal
         Value = 64.000000000000000000
         Formatting.Suffix = ' %'
@@ -570,6 +571,7 @@ object Form1: TForm1
     Size.Width = 1280.000000000000000000
     Size.Height = 703.000000000000000000
     Size.PlatformDefault = False
+    Tag = 2
     Visible = False
     TabOrder = 3
     object SitesSide: TRectangle
@@ -786,6 +788,7 @@ object Form1: TForm1
         Size.Width = 270.000000000000000000
         Size.Height = 60.000000000000000000
         Size.PlatformDefault = False
+        Tag = 2
         TabOrder = 2
         object AlarmsButton: TButton
           Align = Left
@@ -959,6 +962,7 @@ object Form1: TForm1
           Size.Height = 160.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 3
+          Look = lkClassic
           Value = 78.000000000000000000
           Formatting.Suffix = ' '#176'C'
           Formatting.Decimals = 0

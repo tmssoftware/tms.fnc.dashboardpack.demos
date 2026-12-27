@@ -34,8 +34,8 @@ const
        'With a unit:DialText=km/h'),
     (Group: ''; Control: 'LinearGauge'; Title: 'Linear gauge';
      About: 'A value on a straight scale: a thermometer, a tank or a column, upright or lying down.';
-     Examples: 'Thermometer:Kind=lgkThermometer|Tank:Kind=lgkTank|Column:Kind=lgkColumn|' +
-       'Lying down:Kind=lgkColumn;Orientation=wsoHorizontal|Fine scale:TickCount=10'),
+     Examples: 'Thermometer:Look=lkClassic;Kind=lgkThermometer|Tank:Look=lkClassic;Kind=lgkTank|' +
+       'Column:Look=lkClassic;Kind=lgkColumn|Lying down:Orientation=wsoHorizontal|Fine scale:TickCount=10'),
     (Group: ''; Control: 'BulletGraph'; Title: 'Bullet graph';
      About: 'A value against its target in little room, with the ranges behind it.';
      Examples: 'Lying down:Orientation=wsoHorizontal|Upright:Orientation=wsoVertical|Target 60:Target=60|' +

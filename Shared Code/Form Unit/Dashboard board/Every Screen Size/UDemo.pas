@@ -113,15 +113,11 @@ end;
 { the caption says how many columns the board shows at its width }
 procedure TForm1.ShowBoard(ABoard: TTMSFNCDashboardBoard; ALabel: TLabel; const AName: string);
 var
-  point: TTMSFNCDashboardBoardBreakpoint;
   columns: Integer;
 begin
   ABoard.ArrangeTiles;
   FitHeight(ABoard);
-  point := ABoard.Breakpoints.BreakpointAt(ABoard.Width);
-  columns := ABoard.Columns;
-  if Assigned(point) then
-    columns := point.Columns;
+  columns := ABoard.ActiveColumns;
   if columns = 1 then
     SetText(ALabel, Format('%s, 1 column', [AName]))
   else
