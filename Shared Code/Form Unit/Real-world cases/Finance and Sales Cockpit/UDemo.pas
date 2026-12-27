@@ -361,13 +361,13 @@ begin
   begin
     budget := budget + CBudget[I];
     actual := actual + Spending(I, 0, CLastMonth);
-    Bullet(I).Maximum := 140;
+    Bullet(I).Maximum := 160;
     Bullet(I).Target := 100;
     Bullet(I).Value := 100 * Spending(I, Filter.FirstMonth, Filter.LastMonth) / (CBudget[I] * PeriodShare);
     Bullet(I).Bands.Items.Clear;
     Bullet(I).Bands.Add(0, 100, wbkGood);
     Bullet(I).Bands.Add(100, 105, wbkWarning);
-    Bullet(I).Bands.Add(105, 140, wbkBad);
+    Bullet(I).Bands.Add(105, 160, wbkBad);
   end;
   // the whole year, whatever the period: nine of the twelve months are over
   YearBudget.Value := 100 * actual / (budget * 12 / (CLastMonth + 1));

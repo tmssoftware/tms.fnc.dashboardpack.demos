@@ -133,7 +133,7 @@ begin
   ShowBoard(SmallBoard, SmallLabel, 'Small');
 end;
 
-{ a breakpoint holds the largest width it is for, so one less than the width the next one starts at }
+{ a breakpoint is for every width below its MaxWidth }
 procedure TForm1.WidthEditChange(Sender: TObject);
 var
   two, four: Integer;

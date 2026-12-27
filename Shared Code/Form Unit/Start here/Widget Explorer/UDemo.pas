@@ -612,11 +612,17 @@ begin
 end;
 
 function TForm1.Current(const APath: string): string;
+var
+  g: TTMSFNCWidgetGauge;
 begin
-  if FChanges.IndexOfName(APath) >= 0 then
-    Result := FChanges.Values[APath]
-  else
-    Result := SettingText(Widget, APath);
+  Result := SettingText(Widget, APath);
+  if not (Widget is TTMSFNCWidgetGauge) or (FChanges.IndexOfName(APath) < 0) then
+    Exit;
+  g := TTMSFNCWidgetGauge(Widget);
+  Result := FChanges.Values[APath];
+  // the range of a logarithmic scale is in powers of ten
+  if not g.Logarithmic then
+    Result := NumberText(Max(g.MinimumValue, Min(g.MaximumValue, TextNumber(Result))));
 end;
 
 { the Value of a sparkline adds a point to it: not something to try values with }
@@ -670,6 +676,9 @@ begin
   if FShowing or not Assigned(FPage) then
     Exit;
   w := Widget;
+  // a smaller range can move the value too: Reset brings it back
+  if ((Sender = MinimumBar) or (Sender = MaximumBar)) and (ValuePath <> '') then
+    Remember(ValuePath);
   if Sender = ValueBar then
     Change(ValuePath, NumberText(Round(TrackValue(ValueBar))))
   else if Sender = MinimumBar then
