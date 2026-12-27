@@ -161,7 +161,7 @@ begin
   finally
     FShowing := False;
   end;
-  DataBox.{$IFDEF FMX}Repaint{$ELSE}Invalidate{$ENDIF};
+  RedrawBox(DataBox);
 end;
 
 function TForm1.RowHeight: Single;
@@ -215,7 +215,7 @@ begin
   FData.Edit;
   FData.FieldByName(AField).AsFloat := number;
   FData.Post;
-  DataBox.{$IFDEF FMX}Repaint{$ELSE}Invalidate{$ENDIF};
+  RedrawBox(DataBox);
 end;
 
 procedure TForm1.NumberEditChange(Sender: TObject);

@@ -112,6 +112,7 @@ procedure DrawTableRow(AGraphics: TTMSFNCGraphics; AWidth, ARowHeight: Single; A
 procedure FitHeight(ABoard: TTMSFNCDashboardBoard);
 procedure SetText(ALabel: TLabel; const AValue: string); overload;
 procedure SetText(AButton: TButton; const AValue: string); overload;
+procedure RedrawBox(ABox: TPaintBox);
 function IsChecked(ACheck: TCheckBox): Boolean;
 procedure SetChecked(ACheck: TCheckBox; AValue: Boolean);
 function TrackValue(ATrack: TTrackBar): Double;
@@ -218,6 +219,11 @@ begin
   {$ELSE}
   AButton.Caption := AValue;
   {$ENDIF}
+end;
+
+procedure RedrawBox(ABox: TPaintBox);
+begin
+  ABox.{$IFDEF FMX}Repaint{$ELSE}Invalidate{$ENDIF};
 end;
 
 function IsChecked(ACheck: TCheckBox): Boolean;

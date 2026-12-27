@@ -1,4 +1,4 @@
-unit UWidgetCatalog;
+﻿unit UWidgetCatalog;
 
 { TMS FNC Dashboard Pack demos - the widgets of the Widget Explorer and their settings
 
@@ -46,7 +46,7 @@ const
        'CircleOptions.EndAngle=360|Thick ring:CircleOptions.Thickness=24|Degrees:Formatting.Suffix= °'),
     (Group: ''; Control: 'Arrow'; Title: 'Arrow';
      About: 'An arrow that points up for a high value and down for a low one.';
-     Examples: 'Up:Value=100|Level:Value=0|Down:Value=-100|Wide:ArrowOptions.Width=60|Degrees:Formatting.Suffix= °'),
+     Examples: 'Highest:Value=90|Zero:Value=0|Lowest:Value=-90|Wide:ArrowOptions.Width=60|Degrees:Formatting.Suffix= °'),
     (Group: 'Progress'; Control: 'Progress'; Title: 'Progress';
      About: 'A ring that fills up to the value, with a text in the middle.';
      Examples: 'Thin ring:CircleOptions.Thickness=8|Thick ring:CircleOptions.Thickness=40|' +

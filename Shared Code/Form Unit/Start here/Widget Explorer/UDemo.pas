@@ -315,7 +315,7 @@ begin
     end;
   end;
   SetLength(FRows, n);
-  WidgetBox.{$IFDEF FMX}Repaint{$ELSE}Invalidate{$ENDIF};
+  RedrawBox(WidgetBox);
 end;
 
 procedure TForm1.FindEditChange(Sender: TObject);
@@ -386,7 +386,7 @@ begin
   else
     BoardResize(Self);
   ShowSettings;
-  WidgetBox.{$IFDEF FMX}Repaint{$ELSE}Invalidate{$ENDIF};
+  RedrawBox(WidgetBox);
 end;
 
 procedure TForm1.ShowView(AButton: TDemoBar);

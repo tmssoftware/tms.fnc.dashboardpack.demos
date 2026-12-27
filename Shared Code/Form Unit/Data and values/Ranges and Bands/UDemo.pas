@@ -100,7 +100,7 @@ begin
   Linear.Bands.Assign(Dial.Bands);
   Bullet.Bands.Assign(Dial.Bands);
   Light.Bands.Assign(Dial.Bands);
-  BandsBox.{$IFDEF FMX}Repaint{$ELSE}Invalidate{$ENDIF};
+  RedrawBox(BandsBox);
   ValueBarChange(Self);
 end;
 

@@ -1,0 +1,1336 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Dashboard Pack - Finance and Sales Cockpit'
+  ClientHeight = 760
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleLabel: TLabel
+      Align = Left
+      Margins.Left = 20.000000000000000000
+      Position.X = 20.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      TextSettings.Font.Size = 17.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Results 2026'
+      WordWrap = False
+    end
+    object PageSwitch: TLayout
+      Align = Left
+      Margins.Left = 16.000000000000000000
+      Position.X = 150.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 294.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object PageCompanyButton: TRectangle
+        Align = Left
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 84.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 4
+        Stroke.Kind = None
+        OnClick = PageButtonClick
+        object PageCompanyButtonText: TLabel
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 84.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Company'
+          WordWrap = False
+        end
+      end
+      object PageBudgetButton: TRectangle
+        Align = Left
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 84.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 70.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 3
+        Stroke.Kind = None
+        OnClick = PageButtonClick
+        object PageBudgetButtonText: TLabel
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 70.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Budget'
+          WordWrap = False
+        end
+      end
+      object PageRegionButton: TRectangle
+        Align = Left
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 154.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 70.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 3
+        Stroke.Kind = None
+        OnClick = PageButtonClick
+        object PageRegionButtonText: TLabel
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 70.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Region'
+          WordWrap = False
+        end
+      end
+      object PageOrdersButton: TRectangle
+        Align = Left
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 224.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 70.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 3
+        Stroke.Kind = None
+        OnClick = PageButtonClick
+        object PageOrdersButtonText: TLabel
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 70.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Orders'
+          WordWrap = False
+        end
+      end
+    end
+    object HeaderTools: TLayout
+      Align = Right
+      Position.X = 1152.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 128.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      object ThemeButton: TButton
+        Align = Right
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 20.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 96.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family, Style, FontColor]
+        Text = 'Light / dark'
+        OnClick = ThemeButtonClick
+      end
+    end
+  end
+  object HeaderLine: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Kind = None
+  end
+  object FilterBar: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 70.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 2
+    Stroke.Kind = None
+    object PeriodFilter: TLayout
+      Align = Left
+      Margins.Left = 20.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Bottom = 8.000000000000000000
+      Position.X = 20.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 180.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      object PeriodLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 180.000000000000000000
+        Size.Height = 18.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family]
+        Text = 'Period'
+        WordWrap = False
+      end
+      object PeriodCombo: TComboBox
+        Align = Top
+        Margins.Top = 3.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 21.000000000000000000
+        Size.Width = 180.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Items.Strings = (
+          'January to September'
+          'First quarter'
+          'Second quarter'
+          'Third quarter')
+        ItemIndex = 0
+        OnChange = FilterComboChange
+      end
+    end
+    object RegionFilter: TLayout
+      Align = Left
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Bottom = 8.000000000000000000
+      Position.X = 212.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object RegionLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 130.000000000000000000
+        Size.Height = 18.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family]
+        Text = 'Region'
+        WordWrap = False
+      end
+      object RegionCombo: TComboBox
+        Align = Top
+        Margins.Top = 3.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 21.000000000000000000
+        Size.Width = 130.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Items.Strings = (
+          'All regions'
+          'Benelux'
+          'Germany'
+          'France'
+          'Nordics'
+          'Iberia'
+          'Other')
+        ItemIndex = 0
+        OnChange = FilterComboChange
+      end
+    end
+    object ProductFilter: TLayout
+      Align = Left
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Bottom = 8.000000000000000000
+      Position.X = 354.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      object ProductLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 130.000000000000000000
+        Size.Height = 18.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family]
+        Text = 'Product group'
+        WordWrap = False
+      end
+      object ProductCombo: TComboBox
+        Align = Top
+        Margins.Top = 3.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 21.000000000000000000
+        Size.Width = 130.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Items.Strings = (
+          'All products'
+          'Software'
+          'Hardware'
+          'Service')
+        ItemIndex = 0
+        OnChange = FilterComboChange
+      end
+    end
+    object CompareFilter: TLayout
+      Align = Left
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Bottom = 8.000000000000000000
+      Position.X = 496.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 180.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      object CompareLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 180.000000000000000000
+        Size.Height = 18.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family]
+        Text = 'Compare with'
+        WordWrap = False
+      end
+      object CompareCombo: TComboBox
+        Align = Top
+        Margins.Top = 3.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 21.000000000000000000
+        Size.Width = 180.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Items.Strings = (
+          'Same period last year'
+          'Plan: last year + 5 %')
+        ItemIndex = 0
+        OnChange = FilterComboChange
+      end
+    end
+    object ClearButton: TButton
+      Align = Left
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 28.000000000000000000
+      Margins.Bottom = 10.000000000000000000
+      Position.X = 688.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 110.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      TextSettings.Font.Size = 12.000000000000000000
+      StyledSettings = [Family, Style, FontColor]
+      Text = 'Clear filters'
+      OnClick = ClearButtonClick
+    end
+    object CountLabel: TLabel
+      Align = Right
+      Margins.Top = 28.000000000000000000
+      Margins.Right = 20.000000000000000000
+      Margins.Bottom = 10.000000000000000000
+      Position.X = 1010.000000000000000000
+      Position.Y = 28.000000000000000000
+      Size.Width = 250.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      TabOrder = 5
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.HorzAlign = Trailing
+      StyledSettings = [Family]
+      Text = ''
+      WordWrap = False
+    end
+  end
+  object CompanyScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 127.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 633.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    object CompanyBoard: TTMSFNCDashboardBoard
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1280.000000000000000000
+      Size.Height = 633.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = Revenue
+          ColSpan = 2
+          RowSpan = 1
+        end
+        item
+          Control = Margin
+          Column = 2
+          ColSpan = 2
+          RowSpan = 1
+        end
+        item
+          Control = Costs
+          Column = 4
+          ColSpan = 2
+          RowSpan = 1
+        end
+        item
+          Control = Customers
+          Column = 6
+          ColSpan = 2
+          RowSpan = 1
+        end
+        item
+          Control = Invoices
+          Column = 8
+          ColSpan = 2
+          RowSpan = 1
+        end
+        item
+          Control = Months
+          Row = 1
+          ColSpan = 4
+          RowSpan = 2
+          Title = 'Revenue per month'
+        end
+        item
+          Control = Channels
+          Column = 4
+          Row = 1
+          ColSpan = 3
+          RowSpan = 2
+          Title = 'Sales per channel'
+        end
+        item
+          Control = RevenueTarget
+          Column = 7
+          Row = 1
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Against target'
+        end
+        item
+          Control = MarginTarget
+          Column = 7
+          Row = 2
+          ColSpan = 3
+          RowSpan = 1
+        end>
+      Columns = 10
+      RowHeight = 184
+      Margin = 20
+      Breakpoints = <
+        item
+          MaxWidth = 760
+          Columns = 4
+        end>
+      object Revenue: TTMSFNCWidgetKPICard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Title = 'Revenue'
+        Value = 0.000000000000000000
+        PreviousValue = 0.000000000000000000
+        Formatting.Decimals = 2
+        Formatting.Prefix = #8364' '
+        DeltaCaption = 'vs last year'
+        AddToHistory = False
+        Stroke.Kind = gskNone
+      end
+      object Margin: TTMSFNCWidgetKPICard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Title = 'Gross margin'
+        Value = 0.000000000000000000
+        PreviousValue = 0.000000000000000000
+        Formatting.Decimals = 1
+        Formatting.Suffix = ' %'
+        DeltaCaption = 'vs last year'
+        AddToHistory = False
+        Stroke.Kind = gskNone
+      end
+      object Costs: TTMSFNCWidgetKPICard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Title = 'Costs'
+        Value = 0.000000000000000000
+        PreviousValue = 0.000000000000000000
+        Formatting.Decimals = 2
+        Formatting.Prefix = #8364' '
+        HigherIsBetter = False
+        DeltaCaption = 'vs last year'
+        AddToHistory = False
+        Stroke.Kind = gskNone
+      end
+      object Customers: TTMSFNCWidgetKPICard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Title = 'New customers'
+        Value = 0.000000000000000000
+        PreviousValue = 0.000000000000000000
+        Formatting.Decimals = 0
+        DeltaCaption = 'vs last year'
+        AddToHistory = False
+        Stroke.Kind = gskNone
+      end
+      object Invoices: TTMSFNCWidgetKPICard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Title = 'Open invoices'
+        Value = 0.000000000000000000
+        PreviousValue = 0.000000000000000000
+        Formatting.Decimals = 0
+        Formatting.Prefix = #8364' '
+        HigherIsBetter = False
+        DeltaCaption = 'vs last year'
+        AddToHistory = False
+        Stroke.Kind = gskNone
+      end
+      object Months: TTMSFNCWidgetSparkline
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        Hint = #8364' thousand'
+        TabOrder = 5
+        Appearance.Kind = spkBars
+        Border.Kind = gskNone
+      end
+      object Channels: TTMSFNCWidgetDistributionIndicator
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 6
+        DistributionType = dtDonut
+        ValueType = vtPercentage
+        Header.Visible = False
+        Footer.Visible = False
+        Legend.Position = lpBottom
+        Values = <
+          item
+            Value = 1.000000000000000000
+            Text = 'Web shop'
+          end
+          item
+            Value = 1.000000000000000000
+            Text = 'Partners'
+          end
+          item
+            Value = 1.000000000000000000
+            Text = 'Stores'
+          end
+          item
+            Value = 1.000000000000000000
+            Text = 'Phone'
+          end>
+        Border.Kind = gskNone
+      end
+      object RevenueTarget: TTMSFNCWidgetBulletGraph
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 7
+        Title = 'Revenue'
+        Formatting.Prefix = #8364' '
+        Formatting.Abbreviate = True
+        Formatting.Decimals = 1
+        Border.Kind = gskNone
+        ValueAnimation.Active = True
+      end
+      object MarginTarget: TTMSFNCWidgetBulletGraph
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 8
+        Title = 'Margin'
+        Formatting.Suffix = ' %'
+        Formatting.Decimals = 0
+        Maximum = 60.000000000000000000
+        Target = 40.000000000000000000
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 30.000000000000000000
+            Kind = wbkBad
+          end
+          item
+            StartValue = 30.000000000000000000
+            EndValue = 40.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 40.000000000000000000
+            EndValue = 60.000000000000000000
+            Kind = wbkGood
+          end>
+        Border.Kind = gskNone
+        ValueAnimation.Active = True
+      end
+    end
+  end
+  object BudgetScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 127.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 633.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    TabOrder = 4
+    object BudgetBoard: TTMSFNCDashboardBoard
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1280.000000000000000000
+      Size.Height = 633.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = DepartmentsPanel
+          ColSpan = 8
+          RowSpan = 2
+          Title = 'Budget against actual'
+        end
+        item
+          Control = Spent
+          Column = 8
+          ColSpan = 4
+          RowSpan = 1
+          Title = 'Marketing'
+        end
+        item
+          Control = YearBudget
+          Column = 8
+          Row = 1
+          ColSpan = 4
+          RowSpan = 1
+          Title = 'Year budget used'
+        end>
+      Columns = 12
+      RowHeight = 275
+      Margin = 20
+      Breakpoints = <
+        item
+          MaxWidth = 760
+          Columns = 8
+        end>
+      object DepartmentsPanel: TRectangle
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 780.000000000000000000
+        Size.Height = 520.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'the marker is the budget; choose a row for its months'
+        Stroke.Kind = None
+        object DepartmentsRowsPanel: TLayout
+          Align = Top
+          Margins.Top = 6.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 6.000000000000000000
+          Size.Width = 780.000000000000000000
+          Size.Height = 462.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          object DepartmentsBox: TPaintBox
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 520.000000000000000000
+            Size.Height = 462.000000000000000000
+            Size.PlatformDefault = False
+            OnPaint = DepartmentsBoxPaint
+            OnMouseDown = DepartmentsBoxMouseDown
+          end
+          object DepartmentsBoard: TTMSFNCDashboardBoard
+            Align = Client
+            Margins.Top = 71.000000000000000000
+            Position.X = 520.000000000000000000
+            Position.Y = 71.000000000000000000
+            Size.Width = 260.000000000000000000
+            Size.Height = 396.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Tiles = <
+              item
+                Control = Department1Bullet
+                ColSpan = 1
+                RowSpan = 1
+              end
+              item
+                Control = Department2Bullet
+                Row = 1
+                ColSpan = 1
+                RowSpan = 1
+              end
+              item
+                Control = Department3Bullet
+                Row = 2
+                ColSpan = 1
+                RowSpan = 1
+              end
+              item
+                Control = Department4Bullet
+                Row = 3
+                ColSpan = 1
+                RowSpan = 1
+              end
+              item
+                Control = Department5Bullet
+                Row = 4
+                ColSpan = 1
+                RowSpan = 1
+              end
+              item
+                Control = Department6Bullet
+                Row = 5
+                ColSpan = 1
+                RowSpan = 1
+              end>
+            Columns = 1
+            RowHeight = 56
+            Gap = 10
+            Margin = 0
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Appearance.TileFill.Kind = gfkNone
+            Appearance.TileStroke.Kind = gskNone
+            Appearance.TilePadding = 0
+            Appearance.HeaderHeight = 0
+            object Department1Bullet: TTMSFNCWidgetBulletGraph
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 240.000000000000000000
+              Size.Height = 160.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              ShowValue = False
+              TickCount = 0
+              Border.Kind = gskNone
+            end
+            object Department2Bullet: TTMSFNCWidgetBulletGraph
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 240.000000000000000000
+              Size.Height = 160.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              ShowValue = False
+              TickCount = 0
+              Border.Kind = gskNone
+            end
+            object Department3Bullet: TTMSFNCWidgetBulletGraph
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 240.000000000000000000
+              Size.Height = 160.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 2
+              ShowValue = False
+              TickCount = 0
+              Border.Kind = gskNone
+            end
+            object Department4Bullet: TTMSFNCWidgetBulletGraph
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 240.000000000000000000
+              Size.Height = 160.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 3
+              ShowValue = False
+              TickCount = 0
+              Border.Kind = gskNone
+            end
+            object Department5Bullet: TTMSFNCWidgetBulletGraph
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 240.000000000000000000
+              Size.Height = 160.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 4
+              ShowValue = False
+              TickCount = 0
+              Border.Kind = gskNone
+            end
+            object Department6Bullet: TTMSFNCWidgetBulletGraph
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 240.000000000000000000
+              Size.Height = 160.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 5
+              ShowValue = False
+              TickCount = 0
+              Border.Kind = gskNone
+            end
+          end
+        end
+      end
+      object Spent: TTMSFNCWidgetSparkline
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        Hint = #8364' thousand per month'
+        TabOrder = 1
+        Appearance.Kind = spkArea
+        Appearance.ShowLast = True
+        Border.Kind = gskNone
+      end
+      object YearBudget: TTMSFNCWidgetGauge
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        ValueFormat = '%.0f'
+        DialText = '% used'
+        Arc.StartAngle = 180
+        Arc.StopAngle = 360
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 75.000000000000000000
+            Kind = wbkGood
+          end
+          item
+            StartValue = 75.000000000000000000
+            EndValue = 90.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 90.000000000000000000
+            EndValue = 100.000000000000000000
+            Kind = wbkBad
+          end>
+      end
+    end
+  end
+  object RegionScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 127.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 633.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    TabOrder = 5
+    object RegionBoard: TTMSFNCDashboardBoard
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1280.000000000000000000
+      Size.Height = 633.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = RegionsPanel
+          ColSpan = 6
+          RowSpan = 2
+          Title = 'Regions'
+        end
+        item
+          Control = RegionRevenue
+          Column = 6
+          ColSpan = 3
+          RowSpan = 1
+        end
+        item
+          Control = RegionOrders
+          Column = 9
+          ColSpan = 3
+          RowSpan = 1
+        end
+        item
+          Control = RegionAverage
+          Column = 12
+          ColSpan = 3
+          RowSpan = 1
+        end
+        item
+          Control = Funnel
+          Column = 6
+          Row = 1
+          ColSpan = 5
+          RowSpan = 1
+          Title = 'From quote to order'
+        end
+        item
+          Control = Score
+          Column = 11
+          Row = 1
+          ColSpan = 4
+          RowSpan = 1
+          Title = 'Customer score'
+        end>
+      Columns = 15
+      RowHeight = 275
+      Margin = 20
+      Breakpoints = <
+        item
+          MaxWidth = 760
+          Columns = 9
+        end>
+      object RegionsPanel: TRectangle
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 480.000000000000000000
+        Size.Height = 520.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'choose one to filter every page'
+        Stroke.Kind = None
+        object RegionsRowsPanel: TLayout
+          Align = Top
+          Margins.Top = 6.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 6.000000000000000000
+          Size.Width = 480.000000000000000000
+          Size.Height = 434.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          object RegionsBox: TPaintBox
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 340.000000000000000000
+            Size.Height = 434.000000000000000000
+            Size.PlatformDefault = False
+            OnPaint = RegionsBoxPaint
+            OnMouseDown = RegionsBoxMouseDown
+          end
+          object RegionsBoard: TTMSFNCDashboardBoard
+            Align = Client
+            Margins.Top = 67.000000000000000000
+            Position.X = 340.000000000000000000
+            Position.Y = 67.000000000000000000
+            Size.Width = 140.000000000000000000
+            Size.Height = 372.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Tiles = <
+              item
+                Control = Region1Trend
+                ColSpan = 1
+                RowSpan = 1
+              end
+              item
+                Control = Region2Trend
+                Row = 1
+                ColSpan = 1
+                RowSpan = 1
+              end
+              item
+                Control = Region3Trend
+                Row = 2
+                ColSpan = 1
+                RowSpan = 1
+              end
+              item
+                Control = Region4Trend
+                Row = 3
+                ColSpan = 1
+                RowSpan = 1
+              end
+              item
+                Control = Region5Trend
+                Row = 4
+                ColSpan = 1
+                RowSpan = 1
+              end
+              item
+                Control = Region6Trend
+                Row = 5
+                ColSpan = 1
+                RowSpan = 1
+              end>
+            Columns = 1
+            RowHeight = 52
+            Gap = 10
+            Margin = 0
+            Fill.Kind = gfkNone
+            Stroke.Kind = gskNone
+            Appearance.TileFill.Kind = gfkNone
+            Appearance.TileStroke.Kind = gskNone
+            Appearance.TilePadding = 0
+            Appearance.HeaderHeight = 0
+            object Region1Trend: TTMSFNCWidgetSparkline
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 240.000000000000000000
+              Size.Height = 160.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              Appearance.ShowLast = True
+              Border.Kind = gskNone
+            end
+            object Region2Trend: TTMSFNCWidgetSparkline
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 240.000000000000000000
+              Size.Height = 160.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              Appearance.ShowLast = True
+              Border.Kind = gskNone
+            end
+            object Region3Trend: TTMSFNCWidgetSparkline
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 240.000000000000000000
+              Size.Height = 160.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 2
+              Appearance.ShowLast = True
+              Border.Kind = gskNone
+            end
+            object Region4Trend: TTMSFNCWidgetSparkline
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 240.000000000000000000
+              Size.Height = 160.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 3
+              Appearance.ShowLast = True
+              Border.Kind = gskNone
+            end
+            object Region5Trend: TTMSFNCWidgetSparkline
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 240.000000000000000000
+              Size.Height = 160.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 4
+              Appearance.ShowLast = True
+              Border.Kind = gskNone
+            end
+            object Region6Trend: TTMSFNCWidgetSparkline
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 240.000000000000000000
+              Size.Height = 160.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 5
+              Appearance.ShowLast = True
+              Border.Kind = gskNone
+            end
+          end
+        end
+        object RegionsRow: TLayout
+          Align = Top
+          Margins.Top = 16.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 456.000000000000000000
+          Size.Width = 480.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          object OrdersButton: TButton
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            Tag = 1
+            TabOrder = 0
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family, Style, FontColor]
+            Text = 'Show orders'
+            OnClick = OrdersButtonClick
+          end
+          object AllButton: TButton
+            Align = Left
+            Margins.Left = 8.000000000000000000
+            Position.X = 118.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 100.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family, Style, FontColor]
+            Text = 'All regions'
+            OnClick = AllButtonClick
+          end
+        end
+      end
+      object RegionRevenue: TTMSFNCWidgetKPICard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Title = 'Revenue'
+        Value = 0.000000000000000000
+        PreviousValue = 0.000000000000000000
+        Formatting.Decimals = 2
+        Formatting.Prefix = #8364' '
+        DeltaCaption = 'vs last year'
+        AddToHistory = False
+        Stroke.Kind = gskNone
+      end
+      object RegionOrders: TTMSFNCWidgetKPICard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Title = 'Orders'
+        Value = 0.000000000000000000
+        PreviousValue = 0.000000000000000000
+        Formatting.Decimals = 0
+        DeltaCaption = 'vs last year'
+        AddToHistory = False
+        Stroke.Kind = gskNone
+      end
+      object RegionAverage: TTMSFNCWidgetKPICard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Title = 'Average order'
+        Value = 0.000000000000000000
+        PreviousValue = 0.000000000000000000
+        Formatting.Decimals = 0
+        Formatting.Prefix = #8364' '
+        DeltaCaption = 'vs last year'
+        AddToHistory = False
+        Stroke.Kind = gskNone
+      end
+      object Funnel: TTMSFNCWidgetDistributionIndicator
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        DistributionType = dtFunnel
+        Header.Visible = False
+        Footer.Visible = False
+        Legend.Visible = False
+        Values = <
+          item
+            Value = 1.000000000000000000
+            Text = 'Quotes'
+          end
+          item
+            Value = 1.000000000000000000
+            Text = 'Talks'
+          end
+          item
+            Value = 1.000000000000000000
+            Text = 'Offers'
+          end
+          item
+            Value = 1.000000000000000000
+            Text = 'Orders'
+          end>
+        Border.Kind = gskNone
+      end
+      object Score: TTMSFNCWidgetSetPoint
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'goal 8.5'
+        TabOrder = 5
+        ValueOptions.Max = 10.000000000000000000
+        ValueOptions.Format = '%.1f'
+        SetPoint = 8.500000000000000000
+        Value = 7.400000000000000355
+        CaptionOptions.Position = cpNone
+        Border.Kind = gskNone
+      end
+    end
+  end
+  object OrdersScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 127.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 633.000000000000000000
+    Size.PlatformDefault = False
+    Visible = False
+    TabOrder = 6
+    object OrdersBoard: TTMSFNCDashboardBoard
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1280.000000000000000000
+      Size.Height = 633.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = OrdersPanel
+          ColSpan = 12
+          RowSpan = 1
+          Title = 'Orders behind the numbers'
+        end>
+      Columns = 12
+      RowHeight = 555
+      Margin = 20
+      object OrdersPanel: TRectangle
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 1240.000000000000000000
+        Size.Height = 520.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'newest first'
+        Stroke.Kind = None
+        object OrdersBox: TPaintBox
+          Align = Top
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 1240.000000000000000000
+          Size.Height = 444.000000000000000000
+          Size.PlatformDefault = False
+          OnPaint = OrdersBoxPaint
+        end
+        object OrdersRow: TLayout
+          Align = Top
+          Margins.Top = 14.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 458.000000000000000000
+          Size.Width = 1240.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          object ExportButton: TButton
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 120.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            Tag = 1
+            TabOrder = 0
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family, Style, FontColor]
+            Text = 'Export to CSV'
+            OnClick = ExportButtonClick
+          end
+          object ExportLabel: TLabel
+            Align = Left
+            Margins.Left = 8.000000000000000000
+            Position.X = 128.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 700.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            Tag = 1
+            TabOrder = 1
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family]
+            Text = 'The dashboard and this list use the same orders and the same filters.'
+            WordWrap = False
+          end
+        end
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    Left = 40
+    Top = 700
+  end
+end
