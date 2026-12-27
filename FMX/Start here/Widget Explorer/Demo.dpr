@@ -1,0 +1,16 @@
+program Demo;
+
+uses
+  System.StartUpCopy,
+  FMX.Forms,
+  UDemo in '..\..\..\Shared Code\Form Unit\Start here\Widget Explorer\UDemo.pas' {Form1},
+  UDemoPage in '..\..\..\Shared Code\Business Logic\Demo Page\UDemoPage.pas',
+  UWidgetCatalog in '..\..\..\Shared Code\Business Logic\Widget Catalog\UWidgetCatalog.pas';
+
+{$R *.res}
+
+begin
+  Application.Initialize;
+  Application.CreateForm(TForm1, Form1);
+  Application.Run;
+end.
