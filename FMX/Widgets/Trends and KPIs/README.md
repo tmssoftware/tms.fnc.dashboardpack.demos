@@ -6,10 +6,10 @@ Open `Demo.dproj`.
 
 ## Try this
 
-- Add a value and see the change and the history follow.
+- Choose New values and see the change and the history follow.
 
 ## In the code
 
-`KPICard.Value` keeps the previous value and the history by itself.
+`ShowCard` gives a card its history, its previous value and its value.
 
 The form and its code are in `Shared Code\Form Unit\Widgets\Trends and KPIs`, the same for FMX, VCL and WEB.

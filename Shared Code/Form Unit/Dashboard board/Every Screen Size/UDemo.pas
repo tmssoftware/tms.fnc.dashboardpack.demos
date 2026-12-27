@@ -147,8 +147,8 @@ begin
   boards[2] := SmallBoard;
   for I := 0 to High(boards) do
   begin
-    boards[I].Breakpoints[0].MaxWidth := two - 1;
-    boards[I].Breakpoints[1].MaxWidth := four - 1;
+    boards[I].Breakpoints[0].MaxWidth := two;
+    boards[I].Breakpoints[1].MaxWidth := four;
   end;
   BoardResize(Self);
 end;

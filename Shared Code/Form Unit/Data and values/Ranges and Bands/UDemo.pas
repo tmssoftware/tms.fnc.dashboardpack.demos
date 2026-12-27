@@ -85,7 +85,6 @@ const
   CAccent = $5B5FC7;
   // the header and room for four bands
   CTableRows = 5;
-  CKindTexts: array[TTMSFNCWidgetBandKind] of string = ('Good', 'Warning', 'Bad', 'Custom');
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
@@ -120,6 +119,9 @@ begin
   text := '';
   if Assigned(band) then
     text := band.Text;
+  // a band the editor added has no text yet
+  if Assigned(band) and (text = '') then
+    text := CBandKinds[band.Kind];
   color := Dial.Bands.ColorAt(v, DemoColor(ttText));
   SetText(BandLabel, Format('%.0f %s', [v, text]));
   BandLabel.{$IFDEF FMX}TextSettings.FontColor{$ELSE}Font.Color{$ENDIF} := color;
@@ -157,21 +159,10 @@ end;
 procedure TForm1.BandsBoxPaint(Sender: TObject{$IFDEF FMX}; Canvas: TCanvas{$ENDIF});
 var
   g: TTMSFNCGraphics;
-  I: Integer;
-  band: TTMSFNCWidgetBand;
-  rowHeight: Single;
 begin
-  rowHeight := BandsBox.Height / CTableRows;
   g := TTMSFNCGraphics.Create({$IFNDEF FMX}BandsBox.{$ENDIF}Canvas);
   try
-    DrawTableRow(g, BandsBox.Width, rowHeight, 0, ['From', 'To', 'Kind', 'Text'], 'R1R1P2L2', False, gcNull);
-    for I := 0 to Min(Dial.Bands.Items.Count, CTableRows - 1) - 1 do
-    begin
-      band := Dial.Bands.Items[I];
-      DrawTableRow(g, BandsBox.Width, rowHeight, I + 1, [Format('%g', [band.StartValue]), Format('%g', [band.EndValue]),
-        CKindTexts[band.Kind], band.Text], 'R1R1P2L2', False,
-        Dial.Bands.ColorAt((band.StartValue + band.EndValue) / 2, DemoColor(ttText)));
-    end;
+    DrawBandTable(g, BandsBox.Width, BandsBox.Height, CTableRows, Dial.Bands);
   finally
     g.Free;
   end;

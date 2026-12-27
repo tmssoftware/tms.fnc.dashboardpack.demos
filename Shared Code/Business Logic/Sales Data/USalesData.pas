@@ -7,8 +7,6 @@
 interface
 
 const
-  CMonthNames: array[0..11] of string = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
-    'September', 'October', 'November', 'December');
   CRegions: array[0..5] of string = ('Benelux', 'Germany', 'France', 'Nordics', 'Iberia', 'Other');
   CProducts: array[0..2] of string = ('Software', 'Hardware', 'Service');
   CChannels: array[0..3] of string = ('Web shop', 'Partners', 'Stores', 'Phone');
@@ -85,8 +83,10 @@ end;
 procedure CreateOrders;
 const
   CCount = 9900;
+  CThisYear = 5214;
+  CDays = 28;
 var
-  I, seed: Integer;
+  I, ago, seed: Integer;
   o: TOrder;
 begin
   seed := 2026;
@@ -95,12 +95,14 @@ begin
   begin
     // the newest order first: this year, then last year
     o.Number := 20000 - I;
-    o.LastYear := I >= 5214;
+    o.LastYear := I >= CThisYear;
+    // days back from the end of the last month, in months of 28 days
     if o.LastYear then
-      o.Month := CLastMonth - (I - 5214) * (CLastMonth + 1) div (CCount - 5214)
+      ago := (I - CThisYear) * (CLastMonth + 1) * CDays div (CCount - CThisYear)
     else
-      o.Month := CLastMonth - I * (CLastMonth + 1) div 5214;
-    o.Day := 1 + NextNumber(seed, 28);
+      ago := I * (CLastMonth + 1) * CDays div CThisYear;
+    o.Month := CLastMonth - ago div CDays;
+    o.Day := CDays - ago mod CDays;
     o.Region := Pick(seed, [30, 25, 16, 15, 8, 6]);
     o.Product := Pick(seed, [48, 32, 20]);
     o.Channel := Pick(seed, [44, 31, 18, 7]);

@@ -198,6 +198,11 @@ type
     function MakeCopy(ATile: TTMSFNCDashboardBoardTile): TTMSFNCCustomControl;
     function ThemeBoard(AIndex: Integer): TTMSFNCDashboardBoard;
     procedure FreeCopies;
+    { the value to show and to change: not the needle on its way to it }
+    function Current(const APath: string): string;
+    function ValuePath: string;
+    procedure Remember(const APath: string);
+    procedure Animate(const AState: string);
     procedure MakeCopies;
     procedure Load(AWidget: TObject; const AExample: string; AKeep: Boolean);
     procedure ExampleClick(Sender: TObject);
@@ -446,7 +451,17 @@ begin
     look := lkClassic;
   for I := 0 to Board.Tiles.Count - 1 do
     SetOrdProp(Board.Tiles[I].Control, 'Look', Ord(look));
-  MakeCopies;
+  for I := 0 to FCopies.Count - 1 do
+    SetOrdProp(FCopies[I], 'Look', Ord(look));
+  // an example can have a look of its own
+  for I := 0 to FExamples.Count - 1 do
+    Load(FCopies[Length(CThemes) + I], FExamples[I], False);
+  // the switch decides from here on, not what an example changed
+  if FBefore.IndexOfName('Look') >= 0 then
+    FBefore.Delete(FBefore.IndexOfName('Look'));
+  if FChanges.IndexOfName('Look') >= 0 then
+    FChanges.Delete(FChanges.IndexOfName('Look'));
+  ShowCode;
 end;
 
 procedure TForm1.ThemeComboChange(Sender: TObject);
@@ -463,15 +478,23 @@ begin
 end;
 
 function TForm1.MakeCopy(ATile: TTMSFNCDashboardBoardTile): TTMSFNCCustomControl;
+var
+  settings: TMemoryStream;
 begin
   Result := TTMSFNCCustomControlClass(Widget.ClassType).Create(Self);
   ATile.Control := Result;
-  Result.Assign(Widget);
-  // the colors come from the theme of the copy, not from the widget
-  TTMSFNCTheme.ResetToTheme(Result, []);
+  // the settings go without the colors of the theme: those come from the theme of the copy
+  settings := TMemoryStream.Create;
+  try
+    Widget.SaveSettingsToStream(settings);
+    settings.Position := 0;
+    Result.LoadSettingsFromStream(settings);
+  finally
+    settings.Free;
+  end;
   SetOrdProp(Result, 'Look', GetOrdProp(Widget, 'Look'));
-  if SettingPath(Result, CValue) <> '' then
-    ChangeSetting(Result, SettingPath(Result, CValue), SettingText(Widget, SettingPath(Widget, CValue)));
+  if ValuePath <> '' then
+    ChangeSetting(Result, ValuePath, SettingText(Widget, ValuePath));
   FCopies.Add(Result);
 end;
 
@@ -566,7 +589,7 @@ begin
   try
     start := SettingPath(w, CStart);
     stop := SettingPath(w, CStop);
-    ShowBar(ValueLabel, ValueBar, 'Value', SettingPath(w, CValue), SettingNumber(w, SettingPath(w, CValue)));
+    ShowBar(ValueLabel, ValueBar, 'Value', ValuePath, TextNumber(Current(ValuePath)));
     ShowBar(MinimumLabel, MinimumBar, 'Minimum', SettingPath(w, CMinimum), SettingNumber(w, SettingPath(w, CMinimum)));
     ShowBar(MaximumLabel, MaximumBar, 'Maximum', SettingPath(w, CMaximum), SettingNumber(w, SettingPath(w, CMaximum)));
     ShowBar(StartLabel, StartBar, 'Start angle', start, SettingNumber(w, start));
@@ -588,13 +611,48 @@ begin
   ShowCode;
 end;
 
+function TForm1.Current(const APath: string): string;
+begin
+  if FChanges.IndexOfName(APath) >= 0 then
+    Result := FChanges.Values[APath]
+  else
+    Result := SettingText(Widget, APath);
+end;
+
+{ the Value of a sparkline adds a point to it: not something to try values with }
+function TForm1.ValuePath: string;
+begin
+  Result := '';
+  if not (Widget is TTMSFNCWidgetSparkline) then
+    Result := SettingPath(Widget, CValue);
+end;
+
+procedure TForm1.Remember(const APath: string);
+begin
+  if FBefore.IndexOfName(APath) < 0 then
+    FBefore.Add(APath + '=' + SettingText(Widget, APath));
+end;
+
+{ the animation of the widget and its copies in the themes; AState is a side of its switch, empty to leave it }
+procedure TForm1.Animate(const AState: string);
+var
+  I: Integer;
+  path: string;
+begin
+  path := Before(FindSwitch(Widget, CAnimate), '=');
+  if (path = '') or (AState = '') then
+    Exit;
+  ChangeSetting(Widget, path, AState);
+  for I := 0 to Min(High(CThemes), FCopies.Count - 1) do
+    ChangeSetting(FCopies[I], path, AState);
+end;
+
 { one change: the widget, its copies in the themes and the code follow }
 procedure TForm1.Change(const APath, AText: string);
 var
   I: Integer;
 begin
-  if FBefore.IndexOfName(APath) < 0 then
-    FBefore.Add(APath + '=' + SettingText(Widget, APath));
+  Remember(APath);
   if FChanges.IndexOfName(APath) >= 0 then
     FChanges.Delete(FChanges.IndexOfName(APath));
   FChanges.Add(APath + '=' + AText);
@@ -613,7 +671,7 @@ begin
     Exit;
   w := Widget;
   if Sender = ValueBar then
-    Change(SettingPath(w, CValue), NumberText(Round(TrackValue(ValueBar))))
+    Change(ValuePath, NumberText(Round(TrackValue(ValueBar))))
   else if Sender = MinimumBar then
     Change(SettingPath(w, CMinimum), NumberText(Round(TrackValue(MinimumBar))))
   else if Sender = MaximumBar then
@@ -655,17 +713,21 @@ begin
   else if Sender = LogarithmicCheck then
   begin
     // a logarithmic scale takes the powers of its base: 0 to 4 stands for 1 to 10,000
-    ChangeSwitch(LogarithmicCheck, CLogarithmic + '=True/False');
+    Animate('False');
     if IsChecked(LogarithmicCheck) then
     begin
-      Change('Value', '2');
+      Remember('Value');
       Change('MaximumValue', '4');
+      ChangeSwitch(LogarithmicCheck, CLogarithmic + '=True/False');
+      Change('Value', '100');
     end
     else
     begin
+      ChangeSwitch(LogarithmicCheck, CLogarithmic + '=True/False');
       Change('MaximumValue', '100');
       Change('Value', '62');
     end;
+    Animate(BoolToStr(IsChecked(AnimateCheck), True));
   end
   else if Sender = NeedleCheck then
   begin
@@ -693,8 +755,16 @@ end;
 
 procedure TForm1.FormatEditChange(Sender: TObject);
 begin
-  if not FShowing and Assigned(FPage) then
-    Change(SettingPath(Widget, CFormat), FormatEdit.Text);
+  if FShowing or not Assigned(FPage) then
+    Exit;
+  try
+    // a format that is typed halfway, such as '%.', cannot show a value yet
+    if SettingPath(Widget, CFormat) <> 'Formatting.Suffix' then
+      FormatWidgetValue(FormatEdit.Text, 0);
+  except
+    Exit;
+  end;
+  Change(SettingPath(Widget, CFormat), FormatEdit.Text);
 end;
 
 { the bands are a list: they go from one widget to another with Assign }
@@ -774,13 +844,28 @@ end;
 procedure TForm1.ResetButtonClick(Sender: TObject);
 var
   I, J: Integer;
+  animation, animated: string;
 begin
+  // at once: a needle on its way would be taken for the value
+  animation := Before(FindSwitch(Widget, CAnimate), '=');
+  animated := '';
+  if animation <> '' then
+  begin
+    Remember(animation);
+    animated := FBefore.Values[animation];
+    FBefore.Delete(FBefore.IndexOfName(animation));
+    Animate('False');
+  end;
+  // the value last, when its range is back
+  if FBefore.IndexOfName(ValuePath) > 0 then
+    FBefore.Move(FBefore.IndexOfName(ValuePath), 0);
   for I := FBefore.Count - 1 downto 0 do
   begin
     ChangeSetting(Widget, FBefore.Names[I], FBefore.ValueFromIndex[I]);
     for J := 0 to Min(High(CThemes), FCopies.Count - 1) do
       ChangeSetting(FCopies[J], FBefore.Names[I], FBefore.ValueFromIndex[I]);
   end;
+  Animate(animated);
   FBefore.Clear;
   FChanges.Clear;
   if FCopies.Count = 0 then
@@ -799,6 +884,11 @@ end;
 procedure TForm1.ThemeButtonClick(Sender: TObject);
 begin
   FPage.SwitchTheme;
+  // the list follows the button
+  if ThemeManager.Theme = CDarkTheme then
+    ThemeCombo.ItemIndex := 1
+  else
+    ThemeCombo.ItemIndex := 0;
 end;
 
 end.

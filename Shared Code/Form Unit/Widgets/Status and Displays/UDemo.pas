@@ -112,7 +112,7 @@ begin
   FPage := TDemoPage.Create(Self, ThemeManager, CAccent);
   for I := 1 to 24 do
     case I of
-      11: Strip.Push(wssBad, '10 hours ago');
+      11: Strip.Push(wssBad, '13 hours ago');
       18: Strip.Push(wssWarning, '6 hours ago');
     else
       Strip.Push(wssGood, Format('%d hours ago', [24 - I]));

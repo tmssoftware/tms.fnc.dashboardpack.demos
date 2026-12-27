@@ -141,8 +141,8 @@ object Form1: TForm1
         Size.Height = 28.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
-        Text = '501'
-        OnChange = WidthEditChange
+        Text = '500'
+        OnChangeTracking = WidthEditChange
       end
     end
     object TwoPanel: TLayout
@@ -180,8 +180,8 @@ object Form1: TForm1
         Size.Height = 28.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
-        Text = '301'
-        OnChange = WidthEditChange
+        Text = '300'
+        OnChangeTracking = WidthEditChange
       end
     end
     object BelowLabel: TLabel

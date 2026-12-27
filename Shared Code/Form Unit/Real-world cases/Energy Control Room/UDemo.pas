@@ -193,6 +193,7 @@ type
     FRows: array of Integer;
     // the limits as they were saved
     FSaved: array[0..6] of TTMSFNCWidgetBands;
+    FEdited: array[0..High(CSignals)] of Boolean;
     function Trend(ASite: Integer): TTMSFNCWidgetSparkline;
     function Signal(AIndex: Integer): TTMSFNCWidgetBulletGraph;
     procedure ShowPage(AButton: TDemoBar);
@@ -200,6 +201,8 @@ type
     procedure ShowSignal(ASignal: Integer);
     procedure ShowAlarms;
     procedure ShowLimits(const AText: string);
+    procedure LimitsEdited;
+    procedure ShowAvailable(AShare: Double);
     procedure RaiseAlarms;
     procedure DrawNode(AGraphics: TTMSFNCGraphics; const ARect: TRectF; const AText: string; AValue: Double;
       AColor: TTMSFNCGraphicsColor);
@@ -224,7 +227,7 @@ const
   CAlarmRows = 10;
   CSignalRows = 8;
   CBandRows = 5;
-  CKindTexts: array[TTMSFNCWidgetBandKind] of string = ('Good', 'Warning', 'Bad', 'Custom');
+  CEdited = 'Changed, not saved yet';
   // the flow in MW: three sources at the left, three uses at the right
   CSources: array[0..2] of string = ('Solar parks', 'Wind farms', 'Battery');
   CSourcePower: array[0..2] of Double = (38.4, 71.2, 8.6);
@@ -249,9 +252,9 @@ begin
     Signal(I).Maximum := s.Maximum;
     Signal(I).Value := s.Value;
     Signal(I).Target := s.Value;
-    Signal(I).Bands.Add(s.Minimum, s.Warning, wbkGood);
-    Signal(I).Bands.Add(s.Warning, s.Bad, wbkWarning);
-    Signal(I).Bands.Add(s.Bad, s.Maximum, wbkBad);
+    Signal(I).Bands.Add(s.Minimum, s.Warning, wbkGood).Text := 'Normal';
+    Signal(I).Bands.Add(s.Warning, s.Bad, wbkWarning).Text := 'Close to the limit';
+    Signal(I).Bands.Add(s.Bad, s.Maximum, wbkBad).Text := 'Raises an alarm';
     FSaved[I] := TTMSFNCWidgetBands.Create(Self);
     FSaved[I].Assign(Signal(I).Bands);
   end;
@@ -441,7 +444,7 @@ begin
   Output.Value := site.Power;
   Output.Target := site.Plan;
   Oil.Value := site.Oil;
-  Available.Summary := site.Available;
+  ShowAvailable(site.Available);
   Power.Values.Assign(Trend(ASite).Values);
   attention := 0;
   for I := 0 to High(site.Units) do
@@ -461,6 +464,22 @@ begin
   else
     SetText(SiteNoteLabel, Format('%d units need attention', [attention]));
   RedrawBox(SitesBox);
+end;
+
+{ one block per day: the lower the share, the more days with trouble }
+procedure TForm1.ShowAvailable(AShare: Double);
+var
+  I, days: Integer;
+begin
+  Available.Summary := AShare;
+  days := Round((100 - AShare) * 2);
+  for I := 0 to Available.Items.Count - 1 do
+    Available.Items[I].State := wssGood;
+  for I := 1 to days do
+    Available.Items[I * Available.Items.Count div (days + 1)].State := wssWarning;
+  // the worst sites also stood still
+  if days > 3 then
+    Available.Items[Available.Items.Count div 2 + 1].State := wssBad;
 end;
 
 { a unit that needs attention leads to its alarms }
@@ -605,13 +624,18 @@ var
 begin
   FSignal := ASignal;
   s := CSignals[ASignal];
+  // a gauge keeps its minimum below its maximum: room first, then the range
+  Limit.MaximumValue := Max(Limit.MaximumValue, s.Maximum);
   Limit.MinimumValue := s.Minimum;
   Limit.MaximumValue := s.Maximum;
   Limit.Value := s.Value;
   Limit.DialText := s.UnitText;
   LimitsBoard.Tiles.TileOf(Limit).Title := s.Name;
   RedrawBox(SignalsBox);
-  ShowLimits('Nothing changed');
+  if FEdited[ASignal] then
+    ShowLimits(CEdited)
+  else
+    ShowLimits('Nothing changed');
 end;
 
 procedure TForm1.ShowLimits(const AText: string);
@@ -624,21 +648,10 @@ end;
 procedure TForm1.BandsBoxPaint(Sender: TObject{$IFDEF FMX}; Canvas: TCanvas{$ENDIF});
 var
   g: TTMSFNCGraphics;
-  I: Integer;
-  band: TTMSFNCWidgetBand;
-  h: Single;
 begin
-  h := BandsBox.Height / CBandRows;
   g := TTMSFNCGraphics.Create({$IFNDEF FMX}BandsBox.{$ENDIF}Canvas);
   try
-    DrawTableRow(g, BandsBox.Width, h, 0, ['From', 'To', 'Kind'], 'R1R1P2', False, gcNull);
-    for I := 0 to Min(Limit.Bands.Items.Count, CBandRows - 1) - 1 do
-    begin
-      band := Limit.Bands.Items[I];
-      DrawTableRow(g, BandsBox.Width, h, I + 1, [Format('%g', [band.StartValue]), Format('%g', [band.EndValue]),
-        CKindTexts[band.Kind]], 'R1R1P2', False,
-        Limit.Bands.ColorAt((band.StartValue + band.EndValue) / 2, DemoColor(ttText)));
-    end;
+    DrawBandTable(g, BandsBox.Width, BandsBox.Height, CBandRows, Limit.Bands);
   finally
     g.Free;
   end;
@@ -652,22 +665,31 @@ begin
   BandsEditor.Execute(Signal(FSignal).Bands, CSignals[FSignal].Minimum, CSignals[FSignal].Maximum,
     procedure(AResult: TModalResult)
     begin
-      ShowLimits('Changed, not saved yet');
+      if AResult = mrOk then
+        LimitsEdited;
     end);
   {$ELSE}
   if BandsEditor.Execute(Signal(FSignal).Bands, CSignals[FSignal].Minimum, CSignals[FSignal].Maximum) = mrOk then
-    ShowLimits('Changed, not saved yet');
+    LimitsEdited;
   {$ENDIF}
+end;
+
+procedure TForm1.LimitsEdited;
+begin
+  FEdited[FSignal] := True;
+  ShowLimits(CEdited);
 end;
 
 procedure TForm1.UndoButtonClick(Sender: TObject);
 begin
+  FEdited[FSignal] := False;
   Signal(FSignal).Bands.Assign(FSaved[FSignal]);
   ShowLimits('Back to the saved limits');
 end;
 
 procedure TForm1.SaveButtonClick(Sender: TObject);
 begin
+  FEdited[FSignal] := False;
   FSaved[FSignal].Assign(Signal(FSignal).Bands);
   ShowLimits('Saved');
   RaiseAlarms;

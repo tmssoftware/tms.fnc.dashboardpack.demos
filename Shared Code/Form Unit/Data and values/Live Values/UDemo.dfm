@@ -128,7 +128,7 @@ object Form1: TForm1
           Control = Spark
           ColSpan = 12
           RowSpan = 1
-          Title = 'Newest 60 values'
+          Title = 'Newest values'
         end
         item
           Control = Dial
@@ -174,7 +174,7 @@ object Form1: TForm1
         Top = 0
         Width = 240
         Height = 160
-        Hint = 'a new value every second'
+        Hint = 'one more on every tick of the timer'
         TabOrder = 0
         Appearance.Kind = spkArea
         Appearance.ShowLast = True

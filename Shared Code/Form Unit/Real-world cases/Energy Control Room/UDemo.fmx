@@ -1565,7 +1565,7 @@ object Form1: TForm1
             TabOrder = 1
             Text = ''
             TextPrompt = 'Search alarms'
-            OnChange = FindEditChange
+            OnChangeTracking = FindEditChange
           end
         end
         object AlarmsBox: TPaintBox

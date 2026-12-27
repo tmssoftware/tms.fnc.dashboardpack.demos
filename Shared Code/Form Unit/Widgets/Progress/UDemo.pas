@@ -83,6 +83,7 @@ type
     procedure MarqueeGetCenterPositionText(Sender: TObject; var AText: string);
   private
     FPage: TDemoPage;
+    procedure ShowProgress(AValue: Double);
     procedure RunMarquees(ARun: Boolean);
   end;
 
@@ -148,10 +149,17 @@ begin
 end;
 
 { Start lets the progress run to the end; the marquees show that work goes on }
+{ a slider moved by code does not call its event on WEB }
+procedure TForm1.ShowProgress(AValue: Double);
+begin
+  SetTrackValue(ProgressBar, AValue);
+  ProgressBarChange(Self);
+end;
+
 procedure TForm1.StartButtonClick(Sender: TObject);
 begin
   if TrackValue(ProgressBar) >= 100 then
-    SetTrackValue(ProgressBar, 0);
+    ShowProgress(0);
   Timer.Enabled := True;
   RunMarquees(True);
 end;
@@ -165,13 +173,13 @@ end;
 procedure TForm1.ResetButtonClick(Sender: TObject);
 begin
   Timer.Enabled := False;
-  SetTrackValue(ProgressBar, 0);
+  ShowProgress(0);
   RunMarquees(True);
 end;
 
 procedure TForm1.TimerTimer(Sender: TObject);
 begin
-  SetTrackValue(ProgressBar, Min(100, TrackValue(ProgressBar) + 2));
+  ShowProgress(Min(100, TrackValue(ProgressBar) + 2));
   if TrackValue(ProgressBar) >= 100 then
     PauseButtonClick(Self);
 end;

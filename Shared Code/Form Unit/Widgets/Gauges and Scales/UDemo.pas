@@ -98,7 +98,7 @@ begin
   FullGauge.Value := v;
   HalfGauge.Value := v;
   // a logarithmic scale takes the powers of its base: 0 to 4 stands for 1 to 10,000
-  LogGauge.Value := v / 25;
+  LogGauge.Value := Power(10, v / 25);
   TwoGauge.Value := v;
   // the second needle stays at the highest value so far
   TwoGauge.ExtraNeedles[0].Value := Max(v, TwoGauge.ExtraNeedles[0].Value);

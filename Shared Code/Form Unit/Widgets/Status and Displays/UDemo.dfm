@@ -518,17 +518,17 @@ object Form1: TForm1
             Bands.Items = <
               item
                 StartValue = 0.000000000000000000
-                EndValue = 60.000000000000000000
+                EndValue = 12.000000000000000000
                 Kind = wbkGood
               end
               item
-                StartValue = 60.000000000000000000
-                EndValue = 80.000000000000000000
+                StartValue = 12.000000000000000000
+                EndValue = 16.000000000000000000
                 Kind = wbkWarning
               end
               item
-                StartValue = 80.000000000000000000
-                EndValue = 100.000000000000000000
+                StartValue = 16.000000000000000000
+                EndValue = 20.000000000000000000
                 Kind = wbkBad
               end>
             ValueAnimation.Active = True

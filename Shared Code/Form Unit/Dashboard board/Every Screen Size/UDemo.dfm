@@ -184,7 +184,7 @@ object Form1: TForm1
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
-        Text = '501'
+        Text = '500'
         OnChange = WidthEditChange
       end
     end
@@ -243,7 +243,7 @@ object Form1: TForm1
         Font.Name = 'Segoe UI'
         Font.Style = []
         ParentFont = False
-        Text = '301'
+        Text = '300'
         OnChange = WidthEditChange
       end
     end

@@ -151,6 +151,7 @@ type
     function Growth: Double;
     { the share of January to September the chosen period is }
     function PeriodShare: Double;
+    function Spending(ADepartment, AFirstMonth, ALastMonth: Integer): Double;
     function Bullet(ADepartment: Integer): TTMSFNCWidgetBulletGraph;
     function Trend(ARegion: Integer): TTMSFNCWidgetSparkline;
     procedure ShowPage(AButton: TDemoBar);
@@ -302,8 +303,9 @@ begin
   ShowCard(Revenue, ANow.Revenue / CMillion, ABefore.Revenue / CMillion);
   ShowCard(Costs, ANow.Cost / CMillion, ABefore.Cost / CMillion);
   ShowCard(Customers, ANow.NewCustomers, ABefore.NewCustomers);
-  // the older orders are paid: the open invoices are compared with a tenth of the revenue of last year
+  // the older orders are paid: the plan for the open invoices is a tenth of the revenue of last year
   ShowCard(Invoices, ANow.OpenAmount / 1000, ABefore.Revenue / 10000);
+  Invoices.DeltaCaption := 'vs plan';
   Margin.Value := 100 * Share(ANow.Revenue - ANow.Cost, ANow.Revenue);
   Margin.PreviousValue := 100 * Share(ABefore.Revenue - ABefore.Cost, ABefore.Revenue);
   Revenue.History.Clear;
@@ -337,33 +339,42 @@ begin
   Result := FindComponent(Format('Department%dBullet', [ADepartment + 1])) as TTMSFNCWidgetBulletGraph;
 end;
 
+{ what a department spent from one month to another, in thousands: more every month }
+function TForm1.Spending(ADepartment, AFirstMonth, ALastMonth: Integer): Double;
+var
+  I: Integer;
+begin
+  Result := 0;
+  for I := AFirstMonth to ALastMonth do
+    Result := Result + Round(CActual[ADepartment] / (CLastMonth + 1) * (0.8 + 0.05 * I + 0.08 * Sin(I * 2 + ADepartment)));
+end;
+
 { the budget belongs to the company, so only the period of the filter counts here }
 procedure TForm1.ShowBudget;
 var
   I: Integer;
-  budget, actual, monthly: Double;
+  budget, actual: Double;
 begin
   budget := 0;
   actual := 0;
   for I := 0 to High(CDepartments) do
   begin
     budget := budget + CBudget[I];
-    actual := actual + CActual[I];
+    actual := actual + Spending(I, 0, CLastMonth);
     Bullet(I).Maximum := 140;
     Bullet(I).Target := 100;
-    Bullet(I).Value := 100 * CActual[I] / CBudget[I];
+    Bullet(I).Value := 100 * Spending(I, Filter.FirstMonth, Filter.LastMonth) / (CBudget[I] * PeriodShare);
     Bullet(I).Bands.Items.Clear;
     Bullet(I).Bands.Add(0, 100, wbkGood);
     Bullet(I).Bands.Add(100, 105, wbkWarning);
     Bullet(I).Bands.Add(105, 140, wbkBad);
   end;
-  // nine of the twelve months are over
-  YearBudget.Value := 100 * actual / (budget * 12 / 9);
+  // the whole year, whatever the period: nine of the twelve months are over
+  YearBudget.Value := 100 * actual / (budget * 12 / (CLastMonth + 1));
   BudgetBoard.Tiles.TileOf(Spent).Title := CDepartments[FDepartment];
   Spent.Values.Clear;
-  monthly := CActual[FDepartment] / (CLastMonth + 1);
   for I := Filter.FirstMonth to Filter.LastMonth do
-    Spent.AddValue(Round(monthly * (0.8 + 0.05 * I + 0.08 * Sin(I * 2 + FDepartment))));
+    Spent.AddValue(Spending(FDepartment, I, I));
   RedrawBox(DepartmentsBox);
 end;
 
@@ -373,7 +384,7 @@ const
 var
   g: TTMSFNCGraphics;
   I: Integer;
-  h, difference: Double;
+  h, difference, paid: Double;
   text: string;
   token: TTMSFNCThemeToken;
 begin
@@ -384,7 +395,8 @@ begin
       gcNull);
     for I := 0 to High(CDepartments) do
     begin
-      difference := (CActual[I] - CBudget[I]) * PeriodShare;
+      paid := Spending(I, Filter.FirstMonth, Filter.LastMonth);
+      difference := paid - CBudget[I] * PeriodShare;
       text := Format('€ %.0nk under', [-difference]);
       token := ttSuccess;
       if difference > 0 then
@@ -393,7 +405,7 @@ begin
         token := ttError;
       end;
       DrawTableRow(g, DepartmentsBox.Width, h, I + 1, [CDepartments[I], Format('€ %.0nk', [CBudget[I] * PeriodShare]),
-        Format('€ %.0nk', [CActual[I] * PeriodShare]), text], CColumns, I = FDepartment, DemoColor(token));
+        Format('€ %.0nk', [paid]), text], CColumns, I = FDepartment, DemoColor(token));
     end;
   finally
     g.Free;

@@ -45,8 +45,8 @@ const
      Examples: 'Set to 50:SetPoint=50|Set to 80:SetPoint=80|Whole ring:CircleOptions.StartAngle=0;' +
        'CircleOptions.EndAngle=360|Thick ring:CircleOptions.Thickness=24|Degrees:Formatting.Suffix= °'),
     (Group: ''; Control: 'Arrow'; Title: 'Arrow';
-     About: 'An arrow that points up for a high value and down for a low one.';
-     Examples: 'Highest:Value=90|Zero:Value=0|Lowest:Value=-90|Wide:ArrowOptions.Width=60|Degrees:Formatting.Suffix= °'),
+     About: 'An arrow that turns with the value: straight up at zero, to the right above it and to the left below it.';
+     Examples: 'Right:Value=90|Straight up:Value=0|Left:Value=-90|Wide:ArrowOptions.Width=60|Degrees:Formatting.Suffix= °'),
     (Group: 'Progress'; Control: 'Progress'; Title: 'Progress';
      About: 'A ring that fills up to the value, with a text in the middle.';
      Examples: 'Thin ring:CircleOptions.Thickness=8|Thick ring:CircleOptions.Thickness=40|' +
@@ -62,7 +62,7 @@ const
        'Fast:MarqueeAnimation.Interval=10|Slow:MarqueeAnimation.Interval=80'),
     (Group: ''; Control: 'MarqueeContinuous'; Title: 'Continuous marquee';
      About: 'Blocks that run around a ring while your program is busy.';
-     Examples: 'Few blocks:SectionCount=6|Many blocks:SectionCount=24|Thin ring:CircleOptions.Thickness=10|' +
+     Examples: 'Few blocks:MarqueeAnimation.SectionCount=6|Many blocks:MarqueeAnimation.SectionCount=24|Thin ring:CircleOptions.Thickness=10|' +
        'Loading:CenterText=Loading'),
     (Group: 'Figures'; Control: 'KPICard'; Title: 'KPI card';
      About: 'One figure with its change and its history, for the top row of a dashboard.';
@@ -109,6 +109,8 @@ function SettingNumber(AWidget: TObject; const APath: string): Double;
 procedure ChangeSetting(AWidget: TObject; const APath, AText: string);
 { the line of Delphi code that does the same as ChangeSetting }
 function SettingCode(AWidget: TComponent; const APath, AText: string): string;
+{ and back; 0 for a text that is no number }
+function TextNumber(const AText: string): Double;
 { a number as text with a point, whatever the system uses }
 function NumberText(AValue: Double): string;
 

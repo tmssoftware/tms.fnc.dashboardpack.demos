@@ -650,7 +650,7 @@ object Form1: TForm1
         Width = 240
         Height = 160
         TabOrder = 3
-        Title = 'New customers'
+        Title = 'First orders'
         Value = 0.000000000000000000
         PreviousValue = 0.000000000000000000
         Formatting.Decimals = 0

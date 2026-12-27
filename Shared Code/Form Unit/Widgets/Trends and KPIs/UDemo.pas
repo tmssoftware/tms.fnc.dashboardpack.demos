@@ -112,7 +112,8 @@ begin
     for I := 11 downto 1 do
       ACard.History.Add(ALast - AStep * I + AStep * 1.5 * (Random - 0.5));
     ACard.History.Add(ALast);
-    ACard.PreviousValue := ALast - AStep;
+    // the month before in the history
+    ACard.PreviousValue := ACard.History[ACard.History.Count - 2].Value;
     ACard.Value := ALast;
   finally
     ACard.EndUpdate;

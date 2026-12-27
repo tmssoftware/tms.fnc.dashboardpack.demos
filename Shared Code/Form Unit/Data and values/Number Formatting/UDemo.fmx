@@ -114,7 +114,7 @@ object Form1: TForm1
         Size.PlatformDefault = False
         TabOrder = 1
         Text = '1234567.89'
-        OnChange = ValueEditChange
+        OnChangeTracking = ValueEditChange
       end
     end
     object HintLabel: TLabel

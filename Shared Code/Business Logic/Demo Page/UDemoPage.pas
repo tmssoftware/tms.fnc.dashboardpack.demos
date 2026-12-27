@@ -18,26 +18,27 @@ uses
   Winapi.Windows, Winapi.Messages, Winapi.CommCtrl, Winapi.UxTheme, System.SysUtils, System.Types, System.Classes,
   System.Math, Vcl.Controls, Vcl.Forms, Vcl.Graphics, Vcl.StdCtrls, Vcl.ExtCtrls, Vcl.ComCtrls, Vcl.Grids,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCTheme,
-  VCL.TMSFNCDashboardBoard;
+  VCL.TMSFNCDashboardBoard, VCL.TMSFNCWidgetGraphicsTypes;
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Math, FMX.Types, FMX.Controls, FMX.Forms,
   FMX.Graphics, FMX.Objects, FMX.Layouts, FMX.StdCtrls, FMX.Edit, FMX.Controls.Presentation,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCTheme,
-  FMX.TMSFNCDashboardBoard;
+  FMX.TMSFNCDashboardBoard, FMX.TMSFNCWidgetGraphicsTypes;
   {$ENDIF}
 
   {$IFDEF WEBLIB}
   SysUtils, Types, Classes, Math, Web, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls,
   WEBLib.ExtCtrls, WEBLib.ComCtrls, WEBLib.Grids,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCTheme,
-  WEBLib.TMSFNCDashboardBoard;
+  WEBLib.TMSFNCDashboardBoard, WEBLib.TMSFNCWidgetGraphicsTypes;
   {$ENDIF}
 
 const
   CLightTheme = 'Fluent Light';
   CDarkTheme = 'Fluent Dark';
+  CBandKinds: array[TTMSFNCWidgetBandKind] of string = ('Good', 'Warning', 'Bad', 'Custom');
 
 type
   { the bars and the panels of a page: a rectangle or a layout on FMX, a panel on VCL and WEB }
@@ -109,13 +110,15 @@ type
 
 function DemoColor(AToken: TTMSFNCThemeToken): TTMSFNCGraphicsColor;
 { draws one row of a table. AColumns has a letter and a share of the width per column, such as L2R1P1: L left, R right,
-  P a pill in APillColor, S free for the demo. Row 0 is the header }
+  P a pill in APillColor. Row 0 is the header }
 procedure DrawTableRow(AGraphics: TTMSFNCGraphics; AWidth, ARowHeight: Single; ARow: Integer;
   const ATexts: array of string; const AColumns: string; ASelected: Boolean; APillColor: TTMSFNCGraphicsColor);
 { makes a board as high as its tiles }
 procedure FitHeight(ABoard: TTMSFNCDashboardBoard);
 procedure SetText(ALabel: TLabel; const AValue: string); overload;
 procedure SetText(AButton: TButton; const AValue: string); overload;
+{ a table of bands with room for ARows rows, the header included }
+procedure DrawBandTable(AGraphics: TTMSFNCGraphics; AWidth, AHeight: Single; ARows: Integer; ABands: TTMSFNCWidgetBands);
 procedure RedrawBox(ABox: TPaintBox);
 function IsChecked(ACheck: TCheckBox): Boolean;
 procedure SetChecked(ACheck: TCheckBox; AValue: Boolean);
@@ -187,6 +190,23 @@ begin
       align := gtaCenter;
     end;
     AGraphics.DrawText(cell, ATexts[I], False, align, gtaCenter);
+  end;
+end;
+
+procedure DrawBandTable(AGraphics: TTMSFNCGraphics; AWidth, AHeight: Single; ARows: Integer; ABands: TTMSFNCWidgetBands);
+const
+  CColumns = 'R1R1P2L2';
+var
+  I: Integer;
+  band: TTMSFNCWidgetBand;
+begin
+  DrawTableRow(AGraphics, AWidth, AHeight / ARows, 0, ['From', 'To', 'Kind', 'Text'], CColumns, False, gcNull);
+  for I := 0 to Min(ABands.Items.Count, ARows - 1) - 1 do
+  begin
+    band := ABands.Items[I];
+    DrawTableRow(AGraphics, AWidth, AHeight / ARows, I + 1, [Format('%g', [band.StartValue]),
+      Format('%g', [band.EndValue]), CBandKinds[band.Kind], band.Text], CColumns, False,
+      ABands.ColorAt((band.StartValue + band.EndValue) / 2, DemoColor(ttText)));
   end;
 end;
 
@@ -541,7 +561,6 @@ begin
   end;
   TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
   ThemeChanged(Self);
-  FitBoards;
   FitToScreen;
   {$IFDEF VCL}
   FForm.OnMouseWheel := FormMouseWheel;
@@ -563,6 +582,7 @@ begin
   if Assigned(FOnThemeChanged) then
     FOnThemeChanged(Self);
   RedrawPage;
+  FitBoards;
 end;
 
 { what is drawn by code, the tables and the notes of the tiles, takes the new colors too }

@@ -161,7 +161,7 @@ object Form1: TForm1
           Size.PlatformDefault = False
           TabOrder = 1
           Text = ''
-          OnChange = NumberEditChange
+          OnChangeTracking = NumberEditChange
         end
         object TargetLabel: TLabel
           Align = Left
@@ -188,7 +188,7 @@ object Form1: TForm1
           Size.PlatformDefault = False
           TabOrder = 3
           Text = ''
-          OnChange = NumberEditChange
+          OnChangeTracking = NumberEditChange
         end
       end
       object ButtonRow: TLayout
