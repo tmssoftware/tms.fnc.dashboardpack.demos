@@ -106,7 +106,7 @@ const
      Examples: 'Thin bars:BarHeight=12|Thick bars:BarHeight=32|Square:Rounding=0|Without a key:ShowLegend=False'),
     (Group: ''; Control: 'AlarmList'; Title: 'Alarm list';
      About: 'The alarms that are open, the newest first; one click says that you have seen it.';
-     Examples: 'Only to read:AllowAcknowledge=False|Two alarms:MaxCount=2|Without a header:ShowHeader=False'),
+     Examples: 'Only to read:AllowAcknowledge=False|Another button text:AcknowledgeText=Seen|Without a header:ShowHeader=False'),
     (Group: ''; Control: 'Clock'; Title: 'Clock';
      About: 'The time here or in another city, or the time that is left.';
      Examples: 'All digits:ShowAllDigits=True|No second hand:ShowSeconds=False|' +
