@@ -35,17 +35,16 @@ object Form1: TForm1
     end
     object HeaderTools: TLayout
       Align = Right
-      Position.X = 1152.000000000000000000
+      Position.X = 1044.000000000000000000
       Position.Y = 0.000000000000000000
-      Size.Width = 128.000000000000000000
+      Size.Width = 236.000000000000000000
       Size.Height = 56.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 1
-      object ThemeButton: TButton
+      object EditButton: TButton
         Align = Right
         Margins.Left = 12.000000000000000000
         Margins.Top = 12.000000000000000000
-        Margins.Right = 20.000000000000000000
         Margins.Bottom = 12.000000000000000000
         Position.X = 12.000000000000000000
         Position.Y = 0.000000000000000000
@@ -53,6 +52,23 @@ object Form1: TForm1
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family, Style, FontColor]
+        Text = 'Edit'
+        OnClick = EditButtonClick
+      end
+      object ThemeButton: TButton
+        Align = Right
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 20.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 120.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 96.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
         TextSettings.Font.Size = 12.000000000000000000
         StyledSettings = [Family, Style, FontColor]
         Text = 'Light / dark'
@@ -258,6 +274,7 @@ object Form1: TForm1
           Size.Height = 540.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
+          OnLayoutChanged = BoardResize
           Columns = 4
           RowHeight = 170
           Margin = 10
@@ -535,6 +552,7 @@ object Form1: TForm1
           Size.Height = 540.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
+          OnLayoutChanged = BoardResize
           Columns = 4
           RowHeight = 170
           Margin = 10
@@ -813,6 +831,7 @@ object Form1: TForm1
           Size.Height = 540.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
+          OnLayoutChanged = BoardResize
           Columns = 4
           RowHeight = 170
           Margin = 10

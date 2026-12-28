@@ -45,13 +45,34 @@ object Form1: TForm1
     end
     object HeaderTools: TPanel
       Align = alRight
-      Left = 1152
+      Left = 1044
       Top = 0
-      Width = 128
+      Width = 236
       Height = 56
       BorderStyle = bsNone
       ShowCaption = False
       TabOrder = 0
+      object EditButton: TButton
+        Align = alRight
+        AlignWithMargins = True
+        Margins.Left = 12
+        Margins.Top = 12
+        Margins.Right = 0
+        Margins.Bottom = 12
+        Left = 12
+        Top = 0
+        Width = 96
+        Height = 32
+        TabOrder = 0
+        Caption = 'Edit'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+        OnClick = EditButtonClick
+      end
       object ThemeButton: TButton
         Align = alRight
         AlignWithMargins = True
@@ -59,11 +80,11 @@ object Form1: TForm1
         Margins.Top = 12
         Margins.Right = 20
         Margins.Bottom = 12
-        Left = 12
+        Left = 120
         Top = 0
         Width = 96
         Height = 32
-        TabOrder = 0
+        TabOrder = 1
         Caption = 'Light / dark'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
@@ -331,6 +352,7 @@ object Form1: TForm1
           Width = 222
           Height = 540
           TabOrder = 0
+          OnLayoutChanged = BoardResize
           Columns = 4
           RowHeight = 170
           Margin = 10
@@ -609,6 +631,7 @@ object Form1: TForm1
           Width = 372
           Height = 540
           TabOrder = 0
+          OnLayoutChanged = BoardResize
           Columns = 4
           RowHeight = 170
           Margin = 10
@@ -887,6 +910,7 @@ object Form1: TForm1
           Width = 582
           Height = 540
           TabOrder = 0
+          OnLayoutChanged = BoardResize
           Columns = 4
           RowHeight = 170
           Margin = 10

@@ -3,7 +3,8 @@
 { TMS FNC Dashboard Pack - Trends and KPIs
 
   KPI cards that know if higher or lower is better, the four kinds of sparkline, a trend indicator and two
-  distributions. New values gives every widget new numbers.
+  distributions. The first card has a target. Point at a line, a bar or a funnel step to read its value; New values
+  gives every widget new numbers.
 
   The page is designed in UDemo.fmx (FMX) and UDemo.dfm (VCL, WEB); UDemoPage gives it the colors of the theme. }
 

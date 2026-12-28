@@ -78,7 +78,7 @@ type
     ScrollCheck: TCheckBox;
     procedure FormCreate(Sender: TObject);
     procedure ThemeButtonClick(Sender: TObject);
-    procedure StripItemClick(Sender: TObject; AIndex: Integer);
+    procedure StripItemClick(Sender: TObject; AItemIndex: Integer);
     procedure StateButtonClick(Sender: TObject);
     procedure LCDEditChange(Sender: TObject);
     procedure BarBarChange(Sender: TObject);
@@ -87,7 +87,7 @@ type
     procedure TimerTimer(Sender: TObject);
   private
     FPage: TDemoPage;
-    procedure ShowState(AIndex: Integer);
+    procedure ShowState(AItemIndex: Integer);
   end;
 
 var
@@ -137,12 +137,12 @@ begin
   ShowState(Strip.Items.Count - 1);
 end;
 
-procedure TForm1.StripItemClick(Sender: TObject; AIndex: Integer);
+procedure TForm1.StripItemClick(Sender: TObject; AItemIndex: Integer);
 begin
-  ShowState(AIndex);
+  ShowState(AItemIndex);
 end;
 
-procedure TForm1.ShowState(AIndex: Integer);
+procedure TForm1.ShowState(AItemIndex: Integer);
 var
   I, good: Integer;
 begin
@@ -151,7 +151,7 @@ begin
     if Strip.Items[I].State = wssGood then
       Inc(good);
   Strip.Summary := good;
-  SetText(StateLabel, Format('%s: %s', [Strip.Items[AIndex].Text, CStateTexts[Strip.Items[AIndex].State]]));
+  SetText(StateLabel, Format('%s: %s', [Strip.Items[AItemIndex].Text, CStateTexts[Strip.Items[AItemIndex].State]]));
 end;
 
 { a time shows as a time, anything else as a number }

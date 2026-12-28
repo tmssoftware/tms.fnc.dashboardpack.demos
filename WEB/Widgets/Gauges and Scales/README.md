@@ -7,11 +7,12 @@ Open `TMSWeb_FNCGaugesAndScales.dproj`.
 ## Try this
 
 - Move the value in the header.
-- Drag the target of the set point.
+- Drag the set point.
 - The logarithmic dial shows 1 to 10,000.
 
 ## In the code
 
-`Bands` gives the colored ranges, `ExtraNeedles` the second needle.
+`Bands` gives the colored ranges, `ExtraNeedles` the second needle and `Shape` the form of a needle.
+`AllowSetPointDrag` lets the user drag the set point, `OnSetPointChange` tells about it.
 
 The form and its code are in `Shared Code\Form Unit\Widgets\Gauges and Scales`, the same for FMX, VCL and WEB.

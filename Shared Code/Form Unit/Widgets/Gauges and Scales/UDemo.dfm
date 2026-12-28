@@ -260,6 +260,7 @@ object Form1: TForm1
         Height = 160
         Hint = '180 degrees'
         TabOrder = 1
+        Needle.Shape = gnsTapered
         Value = 62.000000000000000000
         ValueFormat = '0'
         GaugeValuesFormat = '0'
@@ -289,6 +290,7 @@ object Form1: TForm1
         Height = 160
         Hint = '1 to 10,000'
         TabOrder = 2
+        Needle.Shape = gnsArrow
         Value = 2.479999999999999982
         ValueFormat = '0'
         GaugeValuesFormat = '0'
@@ -341,6 +343,7 @@ object Form1: TForm1
         ExtraNeedles = <
           item
             Value = 85.000000000000000000
+            Shape = gnsMarker
           end>
         DialText = 'highest 85'
       end
@@ -425,8 +428,8 @@ object Form1: TForm1
         SetPoint = 80.000000000000000000
         Formatting.Decimals = 0
         CaptionOptions.Position = cpNone
-        OnMouseDown = SetPointRingMouseDown
-        OnMouseMove = SetPointRingMouseMove
+        AllowSetPointDrag = True
+        OnSetPointChange = SetPointRingSetPointChange
       end
       object Arrow: TTMSFNCWidgetArrow
         Left = 0
