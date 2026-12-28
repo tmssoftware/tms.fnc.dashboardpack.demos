@@ -2,8 +2,8 @@
 
 { TMS FNC Dashboard Pack - Trends and KPIs
 
-  KPI cards that know if higher or lower is better, the four kinds of sparkline, a trend indicator and two
-  distributions. The first card has a target. Point at a line, a bar or a funnel step to read its value; New values
+  KPI cards that know if higher or lower is better, the four kinds of sparkline, a trend indicator, two distributions
+  and a ranking list. The first card has a target. Point at a line, a bar or a funnel step to read its value; New values
   gives every widget new numbers.
 
   The page is designed in UDemo.fmx (FMX) and UDemo.dfm (VCL, WEB); UDemoPage gives it the colors of the theme. }
@@ -17,6 +17,7 @@ uses
   VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCDashboardBoard,
   VCL.TMSFNCWidgetDistributionIndicator, VCL.TMSFNCWidgetGraphicsTypes, VCL.TMSFNCWidgetKPICard,
   VCL.TMSFNCWidgetSparkline, VCL.TMSFNCWidgetTrendIndicator,
+  VCL.TMSFNCWidgetRanking,
   {$ENDIF}
 
   {$IFDEF FMX}
@@ -25,6 +26,7 @@ uses
   FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme,
   FMX.TMSFNCDashboardBoard, FMX.TMSFNCWidgetDistributionIndicator, FMX.TMSFNCWidgetGraphicsTypes,
   FMX.TMSFNCWidgetKPICard, FMX.TMSFNCWidgetSparkline, FMX.TMSFNCWidgetTrendIndicator,
+  FMX.TMSFNCWidgetRanking,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
@@ -33,6 +35,7 @@ uses
   WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCTheme, WEBLib.TMSFNCDashboardBoard,
   WEBLib.TMSFNCWidgetDistributionIndicator, WEBLib.TMSFNCWidgetGraphicsTypes, WEBLib.TMSFNCWidgetKPICard,
   WEBLib.TMSFNCWidgetSparkline, WEBLib.TMSFNCWidgetTrendIndicator,
+  WEBLib.TMSFNCWidgetRanking,
   {$ENDIF}
   UDemoPage;
 
@@ -62,6 +65,7 @@ type
     Trend: TTMSFNCWidgetTrendIndicator;
     Funnel: TTMSFNCWidgetDistributionIndicator;
     OneBar: TTMSFNCWidgetDistributionIndicator;
+    Teams: TTMSFNCWidgetRanking;
     procedure FormCreate(Sender: TObject);
     procedure ThemeButtonClick(Sender: TObject);
     procedure NewButtonClick(Sender: TObject);
@@ -156,6 +160,14 @@ begin
     Funnel.Values[I].Value := 100 - I * 24 + Random(12);
   for I := 0 to OneBar.Values.Count - 1 do
     OneBar.Values[I].Value := 40 - I * 9 + Random(8);
+
+  Teams.BeginUpdate;
+  // the rank before the new values: the list shows who went up or down
+  for I := 0 to Teams.Items.Count - 1 do
+    Teams.Items[I].PreviousRank := Teams.RankOf(I);
+  for I := 0 to Teams.Items.Count - 1 do
+    Teams.Items[I].Value := 1500 + Random(3500);
+  Teams.EndUpdate;
 end;
 
 procedure TForm1.ThemeButtonClick(Sender: TObject);

@@ -1110,36 +1110,52 @@ object Form1: TForm1
             Title = 'Gauge'
           end
           item
-            Control = LinearGauge
+            Control = DualGauge
             Column = 3
+            ColSpan = 3
+            RowSpan = 1
+            Title = 'Dual gauge'
+          end
+          item
+            Control = LinearGauge
+            Column = 6
             ColSpan = 3
             RowSpan = 1
             Title = 'Linear gauge'
           end
           item
             Control = BulletGraph
-            Column = 6
+            Column = 9
             ColSpan = 3
             RowSpan = 1
             Title = 'Bullet graph'
           end
           item
             Control = SetPointRing
-            Column = 9
+            Row = 1
             ColSpan = 3
             RowSpan = 1
             Title = 'Set point'
           end
           item
             Control = Arrow
+            Column = 3
             Row = 1
             ColSpan = 3
             RowSpan = 1
             Title = 'Arrow'
           end
           item
+            Control = Compass
+            Column = 6
+            Row = 1
+            ColSpan = 3
+            RowSpan = 1
+            Title = 'Compass'
+          end
+          item
             Control = Progress
-            Column = 3
+            Column = 9
             Row = 1
             ColSpan = 3
             RowSpan = 1
@@ -1147,22 +1163,22 @@ object Form1: TForm1
           end
           item
             Control = MultiProgress
-            Column = 6
-            Row = 1
+            Row = 2
             ColSpan = 3
             RowSpan = 1
             Title = 'Multi progress'
           end
           item
             Control = MarqueeProgress
-            Column = 9
-            Row = 1
+            Column = 3
+            Row = 2
             ColSpan = 3
             RowSpan = 1
             Title = 'Marquee progress'
           end
           item
             Control = MarqueeContinuous
+            Column = 6
             Row = 2
             ColSpan = 3
             RowSpan = 1
@@ -1170,7 +1186,7 @@ object Form1: TForm1
           end
           item
             Control = KPICard
-            Column = 3
+            Column = 9
             Row = 2
             ColSpan = 3
             RowSpan = 1
@@ -1178,70 +1194,100 @@ object Form1: TForm1
           end
           item
             Control = Sparkline
-            Column = 6
-            Row = 2
+            Row = 3
             ColSpan = 3
             RowSpan = 1
             Title = 'Sparkline'
           end
           item
             Control = Trend
-            Column = 9
-            Row = 2
+            Column = 3
+            Row = 3
             ColSpan = 3
             RowSpan = 1
             Title = 'Trend indicator'
           end
           item
             Control = Distribution
+            Column = 6
             Row = 3
             ColSpan = 3
             RowSpan = 1
             Title = 'Distribution'
           end
           item
-            Control = StatusLight
-            Column = 3
+            Control = Ranking
+            Column = 9
             Row = 3
+            ColSpan = 3
+            RowSpan = 1
+            Title = 'Ranking list'
+          end
+          item
+            Control = StatusLight
+            Row = 4
             ColSpan = 3
             RowSpan = 1
             Title = 'Status light'
           end
           item
             Control = StatusStrip
-            Column = 6
-            Row = 3
+            Column = 3
+            Row = 4
             ColSpan = 3
             RowSpan = 1
             Title = 'Status strip'
           end
           item
-            Control = LCDLabel
+            Control = StateTimeline
+            Column = 6
+            Row = 4
+            ColSpan = 3
+            RowSpan = 1
+            Title = 'State timeline'
+          end
+          item
+            Control = AlarmList
             Column = 9
-            Row = 3
+            Row = 4
+            ColSpan = 3
+            RowSpan = 1
+            Title = 'Alarm list'
+          end
+          item
+            Control = Clock
+            Row = 5
+            ColSpan = 3
+            RowSpan = 1
+            Title = 'Clock'
+          end
+          item
+            Control = LCDLabel
+            Column = 3
+            Row = 5
             ColSpan = 3
             RowSpan = 1
             Title = 'LCD label'
           end
           item
             Control = LEDBar
-            Row = 4
+            Column = 6
+            Row = 5
             ColSpan = 3
             RowSpan = 1
             Title = 'LED bar'
           end
           item
             Control = LEDScope
-            Column = 3
-            Row = 4
+            Column = 9
+            Row = 5
             ColSpan = 3
             RowSpan = 1
             Title = 'LED scope'
           end
           item
             Control = MatrixLabel
-            Column = 6
-            Row = 4
+            Row = 6
             ColSpan = 3
             RowSpan = 1
             Title = 'Matrix label'
@@ -1792,6 +1838,180 @@ object Form1: TForm1
           Text = 'HELLO'
           Leds = 6
           Appearance.LedStyle = mls14x20
+        end
+        object DualGauge: TTMSFNCWidgetDualGauge
+          Left = 0
+          Top = 0
+          Width = 240
+          Height = 160
+          TabOrder = 19
+          OuterScale.Maximum = 240.0
+          OuterScale.DivisionCount = 6
+          OuterScale.UnitText = 'km/h'
+          OuterScale.Value = 96.0
+          InnerScale.Maximum = 8.0
+          InnerScale.UnitText = 'x1000 rpm'
+          InnerScale.Value = 2.4
+        end
+        object Compass: TTMSFNCWidgetCompass
+          Left = 0
+          Top = 0
+          Width = 240
+          Height = 160
+          TabOrder = 20
+          Heading = 225.0
+          Value = 18.0
+          ValueUnit = 'km/h'
+          Kind = wcoEdgeMark
+        end
+        object Ranking: TTMSFNCWidgetRanking
+          Left = 0
+          Top = 0
+          Width = 240
+          Height = 160
+          TabOrder = 21
+          Caption = 'Best sellers'
+          Items = <
+            item
+              Text = 'Coffee'
+              Value = 4820.0
+              PreviousRank = 1
+            end
+            item
+              Text = 'Tea'
+              Value = 3910.0
+              PreviousRank = 3
+            end
+            item
+              Text = 'Juice'
+              Value = 3150.0
+              PreviousRank = 2
+            end
+            item
+              Text = 'Water'
+              Value = 1870.0
+              PreviousRank = 4
+            end
+            item
+              Text = 'Milk'
+              Value = 1240.0
+              PreviousRank = 5
+            end>
+        end
+        object StateTimeline: TTMSFNCWidgetStateTimeline
+          Left = 0
+          Top = 0
+          Width = 240
+          Height = 160
+          TabOrder = 22
+          Caption = 'Machines today'
+          States = <
+            item
+              Name = 'Running'
+            end
+            item
+              Name = 'Slow'
+              Kind = wbkWarning
+            end
+            item
+              Name = 'Stopped'
+              Kind = wbkBad
+            end
+            item
+              Name = 'Cleaning'
+              Kind = wbkCustom
+              Color = 11829830
+            end>
+          Rows = <
+            item
+              Caption = 'Press 1'
+              Items = <
+                item
+                  StartTime = 46388.000000
+                  EndTime = 46388.375000
+                  State = 'Running'
+                end
+                item
+                  StartTime = 46388.375000
+                  EndTime = 46388.437500
+                  State = 'Slow'
+                end
+                item
+                  StartTime = 46388.437500
+                  EndTime = 46389.000000
+                  State = 'Running'
+                end>
+            end
+            item
+              Caption = 'Press 2'
+              Items = <
+                item
+                  StartTime = 46388.000000
+                  EndTime = 46388.541667
+                  State = 'Running'
+                end
+                item
+                  StartTime = 46388.541667
+                  EndTime = 46388.604167
+                  State = 'Stopped'
+                end
+                item
+                  StartTime = 46388.604167
+                  EndTime = 46389.000000
+                  State = 'Running'
+                end>
+            end
+            item
+              Caption = 'Oven'
+              Items = <
+                item
+                  StartTime = 46388.000000
+                  EndTime = 46388.666667
+                  State = 'Running'
+                end
+                item
+                  StartTime = 46388.666667
+                  EndTime = 46388.750000
+                  State = 'Cleaning'
+                end
+                item
+                  StartTime = 46388.750000
+                  EndTime = 46389.000000
+                  State = 'Running'
+                end>
+            end>
+        end
+        object AlarmList: TTMSFNCWidgetAlarmList
+          Left = 0
+          Top = 0
+          Width = 240
+          Height = 160
+          TabOrder = 23
+          Caption = 'Alarms'
+          Items = <
+            item
+              Severity = wasHigh
+              Text = 'Temperature too high'
+              Source = 'Oven'
+            end
+            item
+              Severity = wasMedium
+              Text = 'Oil change due'
+              Source = 'Press 1'
+            end
+            item
+              Severity = wasInfo
+              Text = 'Shift changed'
+              Source = 'Press 2'
+              Acknowledged = True
+            end>
+        end
+        object Clock: TTMSFNCWidgetClock
+          Left = 0
+          Top = 0
+          Width = 240
+          Height = 160
+          TabOrder = 24
         end
       end
     end

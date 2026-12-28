@@ -2,8 +2,8 @@
 
 { TMS FNC Dashboard Pack - Status and Displays
 
-  Status lights and a status strip, and the LED and LCD displays. Set a state, type a text or a time, and move the
-  LED bar.
+  Status lights, a status strip, a state timeline and an alarm list, and the LED and LCD displays. Set a state, type a
+  text or a time, and move the LED bar. A warning or an error comes into the alarm list too.
 
   The page is designed in UDemo.fmx (FMX) and UDemo.dfm (VCL, WEB); UDemoPage gives it the colors of the theme. }
 
@@ -16,6 +16,7 @@ uses
   VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCDashboardBoard,
   VCL.TMSFNCWidgetGraphicsTypes, VCL.TMSFNCWidgetLCDLabel, VCL.TMSFNCWidgetLEDBar, VCL.TMSFNCWidgetLEDScope,
   VCL.TMSFNCWidgetMatrixLabel, VCL.TMSFNCWidgetStatusLight, VCL.TMSFNCWidgetStatusStrip,
+  VCL.TMSFNCWidgetStateTimeline, VCL.TMSFNCWidgetAlarmList,
   {$ENDIF}
 
   {$IFDEF FMX}
@@ -25,6 +26,7 @@ uses
   FMX.TMSFNCTheme, FMX.TMSFNCDashboardBoard, FMX.TMSFNCWidgetGraphicsTypes, FMX.TMSFNCWidgetLCDLabel,
   FMX.TMSFNCWidgetLEDBar, FMX.TMSFNCWidgetLEDScope, FMX.TMSFNCWidgetMatrixLabel, FMX.TMSFNCWidgetStatusLight,
   FMX.TMSFNCWidgetStatusStrip,
+  FMX.TMSFNCWidgetStateTimeline, FMX.TMSFNCWidgetAlarmList,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
@@ -34,6 +36,7 @@ uses
   WEBLib.TMSFNCWidgetGraphicsTypes, WEBLib.TMSFNCWidgetLCDLabel, WEBLib.TMSFNCWidgetLEDBar,
   WEBLib.TMSFNCWidgetLEDScope, WEBLib.TMSFNCWidgetMatrixLabel, WEBLib.TMSFNCWidgetStatusLight,
   WEBLib.TMSFNCWidgetStatusStrip,
+  WEBLib.TMSFNCWidgetStateTimeline, WEBLib.TMSFNCWidgetAlarmList,
   {$ENDIF}
   UDemoPage;
 
@@ -76,6 +79,8 @@ type
     MatrixTextLabel: TLabel;
     MatrixEdit: TEdit;
     ScrollCheck: TCheckBox;
+    Timeline: TTMSFNCWidgetStateTimeline;
+    Alarms: TTMSFNCWidgetAlarmList;
     procedure FormCreate(Sender: TObject);
     procedure ThemeButtonClick(Sender: TObject);
     procedure StripItemClick(Sender: TObject; AItemIndex: Integer);
@@ -118,6 +123,8 @@ begin
       Strip.Push(wssGood, Format('%d hours ago', [24 - I]));
     end;
   Strip.Summary := 22;
+  Alarms.Push(wasHigh, 'Server down', 'Server 1');
+  Alarms.Push(wasMedium, 'Server slow', 'Server 1');
   TimerTimer(Self);
 end;
 
@@ -134,6 +141,10 @@ begin
     state := wssBad;
   Strip.Items[Strip.Items.Count - 1].State := state;
   Light.State := state;
+  if state = wssBad then
+    Alarms.Push(wasHigh, 'Server down', 'Server 1')
+  else if state = wssWarning then
+    Alarms.Push(wasMedium, 'Server slow', 'Server 1');
   ShowState(Strip.Items.Count - 1);
 end;
 

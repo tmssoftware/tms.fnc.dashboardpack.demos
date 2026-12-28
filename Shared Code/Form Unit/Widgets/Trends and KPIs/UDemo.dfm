@@ -266,6 +266,13 @@ object Form1: TForm1
           ColSpan = 4
           RowSpan = 1
           Title = 'Distribution'
+        end
+        item
+          Control = Teams
+          Row = 3
+          ColSpan = 12
+          RowSpan = 1
+          Title = 'Ranking list'
         end>
       Columns = 12
       RowHeight = 214
@@ -439,6 +446,32 @@ object Form1: TForm1
             Text = 'D'
           end>
         Border.Kind = gskNone
+      end
+      object Teams: TTMSFNCWidgetRanking
+        Left = 0
+        Top = 0
+        Width = 240
+        Height = 160
+        TabOrder = 4
+        Hint = 'who is first'
+        Formatting.Prefix = '$'
+        Items = <
+          item
+            Text = 'North'
+            Value = 4820.000000000000000000
+          end
+          item
+            Text = 'South'
+            Value = 3910.000000000000000000
+          end
+          item
+            Text = 'East'
+            Value = 3150.000000000000000000
+          end
+          item
+            Text = 'West'
+            Value = 1870.000000000000000000
+          end>
       end
     end
   end

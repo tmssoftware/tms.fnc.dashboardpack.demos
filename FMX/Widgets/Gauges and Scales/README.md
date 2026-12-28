@@ -1,6 +1,6 @@
 # TMS FNC Dashboard Pack - Gauges and Scales (FMX)
 
-Dials, scales, a bullet graph, a set point and an arrow, all on one value.
+Dials, scales, a bullet graph, a set point, an arrow, a dual gauge and a compass, all on one value.
 
 Open `Demo.dproj`.
 
@@ -12,7 +12,7 @@ Open `Demo.dproj`.
 
 ## In the code
 
-`Bands` gives the colored ranges, `ExtraNeedles` the second needle and `Shape` the form of a needle.
+`DialShape` makes a gauge half round. `Bands` gives the colored ranges, `ExtraNeedles` the second needle and `Shape` the form of a needle.
 `AllowSetPointDrag` lets the user drag the set point, `OnSetPointChange` tells about it.
 
 The form and its code are in `Shared Code\Form Unit\Widgets\Gauges and Scales`, the same for FMX, VCL and WEB.

@@ -211,6 +211,21 @@ object Form1: TForm1
           ColSpan = 4
           RowSpan = 1
           Title = 'Arrow'
+        end
+        item
+          Control = Dual
+          Row = 2
+          ColSpan = 10
+          RowSpan = 1
+          Title = 'Dual gauge'
+        end
+        item
+          Control = Course
+          Column = 10
+          Row = 2
+          ColSpan = 10
+          RowSpan = 1
+          Title = 'Compass'
         end>
       Columns = 20
       RowHeight = 250
@@ -280,8 +295,7 @@ object Form1: TForm1
             EndValue = 100.000000000000000000
             Kind = wbkBad
           end>
-        Arc.StartAngle = 180
-        Arc.StopAngle = 360
+        DialShape = gdsHalf
       end
       object LogGauge: TTMSFNCWidgetGauge
         Left = 0
@@ -443,6 +457,32 @@ object Form1: TForm1
         Formatting.Decimals = 0
         Formatting.Suffix = #176
         Border.Kind = gskNone
+        ValueAnimation.Active = True
+      end
+      object Dual: TTMSFNCWidgetDualGauge
+        Left = 0
+        Top = 0
+        Width = 240
+        Height = 160
+        TabOrder = 9
+        Hint = 'two scales'
+        OuterScale.UnitText = '%'
+        OuterScale.DivisionCount = 5
+        OuterScale.Value = 62.000000000000000000
+        InnerScale.Maximum = 40.000000000000000000
+        InnerScale.UnitText = #176'C'
+        InnerScale.Value = 24.800000000000000000
+        ValueAnimation.Active = True
+      end
+      object Course: TTMSFNCWidgetCompass
+        Left = 0
+        Top = 0
+        Width = 240
+        Height = 160
+        TabOrder = 10
+        Hint = 'a full turn'
+        Heading = 223.200000000000000000
+        ShowDegrees = True
         ValueAnimation.Active = True
       end
     end
