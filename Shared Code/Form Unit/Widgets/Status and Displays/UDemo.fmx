@@ -1,0 +1,699 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Dashboard Pack - Status and Displays'
+  ClientHeight = 660
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleLabel: TLabel
+      Align = Left
+      Margins.Left = 20.000000000000000000
+      Position.X = 20.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 190.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      TextSettings.Font.Size = 17.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Status and displays'
+      WordWrap = False
+    end
+    object HeaderTools: TLayout
+      Align = Right
+      Position.X = 1152.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 128.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object ThemeButton: TButton
+        Align = Right
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 20.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 96.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family, Style, FontColor]
+        Text = 'Light / dark'
+        OnClick = ThemeButtonClick
+      end
+    end
+  end
+  object HeaderLine: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Kind = None
+  end
+  object BoardScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 600.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object Board: TTMSFNCDashboardBoard
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1280.000000000000000000
+      Size.Height = 600.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = Light
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Status light'
+        end
+        item
+          Control = LightList
+          Column = 3
+          ColSpan = 3
+          RowSpan = 1
+          Title = 'Status light'
+        end
+        item
+          Control = StripPanel
+          Column = 6
+          ColSpan = 6
+          RowSpan = 1
+          Title = 'Status strip'
+        end
+        item
+          Control = DisplaysBoard
+          Row = 1
+          ColSpan = 12
+          RowSpan = 1
+          Title = 'Displays'
+        end
+        item
+          Control = Timeline
+          Row = 2
+          ColSpan = 6
+          RowSpan = 1
+          Title = 'State timeline'
+        end
+        item
+          Control = Alarms
+          Column = 6
+          Row = 2
+          ColSpan = 6
+          RowSpan = 1
+          Title = 'Alarm list'
+        end>
+      Columns = 12
+      RowHeight = 260
+      Margin = 20
+      Breakpoints = <
+        item
+          MaxWidth = 760
+          Columns = 6
+        end>
+      object Light: TTMSFNCWidgetStatusLight
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'one lit lamp'
+        TabOrder = 0
+        State = wssGood
+        Stroke.Kind = gskNone
+      end
+      object LightList: TRectangle
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 200.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'a list'
+        Stroke.Kind = None
+        object LightA: TTMSFNCWidgetStatusLight
+          Align = Top
+          Margins.Top = 6.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 6.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Kind = wslDot
+          Text = 'Item A'
+          State = wssGood
+          Orientation = wsoHorizontal
+          Stroke.Kind = gskNone
+        end
+        object LightB: TTMSFNCWidgetStatusLight
+          Align = Top
+          Margins.Top = 6.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 48.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Kind = wslDot
+          Text = 'Item B'
+          State = wssWarning
+          Orientation = wsoHorizontal
+          Stroke.Kind = gskNone
+        end
+        object LightC: TTMSFNCWidgetStatusLight
+          Align = Top
+          Margins.Top = 6.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 90.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Kind = wslDot
+          Text = 'Item C'
+          State = wssBad
+          Orientation = wsoHorizontal
+          Stroke.Kind = gskNone
+        end
+      end
+      object StripPanel: TRectangle
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 580.000000000000000000
+        Size.Height = 200.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'one block per hour, click a block'
+        Stroke.Kind = None
+        object Strip: TTMSFNCWidgetStatusStrip
+          Align = Top
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 580.000000000000000000
+          Size.Height = 130.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Caption = 'Last 24 hours'
+          SummaryFormat = '%.0f of 24 good'
+          MaxCount = 24
+          Stroke.Kind = gskNone
+          OnItemClick = StripItemClick
+        end
+        object StateRow: TLayout
+          Align = Top
+          Margins.Top = 10.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 144.000000000000000000
+          Size.Width = 580.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          object GoodButton: TButton
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 80.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family, Style, FontColor]
+            Text = 'Good'
+            OnClick = StateButtonClick
+          end
+          object WarningButton: TButton
+            Align = Left
+            Margins.Left = 8.000000000000000000
+            Position.X = 88.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 80.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family, Style, FontColor]
+            Text = 'Warning'
+            OnClick = StateButtonClick
+          end
+          object ErrorButton: TButton
+            Align = Left
+            Margins.Left = 8.000000000000000000
+            Position.X = 176.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 80.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family, Style, FontColor]
+            Text = 'Error'
+            OnClick = StateButtonClick
+          end
+          object StateLabel: TLabel
+            Align = Left
+            Margins.Left = 8.000000000000000000
+            Position.X = 264.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 240.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            Tag = 1
+            TabOrder = 3
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family]
+            Text = 'sets the last block'
+            WordWrap = False
+          end
+        end
+      end
+      object DisplaysBoard: TTMSFNCDashboardBoard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'LED and LCD look, the same in every theme'
+        TabOrder = 3
+        Tiles = <
+          item
+            Control = LCDPanel
+            ColSpan = 1
+            RowSpan = 1
+            Title = 'LCD label'
+          end
+          item
+            Control = LEDBarPanel
+            Column = 1
+            ColSpan = 1
+            RowSpan = 1
+            Title = 'LED bar'
+          end
+          item
+            Control = ScopePanel
+            Column = 2
+            ColSpan = 1
+            RowSpan = 1
+            Title = 'LED scope'
+          end
+          item
+            Control = MatrixPanel
+            Column = 3
+            ColSpan = 1
+            RowSpan = 1
+            Title = 'Matrix label'
+          end>
+        Columns = 4
+        RowHeight = 210
+        Gap = 12
+        Margin = 0
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Appearance.TileFill.Kind = gfkNone
+        Appearance.TileStroke.Kind = gskNone
+        Appearance.TilePadding = 0
+        Appearance.HeaderHeight = 20
+        object LCDPanel: TRectangle
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 280.000000000000000000
+          Size.Height = 220.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object LCD: TTMSFNCWidgetLCDLabel
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 4.000000000000000000
+            Size.Width = 280.000000000000000000
+            Size.Height = 120.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Caption.ValueType = vtDateTime
+            Caption.TimeFormat = 'hh:nn'
+            Caption.TimeValue = 0.531250000000000000
+          end
+          object LCDTextLabel: TLabel
+            Align = Top
+            Margins.Top = 10.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 134.000000000000000000
+            Size.Width = 280.000000000000000000
+            Size.Height = 18.000000000000000000
+            Size.PlatformDefault = False
+            Tag = 1
+            TabOrder = 1
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family]
+            Text = 'Text: a time or a number'
+            WordWrap = False
+          end
+          object LCDEdit: TEdit
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 156.000000000000000000
+            Size.Width = 280.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            Text = '12:45'
+            OnChangeTracking = LCDEditChange
+          end
+        end
+        object LEDBarPanel: TRectangle
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 280.000000000000000000
+          Size.Height = 220.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object Bar: TTMSFNCWidgetLEDBar
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 4.000000000000000000
+            Size.Width = 280.000000000000000000
+            Size.Height = 60.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Spacing = 3
+            Leds = <
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end
+              item
+              end>
+            Value = 13
+            Bands.Items = <
+              item
+                StartValue = 0.000000000000000000
+                EndValue = 12.000000000000000000
+                Kind = wbkGood
+              end
+              item
+                StartValue = 12.000000000000000000
+                EndValue = 16.000000000000000000
+                Kind = wbkWarning
+              end
+              item
+                StartValue = 16.000000000000000000
+                EndValue = 20.000000000000000000
+                Kind = wbkBad
+              end>
+            ValueAnimation.Active = True
+          end
+          object BarLabel: TLabel
+            Align = Top
+            Margins.Top = 40.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 104.000000000000000000
+            Size.Width = 280.000000000000000000
+            Size.Height = 18.000000000000000000
+            Size.PlatformDefault = False
+            Tag = 1
+            TabOrder = 1
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family]
+            Text = 'Value '#183' 65 %'
+            WordWrap = False
+          end
+          object BarBar: TTrackBar
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 126.000000000000000000
+            Size.Width = 280.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            CanParentFocus = True
+            Orientation = Horizontal
+            Min = 0.000000000000000000
+            Max = 100.000000000000000000
+            Value = 65.000000000000000000
+            OnChange = BarBarChange
+          end
+        end
+        object ScopePanel: TRectangle
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 280.000000000000000000
+          Size.Height = 220.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object Scope: TTMSFNCWidgetLEDScope
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 4.000000000000000000
+            Size.Width = 280.000000000000000000
+            Size.Height = 120.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            DefaultChannel.Steps = 12
+            Count = 14
+            Bands.Items = <
+              item
+                StartValue = 0.000000000000000000
+                EndValue = 8.000000000000000000
+                Kind = wbkGood
+              end
+              item
+                StartValue = 8.000000000000000000
+                EndValue = 10.000000000000000000
+                Kind = wbkWarning
+              end
+              item
+                StartValue = 10.000000000000000000
+                EndValue = 12.000000000000000000
+                Kind = wbkBad
+              end>
+          end
+        end
+        object MatrixPanel: TRectangle
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 280.000000000000000000
+          Size.Height = 220.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object Matrix: TTMSFNCWidgetMatrixLabel
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 4.000000000000000000
+            Size.Width = 280.000000000000000000
+            Size.Height = 60.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Text = 'HELLO'
+            Leds = 6
+            Appearance.LedStyle = mls14x20
+            Scroll.Interval = 200
+          end
+          object MatrixTextLabel: TLabel
+            Align = Top
+            Margins.Top = 40.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 104.000000000000000000
+            Size.Width = 280.000000000000000000
+            Size.Height = 18.000000000000000000
+            Size.PlatformDefault = False
+            Tag = 1
+            TabOrder = 1
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family]
+            Text = 'Text'
+            WordWrap = False
+          end
+          object MatrixEdit: TEdit
+            Align = Top
+            Margins.Top = 4.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 126.000000000000000000
+            Size.Width = 280.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            Text = 'HELLO'
+            OnChangeTracking = MatrixEditChange
+          end
+          object ScrollCheck: TCheckBox
+            Align = Top
+            Margins.Top = 8.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 162.000000000000000000
+            Size.Width = 280.000000000000000000
+            Size.Height = 24.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 3
+            TextSettings.Font.Size = 12.000000000000000000
+            StyledSettings = [Family, Style, FontColor]
+            Text = 'Scroll'
+            OnChange = ScrollCheckChange
+          end
+        end
+      end
+      object Timeline: TTMSFNCWidgetStateTimeline
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Hint = 'point at a bar'
+        States = <
+          item
+            Name = 'Running'
+          end
+          item
+            Name = 'Slow'
+            Kind = wbkWarning
+          end
+          item
+            Name = 'Stopped'
+            Kind = wbkBad
+          end>
+        Rows = <
+          item
+            Caption = 'Press 1'
+            Items = <
+              item
+                StartTime = 46388.000000000000000000
+                EndTime = 46388.375000000000000000
+                State = 'Running'
+              end
+              item
+                StartTime = 46388.375000000000000000
+                EndTime = 46388.437500000000000000
+                State = 'Slow'
+              end
+              item
+                StartTime = 46388.437500000000000000
+                EndTime = 46389.000000000000000000
+                State = 'Running'
+              end>
+          end
+          item
+            Caption = 'Press 2'
+            Items = <
+              item
+                StartTime = 46388.000000000000000000
+                EndTime = 46388.541667000000000000
+                State = 'Running'
+              end
+              item
+                StartTime = 46388.541667000000000000
+                EndTime = 46388.604167000000000000
+                State = 'Stopped'
+              end
+              item
+                StartTime = 46388.604167000000000000
+                EndTime = 46389.000000000000000000
+                State = 'Running'
+              end>
+          end
+          item
+            Caption = 'Oven'
+            Items = <
+              item
+                StartTime = 46388.000000000000000000
+                EndTime = 46388.666667000000000000
+                State = 'Running'
+              end
+              item
+                StartTime = 46388.666667000000000000
+                EndTime = 46388.791667000000000000
+                State = 'Slow'
+              end
+              item
+                StartTime = 46388.791667000000000000
+                EndTime = 46389.000000000000000000
+                State = 'Running'
+              end>
+          end>
+      end
+      object Alarms: TTMSFNCWidgetAlarmList
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Hint = 'click Acknowledge'
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    Left = 40
+    Top = 600
+  end
+  object Timer: TTimer
+    Interval = 400
+    OnTimer = TimerTimer
+    Left = 130
+    Top = 600
+  end
+end

@@ -1,0 +1,455 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Dashboard Pack - Number Formatting'
+  ClientHeight = 730
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleLabel: TLabel
+      Align = Left
+      Margins.Left = 20.000000000000000000
+      Position.X = 20.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 170.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      TextSettings.Font.Size = 17.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Number formatting'
+      WordWrap = False
+    end
+    object HeaderTools: TLayout
+      Align = Right
+      Position.X = 1152.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 128.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object ThemeButton: TButton
+        Align = Right
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 20.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 96.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family, Style, FontColor]
+        Text = 'Light / dark'
+        OnClick = ThemeButtonClick
+      end
+    end
+  end
+  object HeaderLine: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Kind = None
+  end
+  object ValueStrip: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 2
+    Stroke.Kind = None
+    object ValuePanel: TLayout
+      Align = Left
+      Margins.Left = 20.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Position.X = 20.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 230.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 2
+      TabOrder = 0
+      object ValueLabel: TLabel
+        Align = Top
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 230.000000000000000000
+        Size.Height = 18.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family]
+        Text = 'Value'
+        WordWrap = False
+      end
+      object ValueEdit: TEdit
+        Align = Top
+        Margins.Top = 4.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 22.000000000000000000
+        Size.Width = 230.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = '1234567.89'
+        OnChangeTracking = ValueEditChange
+      end
+    end
+    object HintLabel: TLabel
+      Align = Client
+      Margins.Left = 24.000000000000000000
+      Margins.Top = 34.000000000000000000
+      Margins.Right = 20.000000000000000000
+      Position.X = 274.000000000000000000
+      Position.Y = 34.000000000000000000
+      Size.Width = 980.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      TabOrder = 1
+      TextSettings.Font.Size = 13.000000000000000000
+      StyledSettings = [Family]
+      Text = 'One value, six formats. Type another number to see all of them change.'
+      WordWrap = False
+    end
+  end
+  object BoardScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 620.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    object Board: TTMSFNCDashboardBoard
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1280.000000000000000000
+      Size.Height = 620.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = Card1
+          ColSpan = 4
+          RowSpan = 1
+        end
+        item
+          Control = Card2
+          Column = 4
+          ColSpan = 4
+          RowSpan = 1
+        end
+        item
+          Control = Card3
+          Column = 8
+          ColSpan = 4
+          RowSpan = 1
+        end
+        item
+          Control = Card4
+          Row = 1
+          ColSpan = 4
+          RowSpan = 1
+        end
+        item
+          Control = Card5
+          Column = 4
+          Row = 1
+          ColSpan = 4
+          RowSpan = 1
+        end
+        item
+          Control = Card6
+          Column = 8
+          Row = 1
+          ColSpan = 4
+          RowSpan = 1
+        end
+        item
+          Control = Card
+          Row = 2
+          ColSpan = 4
+          RowSpan = 2
+          Title = 'KPI card'
+        end
+        item
+          Control = Trend
+          Column = 4
+          Row = 2
+          ColSpan = 4
+          RowSpan = 2
+          Title = 'Trend indicator'
+        end
+        item
+          Control = Bullet
+          Column = 8
+          Row = 2
+          ColSpan = 4
+          RowSpan = 2
+          Title = 'Bullet graph'
+        end>
+      Columns = 12
+      RowHeight = 118
+      Margin = 20
+      Breakpoints = <
+        item
+          MaxWidth = 700
+          Columns = 4
+        end>
+      object Card1: TTMSFNCWidgetKPICard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Title = 'Decimals 0'
+        Value = 1234567.889999999897554517
+        ShowDelta = False
+        ShowSparkline = False
+        Stroke.Kind = gskNone
+        Formatting.Decimals = 0
+      end
+      object Card2: TTMSFNCWidgetKPICard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Title = 'Decimals 2'
+        Value = 1234567.889999999897554517
+        ShowDelta = False
+        ShowSparkline = False
+        Stroke.Kind = gskNone
+        Formatting.Decimals = 2
+      end
+      object Card3: TTMSFNCWidgetKPICard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Title = 'Abbreviate'
+        Value = 1234567.889999999897554517
+        ShowDelta = False
+        ShowSparkline = False
+        Stroke.Kind = gskNone
+        Formatting.Abbreviate = True
+        Formatting.Decimals = 1
+      end
+      object Card4: TTMSFNCWidgetKPICard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Title = 'Prefix "'#8364' ", Decimals 0'
+        Value = 1234567.889999999897554517
+        ShowDelta = False
+        ShowSparkline = False
+        Stroke.Kind = gskNone
+        Formatting.Prefix = #8364' '
+        Formatting.Decimals = 0
+      end
+      object Card5: TTMSFNCWidgetKPICard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Title = 'Suffix " kWh", Decimals 0'
+        Value = 1234567.889999999897554517
+        ShowDelta = False
+        ShowSparkline = False
+        Stroke.Kind = gskNone
+        Formatting.Suffix = ' kWh'
+        Formatting.Decimals = 0
+      end
+      object Card6: TTMSFNCWidgetKPICard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        Title = 'Prefix "'#8364' " and Abbreviate'
+        Value = 1234567.889999999897554517
+        ShowDelta = False
+        ShowSparkline = False
+        Stroke.Kind = gskNone
+        Formatting.Prefix = #8364' '
+        Formatting.Abbreviate = True
+        Formatting.Decimals = 1
+      end
+      object Card: TTMSFNCWidgetKPICard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 6
+        Title = 'Revenue'
+        Value = 1234567.889999999897554517
+        PreviousValue = 1100000.000000000000000000
+        DeltaCaption = 'vs last month'
+        Formatting.Prefix = #8364' '
+        Formatting.Abbreviate = True
+        Formatting.Decimals = 1
+        AddToHistory = False
+        History = <
+          item
+            Value = 880.000000000000000000
+          end
+          item
+            Value = 930.000000000000000000
+          end
+          item
+            Value = 905.000000000000000000
+          end
+          item
+            Value = 980.000000000000000000
+          end
+          item
+            Value = 1010.000000000000000000
+          end
+          item
+            Value = 1002.000000000000000000
+          end
+          item
+            Value = 1075.000000000000000000
+          end
+          item
+            Value = 1120.000000000000000000
+          end
+          item
+            Value = 1098.000000000000000000
+          end
+          item
+            Value = 1170.000000000000000000
+          end
+          item
+            Value = 1190.000000000000000000
+          end
+          item
+            Value = 1234.000000000000000000
+          end>
+        Stroke.Kind = gskNone
+      end
+      object Trend: TTMSFNCWidgetTrendIndicator
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 7
+        Value = 1234567.889999999897554517
+        ValueFormat = '%.0n'
+        Formatting.Decimals = 0
+        DescriptionText = '+1.9 %'
+        Values = <
+          item
+            Value = 880.000000000000000000
+          end
+          item
+            Value = 930.000000000000000000
+          end
+          item
+            Value = 905.000000000000000000
+          end
+          item
+            Value = 980.000000000000000000
+          end
+          item
+            Value = 1010.000000000000000000
+          end
+          item
+            Value = 1002.000000000000000000
+          end
+          item
+            Value = 1075.000000000000000000
+          end
+          item
+            Value = 1120.000000000000000000
+          end
+          item
+            Value = 1098.000000000000000000
+          end
+          item
+            Value = 1170.000000000000000000
+          end
+          item
+            Value = 1190.000000000000000000
+          end
+          item
+            Value = 1234.000000000000000000
+          end>
+        Border.Kind = gskNone
+      end
+      object Bullet: TTMSFNCWidgetBulletGraph
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 8
+        Title = 'Value'
+        Value = 1234567.889999999897554517
+        Maximum = 2000000.000000000000000000
+        Target = 1500000.000000000000000000
+        Formatting.Prefix = #8364' '
+        Formatting.Abbreviate = True
+        Formatting.Decimals = 1
+        Bands.Items = <
+          item
+            StartValue = 0.000000000000000000
+            EndValue = 1000000.000000000000000000
+            Kind = wbkBad
+          end
+          item
+            StartValue = 1000000.000000000000000000
+            EndValue = 1500000.000000000000000000
+            Kind = wbkWarning
+          end
+          item
+            StartValue = 1500000.000000000000000000
+            EndValue = 2000000.000000000000000000
+            Kind = wbkGood
+          end>
+        Border.Kind = gskNone
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    Left = 40
+    Top = 670
+  end
+end

@@ -1,0 +1,462 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Dashboard Pack - Trends and KPIs'
+  ClientHeight = 797
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleLabel: TLabel
+      Align = Left
+      Margins.Left = 20.000000000000000000
+      Position.X = 20.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 150.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      TextSettings.Font.Size = 17.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Trends and KPIs'
+      WordWrap = False
+    end
+    object HeaderTools: TLayout
+      Align = Right
+      Position.X = 1040.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 240.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object NewButton: TButton
+        Align = Right
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Tag = 1
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family, Style, FontColor]
+        Text = 'New values'
+        OnClick = NewButtonClick
+      end
+      object ThemeButton: TButton
+        Align = Right
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 20.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 124.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 96.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        TextSettings.Font.Size = 12.000000000000000000
+        StyledSettings = [Family, Style, FontColor]
+        Text = 'Light / dark'
+        OnClick = ThemeButtonClick
+      end
+    end
+  end
+  object HeaderLine: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 1
+    Stroke.Kind = None
+  end
+  object Side: TRectangle
+    Align = Left
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 330.000000000000000000
+    Size.Height = 720.000000000000000000
+    Size.PlatformDefault = False
+    Tag = 5
+    Stroke.Kind = None
+    object SideLine: TRectangle
+      Align = Right
+      Position.X = 329.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1.000000000000000000
+      Size.Height = 720.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 1
+      Stroke.Kind = None
+    end
+    object SidePanel: TLayout
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 329.000000000000000000
+      Size.Height = 720.000000000000000000
+      Size.PlatformDefault = False
+      Tag = 5
+      TabOrder = 1
+      object CardLabel: TLabel
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 18.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 18.000000000000000000
+        Size.Width = 293.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        StyledSettings = [Family]
+        Text = 'KPI card'
+        WordWrap = False
+      end
+      object HigherCard: TTMSFNCWidgetKPICard
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 50.000000000000000000
+        Size.Width = 293.000000000000000000
+        Size.Height = 196.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        ShowTarget = True
+        Target = 1400.000000000000000000
+        Title = 'Higher is better'
+        DeltaCaption = 'vs last month'
+        HistoryMaxCount = 12
+        ValueAnimation.Active = True
+        Formatting.Decimals = 0
+      end
+      object LowerCard: TTMSFNCWidgetKPICard
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 258.000000000000000000
+        Size.Width = 293.000000000000000000
+        Size.Height = 196.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Title = 'Lower is better'
+        DeltaCaption = 'vs last month'
+        HistoryMaxCount = 12
+        ValueAnimation.Active = True
+        HigherIsBetter = False
+        DeltaKind = kdkAbsolute
+        Formatting.Decimals = 1
+        Formatting.Suffix = ' %'
+      end
+      object NeutralCard: TTMSFNCWidgetKPICard
+        Align = Top
+        Margins.Left = 18.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 18.000000000000000000
+        Position.X = 18.000000000000000000
+        Position.Y = 466.000000000000000000
+        Size.Width = 293.000000000000000000
+        Size.Height = 196.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Title = 'No target'
+        DeltaCaption = 'vs last month'
+        HistoryMaxCount = 12
+        ValueAnimation.Active = True
+        DeltaGoodColor = claGray
+        DeltaBadColor = claGray
+      end
+    end
+  end
+  object BoardScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 950.000000000000000000
+    Size.Height = 740.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    object Board: TTMSFNCDashboardBoard
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 950.000000000000000000
+      Size.Height = 740.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Tiles = <
+        item
+          Control = KindsBoard
+          ColSpan = 12
+          RowSpan = 2
+          Title = 'Sparkline'
+        end
+        item
+          Control = Trend
+          Row = 2
+          ColSpan = 4
+          RowSpan = 1
+          Title = 'Trend indicator'
+        end
+        item
+          Control = Funnel
+          Column = 4
+          Row = 2
+          ColSpan = 4
+          RowSpan = 1
+          Title = 'Distribution'
+        end
+        item
+          Control = OneBar
+          Column = 8
+          Row = 2
+          ColSpan = 4
+          RowSpan = 1
+          Title = 'Distribution'
+        end
+        item
+          Control = Teams
+          Row = 3
+          ColSpan = 12
+          RowSpan = 1
+          Title = 'Ranking list'
+        end>
+      Columns = 12
+      RowHeight = 214
+      Margin = 20
+      Breakpoints = <
+        item
+          MaxWidth = 620
+          Columns = 4
+        end>
+      object KindsBoard: TTMSFNCDashboardBoard
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'four kinds'
+        TabOrder = 0
+        Tiles = <
+          item
+            Control = LineSpark
+            ColSpan = 1
+            RowSpan = 1
+            Title = 'Line'
+          end
+          item
+            Control = AreaSpark
+            Column = 1
+            ColSpan = 1
+            RowSpan = 1
+            Title = 'Area'
+          end
+          item
+            Control = ColumnSpark
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+            Title = 'Columns'
+          end
+          item
+            Control = WinSpark
+            Column = 1
+            Row = 1
+            ColSpan = 1
+            RowSpan = 1
+            Title = 'Win and loss'
+          end>
+        Columns = 2
+        RowHeight = 184
+        Gap = 12
+        Margin = 0
+        Fill.Kind = gfkNone
+        Stroke.Kind = gskNone
+        Appearance.TileFill.Kind = gfkNone
+        Appearance.TileStroke.Kind = gskNone
+        Appearance.TilePadding = 0
+        Appearance.HeaderHeight = 20
+        object LineSpark: TTMSFNCWidgetSparkline
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          ShowHoverValue = True
+          Appearance.Kind = spkLine
+          Border.Kind = gskNone
+          Appearance.ShowMinimum = True
+          Appearance.ShowMaximum = True
+          Appearance.ShowLast = True
+        end
+        object AreaSpark: TTMSFNCWidgetSparkline
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          ShowHoverValue = True
+          Appearance.Kind = spkArea
+          Border.Kind = gskNone
+          Appearance.ShowLast = True
+        end
+        object ColumnSpark: TTMSFNCWidgetSparkline
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          ShowHoverValue = True
+          Appearance.Kind = spkBars
+          Border.Kind = gskNone
+        end
+        object WinSpark: TTMSFNCWidgetSparkline
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 160.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Appearance.Kind = spkWinLoss
+          Border.Kind = gskNone
+        end
+      end
+      object Trend: TTMSFNCWidgetTrendIndicator
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        ShowHoverValue = True
+        ValueFormat = '%.0n'
+        ShowMaximum = True
+        Border.Kind = gskNone
+        ValueAnimation.Active = True
+      end
+      object Funnel: TTMSFNCWidgetDistributionIndicator
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'funnel'
+        TabOrder = 2
+        ShowHoverValue = True
+        DistributionType = dtFunnel
+        Header.Visible = False
+        Footer.Visible = False
+        Legend.Visible = False
+        Values = <
+          item
+            Value = 100.000000000000000000
+            Text = 'Step 1'
+          end
+          item
+            Value = 72.000000000000000000
+            Text = 'Step 2'
+          end
+          item
+            Value = 48.000000000000000000
+            Text = 'Step 3'
+          end
+          item
+            Value = 30.000000000000000000
+            Text = 'Step 4'
+          end>
+        Border.Kind = gskNone
+      end
+      object OneBar: TTMSFNCWidgetDistributionIndicator
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        Hint = 'one bar'
+        TabOrder = 3
+        ShowHoverValue = True
+        DistributionType = dtHorizontalBar
+        ValueType = vtPercentage
+        Header.Visible = False
+        Footer.Visible = False
+        Legend.Position = lpBottom
+        Values = <
+          item
+            Value = 41.000000000000000000
+            Text = 'A'
+          end
+          item
+            Value = 27.000000000000000000
+            Text = 'B'
+          end
+          item
+            Value = 21.000000000000000000
+            Text = 'C'
+          end
+          item
+            Value = 11.000000000000000000
+            Text = 'D'
+          end>
+        Border.Kind = gskNone
+      end
+      object Teams: TTMSFNCWidgetRanking
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 160.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Hint = 'who is first'
+        Formatting.Prefix = '$'
+        Items = <
+          item
+            Text = 'North'
+            Value = 4820.000000000000000000
+          end
+          item
+            Text = 'South'
+            Value = 3910.000000000000000000
+          end
+          item
+            Text = 'East'
+            Value = 3150.000000000000000000
+          end
+          item
+            Text = 'West'
+            Value = 1870.000000000000000000
+          end>
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    Left = 40
+    Top = 737
+  end
+end

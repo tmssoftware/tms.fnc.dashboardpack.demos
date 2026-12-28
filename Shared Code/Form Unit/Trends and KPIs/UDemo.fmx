@@ -1,0 +1,1058 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Dashboard Pack - Trends and KPIs'
+  ClientHeight = 760
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  DesignerMasterStyle = 0
+  object Header: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleLabel: TLabel
+      Align = Left
+      Margins.Left = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      AutoSize = True
+      TextSettings.Font.Size = 16.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      StyledSettings = [Family]
+      Text = 'Sales overview'
+      WordWrap = False
+    end
+    object PeriodTools: TLayout
+      Align = Left
+      Position.X = 144.000000000000000000
+      Size.Width = 304.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object DayButton: TRectangle
+        Align = Left
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        OnClick = PeriodButtonClick
+        object DayText: TLabel
+          Align = Client
+          Size.Width = 72.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Day'
+          WordWrap = False
+        end
+      end
+      object WeekButton: TRectangle
+        Align = Left
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 88.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        OnClick = PeriodButtonClick
+        object WeekText: TLabel
+          Align = Client
+          Size.Width = 72.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Week'
+          WordWrap = False
+        end
+      end
+      object MonthButton: TRectangle
+        Align = Left
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 160.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        OnClick = PeriodButtonClick
+        object MonthText: TLabel
+          Align = Client
+          Size.Width = 72.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Month'
+          WordWrap = False
+        end
+      end
+      object QuarterButton: TRectangle
+        Align = Left
+        Margins.Top = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 232.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        OnClick = PeriodButtonClick
+        object QuarterText: TLabel
+          Align = Client
+          Size.Width = 72.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.HorzAlign = Center
+          StyledSettings = [Family]
+          Text = 'Quarter'
+          WordWrap = False
+        end
+      end
+    end
+    object RangeLabel: TLabel
+      Align = Left
+      Margins.Left = 16.000000000000000000
+      Position.X = 464.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      AutoSize = True
+      TextSettings.Font.Size = 12.000000000000000000
+      StyledSettings = [Family]
+      Text = '1 Oct '#8211' 31 Oct '#183' all regions'
+      WordWrap = False
+    end
+    object DarkButton: TRectangle
+      Align = Right
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 24.000000000000000000
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 1196.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 60.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      OnClick = ThemeButtonClick
+      object DarkText: TLabel
+        Align = Client
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.HorzAlign = Center
+        StyledSettings = [Family]
+        Text = 'Dark'
+        WordWrap = False
+      end
+    end
+    object LightButton: TRectangle
+      Align = Right
+      Margins.Top = 12.000000000000000000
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 1136.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 60.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      OnClick = ThemeButtonClick
+      object LightText: TLabel
+        Align = Client
+        Size.Width = 60.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.HorzAlign = Center
+        StyledSettings = [Family]
+        Text = 'Light'
+        WordWrap = False
+      end
+    end
+  end
+  object HeaderLine: TRectangle
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 1.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+  end
+  object BodyScroll: TVertScrollBox
+    Align = Client
+    Position.X = 0.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 703.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object Body: TRectangle
+      Align = Top
+      Padding.Left = 24.000000000000000000
+      Padding.Top = 24.000000000000000000
+      Padding.Right = 24.000000000000000000
+      Padding.Bottom = 24.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 1280.000000000000000000
+      Size.Height = 703.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      object KpiRow: TRectangle
+        Align = Top
+        Margins.Bottom = 16.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 1232.000000000000000000
+        Size.Height = 176.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object RevenueCard: TTMSFNCWidgetKPICard
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 296.000000000000000000
+          Size.Height = 176.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Title = 'Revenue'
+          DeltaCaption = 'vs last month'
+          ValueAnimation.Active = True
+          Formatting.Decimals = 1
+          Formatting.Abbreviate = True
+          Formatting.Prefix = #8364' '
+        end
+        object OrdersCard: TTMSFNCWidgetKPICard
+          Position.X = 312.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 296.000000000000000000
+          Size.Height = 176.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Title = 'Orders'
+          DeltaCaption = 'vs last month'
+          ValueAnimation.Active = True
+          Formatting.Decimals = 1
+          Formatting.Abbreviate = True
+        end
+        object AverageCard: TTMSFNCWidgetKPICard
+          Position.X = 624.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 296.000000000000000000
+          Size.Height = 176.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Title = 'Average order'
+          DeltaCaption = 'vs last month'
+          ValueAnimation.Active = True
+          Formatting.Decimals = 2
+          Formatting.Prefix = #8364' '
+        end
+        object ReturnsCard: TTMSFNCWidgetKPICard
+          Position.X = 936.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 296.000000000000000000
+          Size.Height = 176.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Title = 'Return rate'
+          DeltaCaption = 'vs last month'
+          ValueAnimation.Active = True
+          Formatting.Decimals = 1
+          Formatting.Suffix = ' %'
+          DeltaKind = kdkAbsolute
+          HigherIsBetter = False
+          Bands.Items = <
+            item
+              StartValue = 0.000000000000000000
+              EndValue = 3.000000000000000000
+              Kind = wbkGood
+            end
+            item
+              StartValue = 3.000000000000000000
+              EndValue = 4.000000000000000000
+              Kind = wbkWarning
+            end
+            item
+              StartValue = 4.000000000000000000
+              EndValue = 100.000000000000000000
+              Kind = wbkBad
+            end>
+        end
+      end
+      object ProductPanel: TRectangle
+        Align = Left
+        Padding.Left = 16.000000000000000000
+        Padding.Right = 16.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 216.000000000000000000
+        Size.Width = 760.000000000000000000
+        Size.Height = 463.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object ProductHead: TRectangle
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 728.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object ProductHeadName: TLabel
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 180.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            StyledSettings = [Family]
+            Text = 'Product'
+            WordWrap = False
+          end
+          object ProductHeadSeries: TLabel
+            Align = Left
+            Margins.Left = 12.000000000000000000
+            Position.X = 192.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 200.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            StyledSettings = [Family]
+            Text = 'This month, per day'
+            WordWrap = False
+          end
+          object ProductHeadValue: TLabel
+            Align = Left
+            Margins.Left = 12.000000000000000000
+            Position.X = 404.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            TextSettings.HorzAlign = Trailing
+            StyledSettings = [Family]
+            Text = 'This month'
+            WordWrap = False
+          end
+          object ProductHeadChange: TLabel
+            Align = Client
+            Margins.Left = 12.000000000000000000
+            Position.X = 526.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 202.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 3
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            TextSettings.HorzAlign = Trailing
+            StyledSettings = [Family]
+            Text = 'Change'
+            WordWrap = False
+          end
+        end
+        object ProductHeadLine: TRectangle
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 40.000000000000000000
+          Size.Width = 728.000000000000000000
+          Size.Height = 1.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+        end
+        object Product1: TRectangle
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 41.000000000000000000
+          Size.Width = 728.000000000000000000
+          Size.Height = 96.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object Product1Info: TRectangle
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 180.000000000000000000
+            Size.Height = 96.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            object Product1Name: TLabel
+              Align = Top
+              Margins.Top = 28.000000000000000000
+              Position.X = 0.000000000000000000
+              Position.Y = 28.000000000000000000
+              Size.Width = 180.000000000000000000
+              Size.Height = 20.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              TextSettings.Font.Size = 13.000000000000000000
+              TextSettings.Font.StyleExt = {00060000000000000004000000}
+              StyledSettings = [Family]
+              Text = 'Trail runner X2'
+              WordWrap = False
+            end
+            object Product1Category: TLabel
+              Align = Top
+              Position.X = 0.000000000000000000
+              Position.Y = 48.000000000000000000
+              Size.Width = 180.000000000000000000
+              Size.Height = 18.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              TextSettings.Font.Size = 12.000000000000000000
+              StyledSettings = [Family]
+              Text = 'Footwear'
+              WordWrap = False
+            end
+          end
+          object Product1Spark: TTMSFNCWidgetSparkline
+            Align = Left
+            Margins.Left = 12.000000000000000000
+            Margins.Top = 20.000000000000000000
+            Margins.Bottom = 20.000000000000000000
+            Position.X = 192.000000000000000000
+            Position.Y = 20.000000000000000000
+            Size.Width = 200.000000000000000000
+            Size.Height = 56.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            Border.Kind = gskNone
+            Appearance.Kind = spkLine
+            Appearance.ShowMaximum = True
+          end
+          object Product1Value: TLabel
+            Align = Left
+            Margins.Left = 12.000000000000000000
+            Position.X = 404.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 96.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TextSettings.Font.Size = 15.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            TextSettings.HorzAlign = Trailing
+            StyledSettings = [Family]
+            Text = #8364' 18.4k'
+            WordWrap = False
+          end
+          object Product1Change: TLabel
+            Align = Client
+            Margins.Left = 12.000000000000000000
+            Position.X = 526.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 202.000000000000000000
+            Size.Height = 96.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TextSettings.Font.Size = 13.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            TextSettings.HorzAlign = Trailing
+            StyledSettings = [Family]
+            Text = '+8.2 %'
+            WordWrap = False
+          end
+        end
+        object Product1Line: TRectangle
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 137.000000000000000000
+          Size.Width = 728.000000000000000000
+          Size.Height = 1.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+        end
+        object Product2: TRectangle
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 138.000000000000000000
+          Size.Width = 728.000000000000000000
+          Size.Height = 96.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object Product2Info: TRectangle
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 180.000000000000000000
+            Size.Height = 96.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            object Product2Name: TLabel
+              Align = Top
+              Margins.Top = 28.000000000000000000
+              Position.X = 0.000000000000000000
+              Position.Y = 28.000000000000000000
+              Size.Width = 180.000000000000000000
+              Size.Height = 20.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              TextSettings.Font.Size = 13.000000000000000000
+              TextSettings.Font.StyleExt = {00060000000000000004000000}
+              StyledSettings = [Family]
+              Text = 'Storm shell jacket'
+              WordWrap = False
+            end
+            object Product2Category: TLabel
+              Align = Top
+              Position.X = 0.000000000000000000
+              Position.Y = 48.000000000000000000
+              Size.Width = 180.000000000000000000
+              Size.Height = 18.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              TextSettings.Font.Size = 12.000000000000000000
+              StyledSettings = [Family]
+              Text = 'Outerwear'
+              WordWrap = False
+            end
+          end
+          object Product2Spark: TTMSFNCWidgetSparkline
+            Align = Left
+            Margins.Left = 12.000000000000000000
+            Margins.Top = 20.000000000000000000
+            Margins.Bottom = 20.000000000000000000
+            Position.X = 192.000000000000000000
+            Position.Y = 20.000000000000000000
+            Size.Width = 200.000000000000000000
+            Size.Height = 56.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            Border.Kind = gskNone
+            Appearance.Kind = spkArea
+          end
+          object Product2Value: TLabel
+            Align = Left
+            Margins.Left = 12.000000000000000000
+            Position.X = 404.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 96.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TextSettings.Font.Size = 15.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            TextSettings.HorzAlign = Trailing
+            StyledSettings = [Family]
+            Text = #8364' 12.9k'
+            WordWrap = False
+          end
+          object Product2Change: TLabel
+            Align = Client
+            Margins.Left = 12.000000000000000000
+            Position.X = 526.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 202.000000000000000000
+            Size.Height = 96.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TextSettings.Font.Size = 13.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            TextSettings.HorzAlign = Trailing
+            StyledSettings = [Family]
+            Text = '+3.1 %'
+            WordWrap = False
+          end
+        end
+        object Product2Line: TRectangle
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 234.000000000000000000
+          Size.Width = 728.000000000000000000
+          Size.Height = 1.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+        end
+        object Product3: TRectangle
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 235.000000000000000000
+          Size.Width = 728.000000000000000000
+          Size.Height = 96.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object Product3Info: TRectangle
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 180.000000000000000000
+            Size.Height = 96.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            object Product3Name: TLabel
+              Align = Top
+              Margins.Top = 28.000000000000000000
+              Position.X = 0.000000000000000000
+              Position.Y = 28.000000000000000000
+              Size.Width = 180.000000000000000000
+              Size.Height = 20.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              TextSettings.Font.Size = 13.000000000000000000
+              TextSettings.Font.StyleExt = {00060000000000000004000000}
+              StyledSettings = [Family]
+              Text = 'Daypack 22 L'
+              WordWrap = False
+            end
+            object Product3Category: TLabel
+              Align = Top
+              Position.X = 0.000000000000000000
+              Position.Y = 48.000000000000000000
+              Size.Width = 180.000000000000000000
+              Size.Height = 18.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              TextSettings.Font.Size = 12.000000000000000000
+              StyledSettings = [Family]
+              Text = 'Bags'
+              WordWrap = False
+            end
+          end
+          object Product3Spark: TTMSFNCWidgetSparkline
+            Align = Left
+            Margins.Left = 12.000000000000000000
+            Margins.Top = 20.000000000000000000
+            Margins.Bottom = 20.000000000000000000
+            Position.X = 192.000000000000000000
+            Position.Y = 20.000000000000000000
+            Size.Width = 200.000000000000000000
+            Size.Height = 56.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            Border.Kind = gskNone
+            Appearance.Kind = spkBars
+          end
+          object Product3Value: TLabel
+            Align = Left
+            Margins.Left = 12.000000000000000000
+            Position.X = 404.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 96.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TextSettings.Font.Size = 15.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            TextSettings.HorzAlign = Trailing
+            StyledSettings = [Family]
+            Text = #8364' 9.6k'
+            WordWrap = False
+          end
+          object Product3Change: TLabel
+            Align = Client
+            Margins.Left = 12.000000000000000000
+            Position.X = 526.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 202.000000000000000000
+            Size.Height = 96.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TextSettings.Font.Size = 13.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            TextSettings.HorzAlign = Trailing
+            StyledSettings = [Family]
+            Text = '+12.5 %'
+            WordWrap = False
+          end
+        end
+        object Product3Line: TRectangle
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 331.000000000000000000
+          Size.Width = 728.000000000000000000
+          Size.Height = 1.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+        end
+        object Product4: TRectangle
+          Align = Top
+          Position.X = 16.000000000000000000
+          Position.Y = 332.000000000000000000
+          Size.Width = 728.000000000000000000
+          Size.Height = 96.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object Product4Info: TRectangle
+            Align = Left
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 180.000000000000000000
+            Size.Height = 96.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            object Product4Name: TLabel
+              Align = Top
+              Margins.Top = 28.000000000000000000
+              Position.X = 0.000000000000000000
+              Position.Y = 28.000000000000000000
+              Size.Width = 180.000000000000000000
+              Size.Height = 20.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              TextSettings.Font.Size = 13.000000000000000000
+              TextSettings.Font.StyleExt = {00060000000000000004000000}
+              StyledSettings = [Family]
+              Text = 'Merino base layer'
+              WordWrap = False
+            end
+            object Product4Category: TLabel
+              Align = Top
+              Position.X = 0.000000000000000000
+              Position.Y = 48.000000000000000000
+              Size.Width = 180.000000000000000000
+              Size.Height = 18.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              TextSettings.Font.Size = 12.000000000000000000
+              StyledSettings = [Family]
+              Text = 'Basics'
+              WordWrap = False
+            end
+          end
+          object Product4Spark: TTMSFNCWidgetSparkline
+            Align = Left
+            Margins.Left = 12.000000000000000000
+            Margins.Top = 20.000000000000000000
+            Margins.Bottom = 20.000000000000000000
+            Position.X = 192.000000000000000000
+            Position.Y = 20.000000000000000000
+            Size.Width = 200.000000000000000000
+            Size.Height = 56.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            Border.Kind = gskNone
+            Appearance.Kind = spkLine
+            Appearance.ShowMinimum = True
+          end
+          object Product4Value: TLabel
+            Align = Left
+            Margins.Left = 12.000000000000000000
+            Position.X = 404.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 96.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            TextSettings.Font.Size = 15.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            TextSettings.HorzAlign = Trailing
+            StyledSettings = [Family]
+            Text = #8364' 7.3k'
+            WordWrap = False
+          end
+          object Product4Change: TLabel
+            Align = Client
+            Margins.Left = 12.000000000000000000
+            Position.X = 526.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 202.000000000000000000
+            Size.Height = 96.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            TextSettings.Font.Size = 13.000000000000000000
+            TextSettings.Font.StyleExt = {00060000000000000004000000}
+            TextSettings.HorzAlign = Trailing
+            StyledSettings = [Family]
+            Text = #8722'2.4 %'
+            WordWrap = False
+          end
+        end
+      end
+      object SidePanel: TRectangle
+        Align = Client
+        Margins.Left = 16.000000000000000000
+        Position.X = 800.000000000000000000
+        Position.Y = 216.000000000000000000
+        Size.Width = 456.000000000000000000
+        Size.Height = 463.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object SideRow: TRectangle
+          Align = Top
+          Margins.Bottom = 16.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 456.000000000000000000
+          Size.Height = 196.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object OrdersTile: TRectangle
+            Align = Left
+            Margins.Right = 16.000000000000000000
+            Padding.Left = 12.000000000000000000
+            Padding.Top = 12.000000000000000000
+            Padding.Right = 12.000000000000000000
+            Padding.Bottom = 12.000000000000000000
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 220.000000000000000000
+            Size.Height = 196.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            object OrdersHead: TRectangle
+              Align = Top
+              Position.X = 12.000000000000000000
+              Position.Y = 12.000000000000000000
+              Size.Width = 196.000000000000000000
+              Size.Height = 20.000000000000000000
+              Size.PlatformDefault = False
+              Stroke.Kind = None
+              object OrdersTitle: TLabel
+                Align = Left
+                Position.X = 0.000000000000000000
+                Position.Y = 0.000000000000000000
+                Size.Width = 120.000000000000000000
+                Size.Height = 20.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 0
+                AutoSize = True
+                TextSettings.Font.Size = 12.000000000000000000
+                TextSettings.Font.StyleExt = {00060000000000000004000000}
+                StyledSettings = [Family]
+                Text = 'Orders today'
+                WordWrap = False
+              end
+              object OrdersNote: TLabel
+                Align = Right
+                Position.X = 96.000000000000000000
+                Position.Y = 0.000000000000000000
+                Size.Width = 100.000000000000000000
+                Size.Height = 20.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 1
+                AutoSize = True
+                TextSettings.Font.Size = 11.000000000000000000
+                StyledSettings = [Family]
+                Text = 'Trend indicator'
+                WordWrap = False
+              end
+            end
+            object OrdersTrend: TTMSFNCWidgetTrendIndicator
+              Align = Client
+              Margins.Top = 8.000000000000000000
+              Position.X = 12.000000000000000000
+              Position.Y = 40.000000000000000000
+              Size.Width = 196.000000000000000000
+              Size.Height = 144.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              Border.Kind = gskNone
+              GraphType = gtBar
+              BarGap = 2
+              ValueFormat = '%.0n'
+              DescriptionText = 'orders per hour'
+              ShowMinimum = True
+              ShowMaximum = True
+              ValueAnimation.Active = True
+            end
+          end
+          object ConversionTile: TRectangle
+            Align = Client
+            Padding.Left = 12.000000000000000000
+            Padding.Top = 12.000000000000000000
+            Padding.Right = 12.000000000000000000
+            Padding.Bottom = 12.000000000000000000
+            Position.X = 236.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 220.000000000000000000
+            Size.Height = 196.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            object ConversionHead: TRectangle
+              Align = Top
+              Position.X = 12.000000000000000000
+              Position.Y = 12.000000000000000000
+              Size.Width = 196.000000000000000000
+              Size.Height = 20.000000000000000000
+              Size.PlatformDefault = False
+              Stroke.Kind = None
+              object ConversionTitle: TLabel
+                Align = Left
+                Position.X = 0.000000000000000000
+                Position.Y = 0.000000000000000000
+                Size.Width = 120.000000000000000000
+                Size.Height = 20.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 0
+                AutoSize = True
+                TextSettings.Font.Size = 12.000000000000000000
+                TextSettings.Font.StyleExt = {00060000000000000004000000}
+                StyledSettings = [Family]
+                Text = 'Conversion'
+                WordWrap = False
+              end
+              object ConversionNote: TLabel
+                Align = Right
+                Position.X = 96.000000000000000000
+                Position.Y = 0.000000000000000000
+                Size.Width = 100.000000000000000000
+                Size.Height = 20.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 1
+                AutoSize = True
+                TextSettings.Font.Size = 11.000000000000000000
+                StyledSettings = [Family]
+                Text = 'Arrow'
+                WordWrap = False
+              end
+            end
+            object ConversionArrow: TTMSFNCWidgetArrow
+              Align = Client
+              Margins.Top = 8.000000000000000000
+              Position.X = 12.000000000000000000
+              Position.Y = 40.000000000000000000
+              Size.Width = 196.000000000000000000
+              Size.Height = 144.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              Border.Kind = gskNone
+              CaptionOptions.Text = 'orders per visit'
+              ArrowOptions.Width = 14
+              ArrowOptions.HeadWidth = 30
+              ArrowOptions.HeadLength = 24
+              ArrowOptions.Margin = 8
+              ValueAnimation.Active = True
+              OnGetValueText = ConversionArrowGetValueText
+            end
+          end
+        end
+        object FunnelTile: TRectangle
+          Align = Client
+          Padding.Left = 12.000000000000000000
+          Padding.Top = 12.000000000000000000
+          Padding.Right = 12.000000000000000000
+          Padding.Bottom = 12.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 212.000000000000000000
+          Size.Width = 456.000000000000000000
+          Size.Height = 251.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          object FunnelHead: TRectangle
+            Align = Top
+            Position.X = 12.000000000000000000
+            Position.Y = 12.000000000000000000
+            Size.Width = 432.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            object FunnelTitle: TLabel
+              Align = Left
+              Position.X = 0.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 120.000000000000000000
+              Size.Height = 20.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              AutoSize = True
+              TextSettings.Font.Size = 12.000000000000000000
+              TextSettings.Font.StyleExt = {00060000000000000004000000}
+              StyledSettings = [Family]
+              Text = 'From visit to customer'
+              WordWrap = False
+            end
+            object FunnelNote: TLabel
+              Align = Right
+              Position.X = 332.000000000000000000
+              Position.Y = 0.000000000000000000
+              Size.Width = 100.000000000000000000
+              Size.Height = 20.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              AutoSize = True
+              TextSettings.Font.Size = 11.000000000000000000
+              StyledSettings = [Family]
+              Text = 'Distribution indicator'
+              WordWrap = False
+            end
+          end
+          object Funnel: TTMSFNCWidgetDistributionIndicator
+            Align = Client
+            Margins.Top = 8.000000000000000000
+            Position.X = 12.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 432.000000000000000000
+            Size.Height = 199.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Border.Kind = gskNone
+            DistributionType = dtFunnel
+            ValueType = vtAbsolute
+            ValueFormatAbsolute = '%.0n'
+            Header.Visible = False
+            Footer.Visible = False
+            Legend.Visible = True
+            Legend.Position = lpRight
+            Values = <
+              item
+                Text = 'Visits'
+              end
+              item
+                Text = 'Product views'
+              end
+              item
+                Text = 'Added to cart'
+              end
+              item
+                Text = 'Checkout'
+              end
+              item
+                Text = 'Orders'
+              end>
+          end
+        end
+      end
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+  end
+  object LiveTimer: TTimer
+    Interval = 2000
+    OnTimer = LiveTimerTimer
+  end
+end
