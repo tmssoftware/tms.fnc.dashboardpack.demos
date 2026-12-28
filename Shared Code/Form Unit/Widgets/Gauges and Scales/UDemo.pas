@@ -2,8 +2,8 @@
 
 { TMS FNC Dashboard Pack - Gauges and Scales
 
-  Every widget with a scale shows one value: four gauges, two linear gauges, a bullet graph, a set point and an
-  arrow. Move the slider, or drag the set point.
+  Every widget with a scale shows one value: four gauges, two linear gauges, a bullet graph, a set point, an arrow, a
+  dual gauge and a compass. Move the slider, or drag the set point.
 
   The page is designed in UDemo.fmx (FMX) and UDemo.dfm (VCL, WEB); UDemoPage gives it the colors of the theme. }
 
@@ -16,6 +16,7 @@ uses
   VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCDashboardBoard, VCL.TMSFNCLooks,
   VCL.TMSFNCWidgetArrow, VCL.TMSFNCWidgetBulletGraph, VCL.TMSFNCWidgetGauge, VCL.TMSFNCWidgetGraphicsTypes,
   VCL.TMSFNCWidgetLinearGauge, VCL.TMSFNCWidgetSetPoint, VCL.TMSFNCWidgetProgress,
+  VCL.TMSFNCWidgetDualGauge, VCL.TMSFNCWidgetCompass,
   {$ENDIF}
 
   {$IFDEF FMX}
@@ -25,6 +26,7 @@ uses
   FMX.TMSFNCDashboardBoard, FMX.TMSFNCLooks, FMX.TMSFNCWidgetArrow, FMX.TMSFNCWidgetBulletGraph,
   FMX.TMSFNCWidgetGauge, FMX.TMSFNCWidgetGraphicsTypes, FMX.TMSFNCWidgetLinearGauge, FMX.TMSFNCWidgetSetPoint,
   FMX.TMSFNCWidgetProgress,
+  FMX.TMSFNCWidgetDualGauge, FMX.TMSFNCWidgetCompass,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
@@ -34,6 +36,7 @@ uses
   WEBLib.TMSFNCLooks, WEBLib.TMSFNCWidgetArrow, WEBLib.TMSFNCWidgetBulletGraph, WEBLib.TMSFNCWidgetGauge,
   WEBLib.TMSFNCWidgetGraphicsTypes, WEBLib.TMSFNCWidgetLinearGauge, WEBLib.TMSFNCWidgetSetPoint,
   WEBLib.TMSFNCWidgetProgress,
+  WEBLib.TMSFNCWidgetDualGauge, WEBLib.TMSFNCWidgetCompass,
   {$ENDIF}
   UDemoPage;
 
@@ -59,6 +62,8 @@ type
     Bullet: TTMSFNCWidgetBulletGraph;
     SetPointRing: TTMSFNCWidgetSetPoint;
     Arrow: TTMSFNCWidgetArrow;
+    Dual: TTMSFNCWidgetDualGauge;
+    Course: TTMSFNCWidgetCompass;
     procedure FormCreate(Sender: TObject);
     procedure ThemeButtonClick(Sender: TObject);
     procedure ValueBarChange(Sender: TObject);
@@ -106,6 +111,11 @@ begin
   Bullet.Value := v;
   SetPointRing.Value := v;
   Arrow.Value := Round(v);
+  Dual.OuterScale.Value := v;
+  // the inner scale runs from 0 to 40
+  Dual.InnerScale.Value := v * 0.4;
+  // the whole slider is one turn of the compass
+  Course.Heading := v * 3.6;
 end;
 
 { the user dragged the set point: the bullet graph takes it as its target }

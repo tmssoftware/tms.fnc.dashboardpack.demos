@@ -26,16 +26,20 @@ type
   end;
 
 const
-  CWidgets: array[0..18] of TWidgetEntry = (
+  CWidgets: array[0..24] of TWidgetEntry = (
     (Group: 'Scales'; Control: 'Gauge'; Title: 'Gauge';
      About: 'A dial for one value on a scale, with colored bands and extra needles.';
-     Examples: 'Half circle:Arc.StartAngle=180;Arc.StopAngle=360|Three quarters:Arc.StartAngle=135;Arc.StopAngle=405|' +
+     Examples: 'Half round:DialShape=gdsHalf|Three quarters:Arc.StartAngle=135;Arc.StopAngle=405|' +
        'Quarter:Arc.StartAngle=180;Arc.StopAngle=270|Fine scale:DivisionCount=5;SubDivisionCount=9|' +
        'Arrow needle:Needle.Shape=gnsArrow'),
+    (Group: ''; Control: 'DualGauge'; Title: 'Dual gauge';
+     About: 'Two values on two scales in one dial, each with its own needle.';
+     Examples: 'Few steps:OuterScale.DivisionCount=4;InnerScale.DivisionCount=2|' +
+       'No numbers inside:InnerScale.ShowLabels=False|Fast:OuterScale.Value=210;InnerScale.Value=6.5|Percent:OuterScale.UnitText=%;OuterScale.Maximum=100'),
     (Group: ''; Control: 'LinearGauge'; Title: 'Linear gauge';
      About: 'A value on a straight scale: a thermometer, a tank or a column.';
-     Examples: 'Thermometer:Look=lkClassic;Kind=lgkThermometer|Tank:Look=lkClassic;Kind=lgkTank|' +
-       'Column:Look=lkClassic;Kind=lgkColumn|Lying down:Orientation=wsoHorizontal|Fine scale:TickCount=10'),
+     Examples: 'Thermometer:Kind=lgkThermometer|Tank:Kind=lgkTank|Column:Kind=lgkColumn|' +
+       'Lying down:Orientation=wsoHorizontal|Fine scale:TickCount=10'),
     (Group: ''; Control: 'BulletGraph'; Title: 'Bullet graph';
      About: 'A value against its target in little room, with the ranges behind it.';
      Examples: 'Lying down:Orientation=wsoHorizontal|Upright:Orientation=wsoVertical|Target 60:Target=60|' +
@@ -47,6 +51,10 @@ const
     (Group: ''; Control: 'Arrow'; Title: 'Arrow';
      About: 'An arrow that turns with the value: up at zero, right above it, left below it.';
      Examples: 'Right:Value=90|Straight up:Value=0|Left:Value=-90|Wide:ArrowOptions.Width=60|Degrees:Formatting.Suffix= °'),
+    (Group: ''; Control: 'Compass'; Title: 'Compass';
+     About: 'A direction as a needle, or as a mark at the edge around a value: the wind and its speed.';
+     Examples: 'Needle:Kind=wcoNeedle|Degrees:ShowDegrees=True|From the north:Heading=0|Only the direction:ShowValue=False|' +
+       'In knots:ValueUnit=kn'),
     (Group: 'Progress'; Control: 'Progress'; Title: 'Progress';
      About: 'A ring that fills up to the value, with a text in the middle.';
      Examples: 'Thin ring:CircleOptions.Thickness=8|Thick ring:CircleOptions.Thickness=40|' +
@@ -81,13 +89,31 @@ const
      About: 'The parts of a whole: a donut, a pie, a funnel or one bar.';
      Examples: 'Value on hover:DistributionType=dtDonut;ShowHoverValue=True|Pie:DistributionType=dtPie|Funnel:DistributionType=dtFunnel|' +
        'One bar:DistributionType=dtHorizontalBar|Upright bar:DistributionType=dtVerticalBar'),
+    (Group: ''; Control: 'Ranking'; Title: 'Ranking list';
+     About: 'Who is first? The highest or the lowest values, with the change in rank.';
+     Examples: 'Lowest first:Order=wroAscending|Best three:MaxCount=3|Without the others:MaxCount=3;ShowOther=False|' +
+       'Without change:ShowChange=False|In euro:Formatting.Prefix=€ '),
     (Group: 'Status and displays'; Control: 'StatusLight'; Title: 'Status light';
      About: 'Good, warning or bad at a glance: a dot, a traffic light or a row of lamps.';
      Examples: 'Traffic light:Kind=wslTrafficLight|Dot:Kind=wslDot|Row of lamps:Kind=wslLampRow|' +
        'With a text:Text=Running|Blinking:Blink=True'),
     (Group: ''; Control: 'StatusStrip'; Title: 'Status strip';
      About: 'One block per hour or day: when was it good, and when was it not?';
-     Examples: 'Round blocks:Rounding=6|Close together:BlockGap=1|More room:BlockGap=6|Another text:Caption=Server 1'),
+     Examples: 'Round blocks:Rounding=6|Close together:BlockGap=1|More room:BlockGap=6|Another text:Caption=Server 1|' +
+       'With a key:ShowLegend=True'),
+    (Group: ''; Control: 'StateTimeline'; Title: 'State timeline';
+     About: 'When was each machine running, slow or stopped? One row for each of them.';
+     Examples: 'Thin bars:BarHeight=12|Thick bars:BarHeight=32|Square:Rounding=0|Without a key:ShowLegend=False'),
+    (Group: ''; Control: 'AlarmList'; Title: 'Alarm list';
+     About: 'The alarms that are open, the newest first; one click says that you have seen it.';
+     Examples: 'Only to read:AllowAcknowledge=False|Another button text:AcknowledgeText=Seen|Without a header:ShowHeader=False'),
+    (Group: ''; Control: 'Clock'; Title: 'Clock';
+     About: 'The time here or in another city, or the time that is left.';
+     Examples: 'All digits:ShowAllDigits=True|No second hand:ShowSeconds=False|' +
+       'Tokyo:UseTimeOffset=True;TimeOffset=540;Caption=Tokyo|' +
+       'Countdown:Kind=wckCountdown;Duration=1200;Remaining=744|' +
+       'Almost done:Kind=wckCountdown;Duration=1200;WarningTime=120;' +
+       'Remaining=90'),
     (Group: ''; Control: 'LCDLabel'; Title: 'LCD label';
      About: 'Digits as on a digital clock, for a number or a time.';
      Examples: 'Number:Caption.ValueType=vtNormal|Time:Caption.ValueType=vtDateTime'),
@@ -192,7 +218,7 @@ begin
   if Frac(AValue) = 0 then
     Result := IntToStr(Round(AValue))
   else
-    Str(AValue: 0: 2, Result);
+    Result := StringReplace(Format('%.2f', [AValue]), FormatSettings.DecimalSeparator, '.', []);
 end;
 
 function TextNumber(const AText: string): Double;

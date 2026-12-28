@@ -14,10 +14,10 @@ Every demo exists for FMX, VCL and WEB, in the same folder of each: `FMX\<group>
 
 | Demo | What it shows |
 |---|---|
-| Gauges and Scales | Dials, scales, a bullet graph, a set point and an arrow, all on one value. |
+| Gauges and Scales | Dials, scales, a bullet graph, a set point, an arrow, a dual gauge and a compass, all on one value. |
 | Progress | Progress with one value, with several, and of unknown length. |
-| Trends and KPIs | Figures with their history: KPI cards, sparklines, a trend indicator and distributions. |
-| Status and Displays | Status lights, a status strip, and LCD, LED and matrix displays. |
+| Trends and KPIs | Figures with their history: KPI cards, sparklines, a trend indicator, distributions and a ranking list. |
+| Status and Displays | Status lights, a status strip, a state timeline, an alarm list, and LCD, LED and matrix displays. |
 
 ## Dashboard board
 

@@ -128,6 +128,21 @@ object Form1: TForm1
           ColSpan = 12
           RowSpan = 1
           Title = 'Displays'
+        end
+        item
+          Control = Timeline
+          Row = 2
+          ColSpan = 6
+          RowSpan = 1
+          Title = 'State timeline'
+        end
+        item
+          Control = Alarms
+          Column = 6
+          Row = 2
+          ColSpan = 6
+          RowSpan = 1
+          Title = 'Alarm list'
         end>
       Columns = 12
       RowHeight = 260
@@ -375,7 +390,7 @@ object Form1: TForm1
             Title = 'Matrix label'
           end>
         Columns = 4
-        RowHeight = 240
+        RowHeight = 210
         Gap = 12
         Margin = 0
         Fill.Kind = gfkNone
@@ -703,6 +718,92 @@ object Form1: TForm1
             OnClick = ScrollCheckChange
           end
         end
+      end
+      object Timeline: TTMSFNCWidgetStateTimeline
+        Left = 0
+        Top = 0
+        Width = 240
+        Height = 160
+        TabOrder = 4
+        Hint = 'point at a bar'
+        States = <
+          item
+            Name = 'Running'
+          end
+          item
+            Name = 'Slow'
+            Kind = wbkWarning
+          end
+          item
+            Name = 'Stopped'
+            Kind = wbkBad
+          end>
+        Rows = <
+          item
+            Caption = 'Press 1'
+            Items = <
+              item
+                StartTime = 46388.000000000000000000
+                EndTime = 46388.375000000000000000
+                State = 'Running'
+              end
+              item
+                StartTime = 46388.375000000000000000
+                EndTime = 46388.437500000000000000
+                State = 'Slow'
+              end
+              item
+                StartTime = 46388.437500000000000000
+                EndTime = 46389.000000000000000000
+                State = 'Running'
+              end>
+          end
+          item
+            Caption = 'Press 2'
+            Items = <
+              item
+                StartTime = 46388.000000000000000000
+                EndTime = 46388.541667000000000000
+                State = 'Running'
+              end
+              item
+                StartTime = 46388.541667000000000000
+                EndTime = 46388.604167000000000000
+                State = 'Stopped'
+              end
+              item
+                StartTime = 46388.604167000000000000
+                EndTime = 46389.000000000000000000
+                State = 'Running'
+              end>
+          end
+          item
+            Caption = 'Oven'
+            Items = <
+              item
+                StartTime = 46388.000000000000000000
+                EndTime = 46388.666667000000000000
+                State = 'Running'
+              end
+              item
+                StartTime = 46388.666667000000000000
+                EndTime = 46388.791667000000000000
+                State = 'Slow'
+              end
+              item
+                StartTime = 46388.791667000000000000
+                EndTime = 46389.000000000000000000
+                State = 'Running'
+              end>
+          end>
+      end
+      object Alarms: TTMSFNCWidgetAlarmList
+        Left = 0
+        Top = 0
+        Width = 240
+        Height = 160
+        TabOrder = 5
+        Hint = 'click Acknowledge'
       end
     end
   end

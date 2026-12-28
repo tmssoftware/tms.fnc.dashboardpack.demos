@@ -19,7 +19,8 @@ uses
   VCL.TMSFNCWidgetLEDScope, VCL.TMSFNCWidgetLinearGauge, VCL.TMSFNCWidgetMarqueeContinuousProgress,
   VCL.TMSFNCWidgetMarqueeProgress, VCL.TMSFNCWidgetMatrixLabel, VCL.TMSFNCWidgetMultiProgress,
   VCL.TMSFNCWidgetProgress, VCL.TMSFNCWidgetSetPoint, VCL.TMSFNCWidgetSparkline, VCL.TMSFNCWidgetStatusLight,
-  VCL.TMSFNCWidgetStatusStrip, VCL.TMSFNCWidgetTrendIndicator, VCL.TMSFNCLooks, VCL.TMSFNCWidgetBandsEditor,
+  VCL.TMSFNCWidgetStatusStrip, VCL.TMSFNCWidgetTrendIndicator, VCL.TMSFNCWidgetDualGauge, VCL.TMSFNCWidgetCompass,
+  VCL.TMSFNCWidgetRanking, VCL.TMSFNCWidgetStateTimeline, VCL.TMSFNCWidgetAlarmList, VCL.TMSFNCWidgetClock, VCL.TMSFNCLooks, VCL.TMSFNCWidgetBandsEditor,
   System.TypInfo, System.Contnrs,
   {$ENDIF}
 
@@ -33,7 +34,8 @@ uses
   FMX.TMSFNCWidgetLEDScope, FMX.TMSFNCWidgetLinearGauge, FMX.TMSFNCWidgetMarqueeContinuousProgress,
   FMX.TMSFNCWidgetMarqueeProgress, FMX.TMSFNCWidgetMatrixLabel, FMX.TMSFNCWidgetMultiProgress,
   FMX.TMSFNCWidgetProgress, FMX.TMSFNCWidgetSetPoint, FMX.TMSFNCWidgetSparkline, FMX.TMSFNCWidgetStatusLight,
-  FMX.TMSFNCWidgetStatusStrip, FMX.TMSFNCWidgetTrendIndicator, FMX.TMSFNCLooks, FMX.TMSFNCWidgetBandsEditor,
+  FMX.TMSFNCWidgetStatusStrip, FMX.TMSFNCWidgetTrendIndicator, FMX.TMSFNCWidgetDualGauge, FMX.TMSFNCWidgetCompass,
+  FMX.TMSFNCWidgetRanking, FMX.TMSFNCWidgetStateTimeline, FMX.TMSFNCWidgetAlarmList, FMX.TMSFNCWidgetClock, FMX.TMSFNCLooks, FMX.TMSFNCWidgetBandsEditor,
   System.TypInfo, System.Contnrs,
   {$ENDIF}
 
@@ -47,7 +49,9 @@ uses
   WEBLib.TMSFNCWidgetLinearGauge, WEBLib.TMSFNCWidgetMarqueeContinuousProgress, WEBLib.TMSFNCWidgetMarqueeProgress,
   WEBLib.TMSFNCWidgetMatrixLabel, WEBLib.TMSFNCWidgetMultiProgress, WEBLib.TMSFNCWidgetProgress,
   WEBLib.TMSFNCWidgetSetPoint, WEBLib.TMSFNCWidgetSparkline, WEBLib.TMSFNCWidgetStatusLight,
-  WEBLib.TMSFNCWidgetStatusStrip, WEBLib.TMSFNCWidgetTrendIndicator, WEBLib.TMSFNCLooks,
+  WEBLib.TMSFNCWidgetStatusStrip, WEBLib.TMSFNCWidgetTrendIndicator, WEBLib.TMSFNCWidgetDualGauge,
+  WEBLib.TMSFNCWidgetCompass, WEBLib.TMSFNCWidgetRanking, WEBLib.TMSFNCWidgetStateTimeline,
+  WEBLib.TMSFNCWidgetAlarmList, WEBLib.TMSFNCWidgetClock, WEBLib.TMSFNCLooks,
   WEBLib.TMSFNCWidgetBandsEditor, TypInfo, Contnrs,
   {$ENDIF}
   UDemoPage, UWidgetCatalog;
@@ -149,6 +153,12 @@ type
     LEDBar: TTMSFNCWidgetLEDBar;
     LEDScope: TTMSFNCWidgetLEDScope;
     MatrixLabel: TTMSFNCWidgetMatrixLabel;
+    DualGauge: TTMSFNCWidgetDualGauge;
+    Compass: TTMSFNCWidgetCompass;
+    Ranking: TTMSFNCWidgetRanking;
+    StateTimeline: TTMSFNCWidgetStateTimeline;
+    AlarmList: TTMSFNCWidgetAlarmList;
+    Clock: TTMSFNCWidgetClock;
     ThemesScroll: TDemoScroll;
     ThemesBoard: TTMSFNCDashboardBoard;
     Theme1Board: TTMSFNCDashboardBoard;
@@ -226,13 +236,13 @@ implementation
 
 const
   CAccent = $38577A;
-  CRowCount = 23;
+  CRowCount = 29;
   CThemes: array[0..5] of string = ('Fluent Light', 'Fluent Dark', 'Microsoft 365 Light', 'Material 3 Light',
     'Office 2019 White', 'High Contrast');
   // the property behind each setting: every widget has its own, the first one that exists is used
-  CValue = 'Value|Caption.Value';
-  CMinimum = 'MinimumValue|Minimum|ValueOptions.Min';
-  CMaximum = 'MaximumValue|Maximum|ValueOptions.Max';
+  CValue = 'Value|Caption.Value|OuterScale.Value';
+  CMinimum = 'MinimumValue|Minimum|ValueOptions.Min|OuterScale.Minimum';
+  CMaximum = 'MaximumValue|Maximum|ValueOptions.Max|OuterScale.Maximum';
   CStart = 'Arc.StartAngle|CircleOptions.StartAngle';
   CStop = 'Arc.StopAngle|CircleOptions.EndAngle';
   CFormat = 'ValueFormat|SummaryFormat|Caption.Format|Formatting.Suffix';
@@ -275,7 +285,12 @@ begin
 end;
 
 procedure TForm1.FormCreate(Sender: TObject);
+var
+  I: Integer;
 begin
+  // an alarm shows the time it came: half an hour between them
+  for I := 0 to AlarmList.Items.Count - 1 do
+    AlarmList.Items[I].Time := Now - (I + 1) / 48;
   FExamples := TStringList.Create;
   FCopies := TComponentList.Create(True);
   FChanges := TStringList.Create;
