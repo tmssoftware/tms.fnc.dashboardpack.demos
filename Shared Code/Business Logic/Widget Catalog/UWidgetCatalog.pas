@@ -42,7 +42,7 @@ const
        'Fine scale:TickCount=10|In percent:Formatting.Suffix= %'),
     (Group: ''; Control: 'SetPointRing'; Title: 'Set point';
      About: 'A value on its way to the value you ask for, such as a thermostat.';
-     Examples: 'Drag it:SetPointDragging=True|Set to 80:SetPoint=80|Whole ring:CircleOptions.StartAngle=0;' +
+     Examples: 'Drag it:AllowSetPointDrag=True|Set to 80:SetPoint=80|Whole ring:CircleOptions.StartAngle=0;' +
        'CircleOptions.EndAngle=360|Thick ring:CircleOptions.Thickness=24|Degrees:Formatting.Suffix= °'),
     (Group: ''; Control: 'Arrow'; Title: 'Arrow';
      About: 'An arrow that turns with the value: up at zero, right above it, left below it.';

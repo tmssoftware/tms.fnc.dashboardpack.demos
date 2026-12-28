@@ -428,7 +428,7 @@ object Form1: TForm1
         SetPoint = 80.000000000000000000
         Formatting.Decimals = 0
         CaptionOptions.Position = cpNone
-        SetPointDragging = True
+        AllowSetPointDrag = True
         OnSetPointChange = SetPointRingSetPointChange
       end
       object Arrow: TTMSFNCWidgetArrow

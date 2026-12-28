@@ -13,6 +13,6 @@ Open `TMSWeb_FNCGaugesAndScales.dproj`.
 ## In the code
 
 `Bands` gives the colored ranges, `ExtraNeedles` the second needle and `Shape` the form of a needle.
-`SetPointDragging` lets the user drag the set point, `OnSetPointChange` tells about it.
+`AllowSetPointDrag` lets the user drag the set point, `OnSetPointChange` tells about it.
 
 The form and its code are in `Shared Code\Form Unit\Widgets\Gauges and Scales`, the same for FMX, VCL and WEB.
